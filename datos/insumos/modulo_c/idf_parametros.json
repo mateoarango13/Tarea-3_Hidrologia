@@ -1,0 +1,102 @@
+{
+  "expresion": "i(d,T) = a(T)/(d+theta)^eta; d en min, i en mm/h; a(T) = cuantil GEV-LMOM de y = i*(d+theta)^eta (convención xi>0 cola pesada; scipy c = -xi)",
+  "variante_diseno": "A_prima",
+  "A_prima": {
+    "theta": 28.903399856456268,
+    "eta": 0.7629810503411671,
+    "gev_loc": 1072.3916642960896,
+    "gev_escala": 398.4409287085668,
+    "gev_xi": -0.02908705809830173,
+    "rmse_rel": 0.06970834183415574,
+    "kruskal_p": 0.031087848520879625,
+    "lcv_por_duracion_min": {
+      "60": 0.1653193483296169,
+      "120": 0.1773906638621371,
+      "180": 0.19547559289036145,
+      "360": 0.23256427474657443,
+      "720": 0.23941996699143164,
+      "1440": 0.23750642632307406
+    },
+    "gumbel_conjunta": {
+      "loc": 1067.1656263633786,
+      "escala": 388.1500770166598,
+      "xi": 0.0
+    },
+    "lp3_conjunta": {
+      "loc": 3.080314011287022,
+      "escala": 0.1650635964612935,
+      "asimetria_log": -0.21409566037946406
+    }
+  },
+  "A": {
+    "theta": 44.65789904967494,
+    "eta": 0.8064151617354891,
+    "gev_loc": 1455.969346038127,
+    "gev_escala": 542.3261910314021,
+    "gev_xi": -0.029120148264397197,
+    "rmse_rel": 0.06201912773677129
+  },
+  "razones_atlas14_profundidad": {
+    "5": 0.24,
+    "10": 0.328,
+    "15": 0.421,
+    "30": 0.674,
+    "60": 1.0
+  },
+  "sigma_ley_escala": 0.05793931902998476,
+  "diagnostico_descartado": {
+    "B_theta_calibrado_15min": {
+      "theta": 1.5157687910471145,
+      "eta": 0.6858403663105632,
+      "gev_loc": 623.048898545334,
+      "gev_escala": 230.60343262479972,
+      "gev_xi": -0.02417046318092472
+    },
+    "razones_registro_15min": {
+      "15": 2.4645962732919253,
+      "30": 1.6610591900311524
+    },
+    "motivo": "registro 15 min 2003-2006 = mismo pluviógrafo HPD averiado; ver descarte_registro_15min.csv"
+  },
+  "rango_validez": {
+    "d_min": [
+      10,
+      1440
+    ],
+    "d_min_extendido": [
+      5,
+      10
+    ],
+    "T_anios": [
+      2,
+      100
+    ],
+    "T_extrapolado_hasta": 200,
+    "N_anios": 56
+  },
+  "weiss_incluido": true,
+  "B_bootstrap": 2000,
+  "nivel_ic": 0.95,
+  "semilla": 2026,
+  "fuente_datos": "GHCNh RQW00011641, 1967-2024 (56 años)",
+  "respaldo_sigma": {
+    "sigma_supuesto": 0.05793931902998476,
+    "sigma_supuesto_def": "ln(1.10)/1.645 (±10 % al 90 %)",
+    "sigma_implicito_comonotonico": 0.000530130031272398,
+    "sigma_implicito_independiente": 0.06650775502620351,
+    "sigma_implicito_usado": 0.06650775502620351,
+    "razon_implicito_supuesto": 1.1478863773283978,
+    "claramente_mayor_criterio_1_25": false,
+    "sensibilidad": {
+      "B": 500,
+      "semilla": 2028,
+      "sigma": 0.06650775502620351,
+      "ancho_ic95_i15_T25_principal_pct": 32.52899223849657,
+      "ancho_ic95_i15_T25_sigma_implicito_pct": 35.254883620014375,
+      "ancho_ic95_i60_T100_principal_pct": 40.1682632556723,
+      "ancho_ic95_i60_T100_sigma_implicito_pct": 39.10018343092825
+    },
+    "nota": "σ por T = 2-100 (mediana). Comonotónico: los límites de 15 y 60 min se mueven juntos (curva de crecimiento regional común), la razón casi no varía; independiente: cota superior. Circularidad: la ley de escala se calibra y se valida con Atlas 14. El diseño no cambia.",
+    "archivo": "sigma_ley_escala.csv"
+  }
+}

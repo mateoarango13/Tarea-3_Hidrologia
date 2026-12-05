@@ -1,0 +1,5 @@
+clase_worldcover,cobertura,categoria_Chow,area_km2,fraccion,CN_TR55_grupoC,C_T2,C_T5,C_T10,C_T25,C_T50,C_T100,C_T500,fuente_C,fuente_CN
+10,árboles,bosque,0.9694,0.4704,70,0.3500,0.3900,0.4100,0.4500,0.4800,0.5200,0.5800,"Chow et al. (1988), tabla 15.1.1, pendiente empinada","USDA-SCS (1986), TR-55, tabla 2-2, grupo hidrológico C (supuesto)"
+30,pastizal,pasto,0.0321,0.0156,79,0.3700,0.4000,0.4200,0.4600,0.4900,0.5300,0.6000,"Chow et al. (1988), tabla 15.1.1, pendiente empinada","USDA-SCS (1986), TR-55, tabla 2-2, grupo hidrológico C (supuesto)"
+50,construido,urbano,1.0590,0.5139,90,0.7400,0.7850,0.8200,0.8700,0.9100,0.9600,1.0000,"Chow et al. (1988), tabla 15.1.1, pendiente empinada","USDA-SCS (1986), TR-55, tabla 2-2, grupo hidrológico C (supuesto)"
+60,suelo desnudo,pasto,0.0002,0.0001,86,0.3700,0.4000,0.4200,0.4600,0.4900,0.5300,0.6000,"Chow et al. (1988), tabla 15.1.1, pendiente empinada","USDA-SCS (1986), TR-55, tabla 2-2, grupo hidrológico C (supuesto)"

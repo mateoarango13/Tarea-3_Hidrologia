@@ -1,0 +1,60 @@
+tarea_origen,ruta_origen,ruta_destino,bytes,md5,uso,fecha_copia
+Tarea 2,datos/punto1/tarea1/polygon/polygon.shp,datos/insumos/cuenca/polygon/polygon.shp,204844,dbd4402e50f1f719d77aa5f1d34f354d,polígono CAMELS-CL de la cuenca,2026-12-04
+Tarea 2,datos/punto1/tarea1/polygon/polygon.shx,datos/insumos/cuenca/polygon/polygon.shx,108,2840e667df474df36fc4ada16a6d3e48,polígono (índice),2026-12-04
+Tarea 2,datos/punto1/tarea1/polygon/polygon.dbf,datos/insumos/cuenca/polygon/polygon.dbf,244,76def722fe3b4cf1c9dd9beb4f36e909,polígono (atributos),2026-12-04
+Tarea 2,datos/punto1/tarea1/polygon/polygon.prj,datos/insumos/cuenca/polygon/polygon.prj,188,50979d4ca88f5a5694afa307c3c09797,polígono (proyección),2026-12-04
+Tarea 2,datos/punto1/tarea1/catchment_attributes.csv,datos/insumos/cuenca/catchment_attributes.csv,14021,5f7ae27fd2348caf435b8b723b22dc25,"atributos CAMELS-CL (área, nieve, embalse, derechos)",2026-12-04
+Tarea 2,datos/punto1/dem/aster_gdem_v3_maipo_recorte.tif,datos/insumos/cuenca/aster_gdem_v3_maipo_recorte.tif,9278161,603fc9782c0db030149be23fcfd1b504,DEM ASTER GDEM v3 recortado (unidades M4),2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_1_10_ficha_cuenca.csv,datos/insumos/cuenca/tabla_1_10_ficha_cuenca.csv,4800,23a2c500043f0d8576ab44974690a605,ficha de la cuenca (Tarea 1),2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_1_12_hipsometria.csv,datos/insumos/cuenca/tabla_1_12_hipsometria.csv,1107,76b3684e85596335191b12c436d36a24,hipsometría (Tarea 1),2026-12-04
+Tarea 2,datos/punto1/base/base_diaria_punto1.csv,datos/insumos/tarea2_base/base_diaria_punto1.csv,3147273,37b7c4fb9e5a6f4890e32064949d3094,"base diaria integrada 1980-2020 (P, T, Q, ERA5-Land, PET, SWE)",2026-12-04
+Tarea 2,datos/punto1/base/base_mensual_punto1.csv,datos/insumos/tarea2_base/base_mensual_punto1.csv,195401,eac03625973cda9046d9da9b8247a560,"base mensual (TerraClimate, ERA5-Land CDS, GLEAM)",2026-12-04
+Tarea 2,datos/punto1/base/diccionario_variables.csv,datos/insumos/tarea2_base/diccionario_variables.csv,4258,1f9458093add60ab889e5323ca3ddb78,diccionario de columnas,2026-12-04
+Tarea 2,datos/punto1/base/verificaciones_base.txt,datos/insumos/tarea2_base/verificaciones_base.txt,1698,3f09d2123f84e2a869856cad48f53204,pruebas de la base (Tarea 2),2026-12-04
+Tarea 2,datos/punto1/tarea1/q_m3s_day.csv,datos/insumos/camels_cl/q_m3s_day.csv,702552,810707f570646d0e05b14a9d34fea9f2,caudal diario DGA original (CAMELS-CL),2026-12-04
+Tarea 2,datos/punto1/tarea1/precip_cr2met_day.csv,datos/insumos/camels_cl/precip_cr2met_day.csv,411681,61c47470e5044c6483ff63ef070c520c,P CR2MET v2.0 diaria original (CAMELS-CL),2026-12-04
+Tarea 2,datos/punto1/camels_cl_5710001/swe_day.csv,datos/insumos/camels_cl/swe_day.csv,326448,374f30259d9afad3b8c1aed2e5f91ae8,SWE diario CAMELS-CL (validación de la nieve),2026-12-04
+Tarea 2,datos/punto1/camels_cl_5710001/pet_hargreaves_day.csv,datos/insumos/camels_cl/pet_hargreaves_day.csv,234565,b085faf246cb9268433f59f59100f5f8,PET Hargreaves CAMELS-CL (alternativa de ETp),2026-12-04
+Tarea 1,datos_pesados_ignorados/camels_cl_5710001/cons_sf_wr_year.csv,datos/insumos/camels_cl/cons_sf_wr_year.csv,3205,d4429e541b84a6e321d54e25d5bcae77,derechos de agua superficial por año (regulación),2026-12-04
+Tarea 1,datos_pesados_ignorados/camels_cl_5710001/cons_gw_wr_year.csv,datos/insumos/camels_cl/cons_gw_wr_year.csv,2708,ad277e25d5a23aa8ee5c9905ae855db8,derechos de agua subterránea por año (regulación),2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_1_3_control_calidad.csv,datos/insumos/referencia_tarea1/tabla_1_3_control_calidad.csv,588,d3ab7a8abef49d496b508bd6f32bbbd2,control de calidad Tarea 1,2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_1_7_disponibilidad_diaria_mensual.csv,datos/insumos/referencia_tarea1/tabla_1_7_disponibilidad_diaria_mensual.csv,24328,52327923b4881ac6b6bc1d0665a952e5,disponibilidad diaria (faltantes),2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_1_8_resumen_faltantes_diarios.csv,datos/insumos/referencia_tarea1/tabla_1_8_resumen_faltantes_diarios.csv,419,10ad3c34c9ff83995a8ac05157ddbacc,resumen de faltantes,2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_3_6_balance_anual.csv,datos/insumos/referencia_tarea1/tabla_3_6_balance_anual.csv,2411,2ae6a52ecdc78bada5f62cf212f32711,balance anual Tarea 1,2026-12-04
+Tarea 2,datos/punto1/tablas_referencia_tarea1/tabla_3_6_balance_resumen.csv,datos/insumos/referencia_tarea1/tabla_3_6_balance_resumen.csv,1326,807c4538daccb162784058145bc6c3b3,balance resumen Tarea 1,2026-12-04
+Tarea 2,productos/punto1/demanda/eto_fao56_diaria.csv,datos/insumos/tarea2_eto/eto_fao56_diaria.csv,2617953,0e77644a5fae3fa520d6a8e3e98c56f1,ETo FAO-56 diaria de la cuenca (ETp de los modelos),2026-12-04
+Tarea 2,productos/punto1/demanda/eto_fao56_mensual.csv,datos/insumos/tarea2_eto/eto_fao56_mensual.csv,112006,cd29ecaab3b0ef26f3dcc01b95cbefab,ETo FAO-56 mensual,2026-12-04
+Tarea 2,productos/punto1/demanda/eto_fao56_climatologia.csv,datos/insumos/tarea2_eto/eto_fao56_climatologia.csv,2566,43eeb3e181cc66f4e5cd382ffea25371,ETo climatología,2026-12-04
+Tarea 2,productos/punto1/demanda/eto_variante_t_cr2met_mensual.csv,datos/insumos/tarea2_eto/eto_variante_t_cr2met_mensual.csv,21519,fe6278382480ef8b75f845032b405f60,ETo con T de CR2MET (banda de incertidumbre),2026-12-04
+Tarea 2,codigo/punto1/fao56.py,datos/insumos/tarea2_eto/fao56.py,6281,e481b90c4707085484876d789b1e1751,módulo FAO-56 (ETo por unidad),2026-12-04
+Tarea 2,productos/punto1/et_real/balance_largo_plazo.csv,datos/insumos/tarea2_balance/balance_largo_plazo.csv,246,018e5bde096a8f7625dd8a96a7215836,balance de largo plazo,2026-12-04
+Tarea 2,productos/punto1/et_real/balance_anual.csv,datos/insumos/tarea2_balance/balance_anual.csv,4569,2ad72ea154641ea0ce476a87d9ebe0cc,balance anual,2026-12-04
+Tarea 2,productos/punto1/et_real/productos_et_resumen.csv,datos/insumos/tarea2_balance/productos_et_resumen.csv,903,bbccc4fa17550a71d30a8743ace07f91,ET real por producto,2026-12-04
+Tarea 2,productos/punto1/et_real/productos_et_climatologia.csv,datos/insumos/tarea2_balance/productos_et_climatologia.csv,734,bb325faa2d2a63d6ffc11d744d12b75c,ET real climatología,2026-12-04
+Tarea 2,productos/punto1/budyko/budyko_ajuste.csv,datos/insumos/tarea2_balance/budyko_ajuste.csv,484,c8f86c57c6154847f486e694f6c1b0ec,Budyko-Fu (omega),2026-12-04
+Tarea 2,productos/punto1/budyko/budyko_anual.csv,datos/insumos/tarea2_balance/budyko_anual.csv,3598,5d76a9e3f9c75becc0c94013f508a677,Budyko anual,2026-12-04
+Tarea 2,productos/punto1/budyko/elasticidad.csv,datos/insumos/tarea2_balance/elasticidad.csv,254,b6e7d8d5df614d9a3b4b29f170d7372d,elasticidad P-Q,2026-12-04
+Tarea 2,productos/punto1/budyko/regimen_mensual.csv,datos/insumos/tarea2_balance/regimen_mensual.csv,1418,a839534ca1111753b8fd70d711a204d2,régimen mensual,2026-12-04
+Tarea 2,datos/punto1/gleam/gleam4.3a_maipo_mensual_1980_2020.csv,datos/insumos/tarea2_balance/gleam4.3a_maipo_mensual_1980_2020.csv,12471,d23dd147b0db8b18b96a10652f1112e2,GLEAM v4.3a E y Ep de la cuenca,2026-12-04
+Tarea 2,datos/punto1/terraclimate/terraclimate_maipo_mensual_1980_2020.csv,datos/insumos/tarea2_balance/terraclimate_maipo_mensual_1980_2020.csv,27268,66a0a988c0cfffbeae1993cc72b3eea4,TerraClimate de la cuenca,2026-12-04
+Tarea 2,productos/punto1/nieve/nieve_climatologia.csv,datos/insumos/tarea2_nieve/nieve_climatologia.csv,889,655e93323c2dd0034228a3a27a7850c9,climatología de nieve,2026-12-04
+Tarea 2,productos/punto1/nieve/nieve_por_banda.csv,datos/insumos/tarea2_nieve/nieve_por_banda.csv,625,a4fedf8ad1eb96f72765844c0c87c8e3,nieve por banda de elevación,2026-12-04
+Tarea 2,productos/punto1/nieve/nieve_anual.csv,datos/insumos/tarea2_nieve/nieve_anual.csv,3346,43c8505cb269eb4cd6359138cc2ab4c2,nieve anual,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/nieve_mod10a1_mensual.csv,datos/insumos/tarea2_nieve/nieve_mod10a1_mensual.csv,6519,ddbf817ef570ed6907247f6ec21ff815,MODIS MOD10A1 fracción de nieve mensual,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/nieve_mod10a1_mensual_bandas.csv,datos/insumos/tarea2_nieve/nieve_mod10a1_mensual_bandas.csv,118218,825a0aa37e0e3c552b6887229ab97b5c,MOD10A1 por banda,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/glaciares_glims_maipo.geojson,datos/insumos/tarea2_nieve/glaciares_glims_maipo.geojson,20809463,cc8deb7aa2373509c779cfaf17f3f6ef,glaciares GLIMS,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/bandas_elevacion_area.csv,datos/insumos/tarea2_espacial/bandas_elevacion_area.csv,293,bfa4b4cca82e2fea7b3b445dead513e9,área por banda de 500 m (GLO-30),2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/cobertura_worldcover2021.csv,datos/insumos/tarea2_espacial/cobertura_worldcover2021.csv,148,3100fe48de5a91332694771a2a360ef6,cobertura ESA WorldCover cuenca,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/cobertura_worldcover2021_bandas.csv,datos/insumos/tarea2_espacial/cobertura_worldcover2021_bandas.csv,1968,9864f46e3d3ee601d99e6248abc8ca26,cobertura por banda,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/suelo_hihydrosoil.csv,datos/insumos/tarea2_espacial/suelo_hihydrosoil.csv,1067,22d0e5f360e6f8eb711d27792a49b35f,HiHydroSoil v2 media de cuenca,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/suelo_openlandmap.csv,datos/insumos/tarea2_espacial/suelo_openlandmap.csv,1038,d4e103b09ec84506a3f9ecc3f8a7d443,OpenLandMap textura media de cuenca,2026-12-04
+Tarea 2,datos/punto1/opcionales_gee/agua_jrc_resumen.csv,datos/insumos/tarea2_espacial/agua_jrc_resumen.csv,73,50f623e8c4471ca6b7079ed88d94b3ca,agua superficial JRC (embalse El Yeso),2026-12-04
+Tarea 2,productos/punto2/idf/idf_parametros.json,datos/insumos/modulo_c/idf_parametros.json,3351,1ddf0d2d8f5e577b60d9da19f4c6c2b4,"IDF final (A', GEV)",2026-12-04
+Tarea 2,productos/punto2/idf/replicas_idf.csv.gz,datos/insumos/modulo_c/replicas_idf.csv.gz,67611,3d4c73bfe0580b093de846856cdccd90,réplicas bootstrap de la IDF,2026-12-04
+Tarea 2,productos/punto2/idf/idf_tabla_y_atlas14.csv,datos/insumos/modulo_c/idf_tabla_y_atlas14.csv,6643,9d5c509b41805cfcff41b78b078c3b32,tabla IDF y Atlas 14,2026-12-04
+Tarea 2,codigo/punto2/idf_modelo.py,datos/insumos/modulo_c/idf_modelo.py,11613,33282a56cf9e63c5bd3d219f1e2add2d,módulo de la IDF,2026-12-04
+Tarea 2,datos/punto2/microcuenca/microcuenca.geojson,datos/insumos/modulo_c/microcuenca.geojson,25514,eb25f171221087def634d050b2d2ec70,microcuenca de 2.06 km²,2026-12-04
+Tarea 2,datos/punto2/microcuenca/salida.json,datos/insumos/modulo_c/salida.json,83,5e6fee81256858acc55300c80685e02f,salida de la microcuenca,2026-12-04
+Tarea 2,productos/punto2/problema_a/microcuenca_resumen.json,datos/insumos/modulo_c/microcuenca_resumen.json,1226,42dd6ae77b2b0d6d33c771502616de39,"área, pendientes, CN ponderado",2026-12-04
+Tarea 2,productos/punto2/problema_a/coberturas_C.csv,datos/insumos/modulo_c/coberturas_C.csv,982,0db5821ebe43f95c2b5b35aee2f6f600,coberturas con CN TR-55,2026-12-04
+Tarea 2,productos/punto2/problema_a/tc_formulas.csv,datos/insumos/modulo_c/tc_formulas.csv,264,91e6da8a94beba538c5f8f590bdf3133,tiempos de concentración,2026-12-04

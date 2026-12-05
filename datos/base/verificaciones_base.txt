@@ -1,0 +1,18 @@
+Verificaciones de 05_construir_base.py
+
+OK    q = 86.4·Q/A reproduce el Q_mm de la Tarea 2 (máx. dif. 5.00e-06 mm)
+OK    conversión a mano 2000-07-01: Q=282.000 m³/s -> 5.0350 mm/d (base 5.0350)
+OK    fechas continuas 1980-01-01 a 2020-04-30 (14731 días, sin duplicados)
+OK    P y ETo sin faltantes en el periodo (P: 0, ETo: 0)
+OK    caudal no rellenado: 644 días sin dato quedan vacíos
+OK    sin valores negativos en P, ETo ni Q
+OK    P anual CR2MET v2.5 vs v2.0: r = 0.984, medias 1054 y 820 mm/año (se reporta, no se corrige)
+OK    Σ (A_k/A)·P_k reproduce P_mm de la cuenca (máx. dif. 8.70e-05 mm)
+OK    Σ (A_k/A)·T_k reproduce Tmed de la cuenca (máx. dif. 7.25e-05 °C)
+OK    T media decrece con la elevación de U1 a U5 (10.3, 6.0, 3.3, 1.5, -1.3 °C)
+OK    ETo ponderada de unidades vs ETo de cuenca de la Tarea 2: -0.1 % (no es idéntica: FAO-56 no es lineal y la elevación cambia por unidad)
+OK    sin faltantes en P, T y ETo por unidad
+OK    ETo por unidad no negativa
+OK    HiHydroSoil escalado (× 0.0001) dentro de rangos físicos: 0 < θ_WP < θ_FC < θ_s < 1
+OK    textura OpenLandMap suma ≤ 100 % (máx. arena+arcilla 75.3)
+OK    glaciares GLIMS en la cuenca: 392 km² (8.1 %; CAMELS-CL dice 7.2 %)

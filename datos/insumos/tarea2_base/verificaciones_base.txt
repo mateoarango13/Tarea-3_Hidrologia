@@ -1,0 +1,25 @@
+Verificaciones de la base del punto 1 (13_construir_base.py)
+OK    ERA5-Land diario sin faltantes en 1980-01-01 a 2020-04-30
+OK    Viento: 24 horas válidas todos los días
+OK    P_cr2met_mm mensual = P_local_mm del maestro de la Tarea 1 (máx. dif. 5.00e-07)
+OK    Q_mm mensual = Q_lamina_mm del maestro de la Tarea 1 (máx. dif. 4.98e-07)
+OK    Tmed_cr2met_C mensual = Temp_C del maestro de la Tarea 1 (máx. dif. 4.97e-07)
+OK    T ERA5-Land diario→mensual vs MONTHLY_AGGR de la Tarea 1: n = 238, máx. |dif| 0.000 °C
+OK    ERA5-Land: Tmín ≤ Tmed ≤ Tmáx todos los días
+OK    ERA5-Land: Td ≤ T
+OK    ERA5-Land: 0 ≤ Rns ≤ Rs
+OK    ERA5-Land: ET media anual 280 mm/año (positiva y plausible)
+OK    ERA5-Land: pev 960 mm/año > ET real
+OK    ET ERA5-Land: CDS mensual (ponderado aquí) vs GEE diario: sesgo -0.02 %, r = 1.0000
+OK    ERA5-Land: (LE/λ)/ET = 1.033 (≈1; >1 por sublimación con λs mayor)
+INFO  Componentes de ERA5-Land (nieve+suelo+transp.+dosel) = 37.1 % de la ET total (el resto es evaporación de aguas abiertas)
+INFO  Sublimación/evaporación de nieve ERA5-Land: 24 mm/año (9 % de la ET)
+OK    TerraClimate aet_tc_mm: 325 mm/año (rango plausible 0-1500)
+OK    TerraClimate pet_tc_mm: 488 mm/año (rango plausible 200-2500)
+OK    TerraClimate pr_tc_mm: 1346 mm/año (rango plausible 100-4000)
+OK    MOD16A2GF: 244 meses completos
+INFO  Viento medio a 10 m: 1.12 m/s
+INFO  P media anual 1981-2019: CR2MET 813 | ERA5-Land 1245 | TerraClimate 1346 mm
+OK    GLEAM E: 310 mm/año, sin faltantes en 1980-01 a 2020-04
+OK    GLEAM: Ep ≥ E (salvo redondeo)
+INFO  ET real media anual 1981-2019: ERA5-Land 280 | TerraClimate 325 | GLEAM 310 mm

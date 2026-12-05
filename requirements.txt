@@ -1,0 +1,18 @@
+# Tarea 3 · Hidrología 202602 · G02. Probado con Python 3.13.
+# Instalación: python -m venv <carpeta> ; <carpeta>\Scripts\activate ; pip install -r requirements.txt
+# Consejo: crear el entorno FUERA de OneDrive (por ejemplo C:\Users\<usuario>\venvs\hidro_t3) para
+# que OneDrive no sincronice miles de archivos.
+numpy==2.4.2
+pandas==3.0.0
+scipy==1.17.0
+matplotlib==3.10.8
+rasterio==1.5.0        # DEM y raster de unidades
+geopandas==1.2.0       # polígonos de cuenca, unidades y glaciares
+shapely==2.2.0
+xarray==2026.9.0       # CR2MET en malla (NetCDF)
+netCDF4==1.7.5.1.post1
+dask==2026.1.1         # lectura perezosa de los NetCDF de CR2MET
+pytest==9.2.0          # pruebas físicas (§3A.4) y auditoría (§3B.3)
+
+# Solo para volver a descargar datos (los recortes y series ya vienen en datos/):
+earthengine-api==1.7.53   # 03_descargar_gee_unidades.py; requiere earthengine authenticate y --project

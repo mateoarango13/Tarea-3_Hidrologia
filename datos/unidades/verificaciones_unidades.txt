@@ -1,0 +1,12 @@
+Verificaciones de 02_unidades_espaciales.py
+
+OK    suma de áreas de unidades vs área del polígono: 4843.39 frente a 4841.68
+OK    área del polígono vs área CAMELS-CL: 4841.68 frente a 4839.05
+OK    elevación media ponderada vs ficha Tarea 1: 3179.22 frente a 3181.00
+
+ unidad       nombre  z_inf_m  z_sup_m  area_km2  fraccion_area  z_media_m  z_min_m  z_max_m  n_pixeles
+      1     U1_<2000        0     2000   518.925          0.107   1603.445  869.000 1999.000     653696
+      2 U2_2000-3000     2000     3000  1409.657          0.291   2570.447 2000.000 2999.000    1777072
+      3 U3_3000-3500     3000     3500  1149.545          0.237   3255.049 3000.000 3499.000    1449821
+      4 U4_3500-4000     3500     4000   963.603          0.199   3730.640 3500.000 3999.000    1214359
+      5     U5_>4000     4000     7000   801.663          0.166   4498.142 4000.000 6559.000    1007908

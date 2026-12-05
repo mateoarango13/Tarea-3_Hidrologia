@@ -1,0 +1,49 @@
+variable,unidad,agregacion_mensual,descripcion,tabla
+P_cr2met_mm,mm,suma,Precipitación CR2MET v2.0 (CAMELS-CL),diaria y mensual
+Tmax_cr2met_C,°C,media,Temperatura máxima diaria CR2MET,diaria y mensual
+Tmin_cr2met_C,°C,media,Temperatura mínima diaria CR2MET,diaria y mensual
+Tmed_cr2met_C,°C,media,(Tmax + Tmin)/2 CR2MET; serie térmica principal de la Tarea 1,diaria y mensual
+Q_m3s,m3 s-1,media,Caudal medio diario DGA 5710001,diaria y mensual
+Q_mm,mm,suma,Escorrentía en lámina 86.4·Q/A,diaria y mensual
+Tmax_era5_C,°C,media,ERA5-Land: máximo horario de T a 2 m (día 00-23 UTC),diaria y mensual
+Tmin_era5_C,°C,media,ERA5-Land: mínimo horario de T a 2 m (día 00-23 UTC),diaria y mensual
+Tmed_era5_C,°C,media,ERA5-Land: T media a 2 m,diaria y mensual
+Td_era5_C,°C,media,ERA5-Land: punto de rocío medio a 2 m,diaria y mensual
+Ps_era5_kPa,kPa,media,ERA5-Land: presión en superficie,diaria y mensual
+ws10_era5_ms,m s-1,media,ERA5-Land: media diaria de la magnitud horaria del viento a 10 m,diaria y mensual
+Rs_era5_MJ,MJ m-2,suma,ERA5-Land: radiación solar incidente (ssrd),diaria y mensual
+Rns_era5_MJ,MJ m-2,suma,ERA5-Land: radiación neta de onda corta (ssr),diaria y mensual
+Rld_era5_MJ,MJ m-2,suma,ERA5-Land: onda larga incidente (strd),diaria y mensual
+Rnl_era5_MJ,MJ m-2,suma,ERA5-Land: onda larga neta (str; negativa = pérdida),diaria y mensual
+Rn_era5_MJ,MJ m-2,suma,ERA5-Land: radiación neta Rns + Rnl (+ hacia la superficie),diaria y mensual
+ET_era5_mm,mm,suma,ERA5-Land: evaporación total (+ = evaporación),diaria y mensual
+PEV_era5_mm,mm,suma,ERA5-Land: evaporación potencial pev (NO es ETo),diaria y mensual
+SM1_era5,m3 m-3,media,ERA5-Land: humedad del suelo 0-7 cm,diaria y mensual
+SM2_era5,m3 m-3,media,ERA5-Land: humedad del suelo 7-28 cm,diaria y mensual
+SM3_era5,m3 m-3,media,ERA5-Land: humedad del suelo 28-100 cm,diaria y mensual
+PET_harg_camels_mm,mm,suma,CAMELS-CL: PET de Hargreaves (hasta 2016),diaria y mensual
+SWE_camels_mm,mm,media,CAMELS-CL: equivalente en agua de la nieve (1984-2015),diaria y mensual
+LE_era5_MJ,MJ m-2,total del mes,ERA5-Land CDS: calor latente (+ hacia la atmósfera),solo mensual
+H_era5_MJ,MJ m-2,total del mes,ERA5-Land CDS: calor sensible (+ hacia la atmósfera),solo mensual
+ET_era5_cds_mm,mm,total del mes,ERA5-Land CDS: evaporación total (control frente a ET_era5_mm de GEE),solo mensual
+Esnow_era5_mm,mm,total del mes,ERA5-Land CDS: evaporación/sublimación de nieve,solo mensual
+Esoil_era5_mm,mm,total del mes,ERA5-Land CDS: evaporación de suelo desnudo,solo mensual
+Etransp_era5_mm,mm,total del mes,ERA5-Land CDS: transpiración,solo mensual
+Ecanopy_era5_mm,mm,total del mes,ERA5-Land CDS: evaporación del agua interceptada,solo mensual
+P_era5_mm,mm,total del mes,ERA5-Land CDS: precipitación total,solo mensual
+SWE_era5_mm,mm,total del mes,ERA5-Land CDS: equivalente en agua de la nieve (media del mes),solo mensual
+aet_tc_mm,mm,total del mes,TerraClimate: ET real (balance hídrico),solo mensual
+pet_tc_mm,mm,total del mes,TerraClimate: ET de referencia Penman-Monteith,solo mensual
+def_tc_mm,mm,total del mes,TerraClimate: déficit hídrico climático,solo mensual
+soil_tc_mm,mm,total del mes,TerraClimate: agua en el suelo (fin de mes),solo mensual
+swe_tc_mm,mm,total del mes,TerraClimate: equivalente en agua de la nieve,solo mensual
+pr_tc_mm,mm,total del mes,TerraClimate: precipitación,solo mensual
+ET_mod16_mm,mm,total del mes,"MOD16A2GF: ET real (solo ~26 % de la cuenca, píxeles con vegetación)",solo mensual
+PET_mod16_mm,mm,total del mes,MOD16A2GF: ET potencial (misma cobertura),solo mensual
+frac_valida_mod16,-,media,MOD16A2GF: fracción media de la cuenca con dato válido,solo mensual
+E_gleam_mm,mm,total del mes,GLEAM v4.3a: ET real (evaporación total),solo mensual
+Ep_gleam_mm,mm,total del mes,GLEAM v4.3a: evaporación potencial (Penman; ≈ E en invierno),solo mensual
+Es_gleam_mm,mm,total del mes,GLEAM v4.3a: sublimación de nieve y hielo (si se descargó),solo mensual
+P_imerg_mm,mm,total del mes,GPM IMERG Final V06 (maestro de la Tarea 1),solo mensual
+Tmed_era5_mensual_t1_C,°C,media,ERA5-Land MONTHLY_AGGR (maestro de la Tarea 1; control),solo mensual
+n_dias,d,media,Días del mes,solo mensual

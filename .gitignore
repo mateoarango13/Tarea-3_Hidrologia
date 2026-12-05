@@ -1,0 +1,22 @@
+# Entornos y cachés
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Credenciales (nunca al repositorio)
+.env
+*.json.key
+.cdsapirc
+credentials
+
+# Datos crudos pesados (CR2MET en malla, ~9 GB): viven fuera del repo, en T3_CRUDOS
+datos_crudos/
+*.zip
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

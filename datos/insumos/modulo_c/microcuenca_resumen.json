@@ -1,0 +1,38 @@
+{
+ "salida_lon": -66.04199999996773,
+ "salida_lat": 18.399199999967728,
+ "area_km2": 2.0606892623056567,
+ "L_camino_mas_largo_m": 4000.840761646108,
+ "L_cauce_definido_m": 3390.7698901495864,
+ "desnivel_H_m": 100.49459648132324,
+ "pendiente_media_S": 0.02511836947991294,
+ "pendiente_10_85": 0.01795187141506927,
+ "pendiente_tramo_final_S0": 0.01747428776386152,
+ "z_min_m": 16.532594680786133,
+ "z_media_m": 55.861188420840165,
+ "z_max_m": 117.89006805419922,
+ "pendiente_media_terreno": 0.12485265416004045,
+ "condicion_pendiente_Chow": "empinada",
+ "C_ponderado_por_T": {
+  "C_T2": 0.5507411574776185,
+  "C_T5": 0.5931541998923732,
+  "C_T10": 0.6208629714788905,
+  "C_T25": 0.6660021525365686,
+  "C_T50": 0.7011413335942469,
+  "C_T100": 0.7462805146519251,
+  "C_T500": 0.7961587006506531
+ },
+ "CN_ponderado": 80.41994031603151,
+ "fraccion_construida": 0.5139181057678196,
+ "distancia_al_pluviometro_km": 4.968374318137406,
+ "dif_altura_media_al_pluviometro_m": 52.861188420840165,
+ "celda_m": [
+  9.780497068457954,
+  10.30740741849589
+ ],
+ "umbral_cauce_km2": 0.05,
+ "fuentes": {
+  "DEM": "USGS 3DEP 1/3 arc-second, tesela n19w067",
+  "coberturas": "ESA WorldCover 10 m 2021 v200"
+ }
+}

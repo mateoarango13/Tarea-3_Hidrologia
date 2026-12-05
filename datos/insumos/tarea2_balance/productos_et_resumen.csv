@@ -1,0 +1,6 @@
+producto,principio,resolucion,periodo,ET_media_mm_anio,ET_media_periodo_comun,balance_PL_menos_Q_mismo_periodo,dif_con_balance_pct,fraccion_evaporativa_lamET_Rn,r_interanual_con_PmenosQ
+ERA5-Land,modelo de superficie HTESSEL (balance de energía y agua acoplado),0.1° (~9 km),1980-2020,279.026,287.955,92.946,200.202,0.368,-0.541
+GLEAM v4.3a,Penman (Ep) con factor de estrés por humedad del suelo e intercepción,0.1°,1980-2020,310.494,312.451,92.946,234.058,0.410,-0.326
+TerraClimate,balance hídrico mensual (Thornthwaite–Mather modificado) con pet PM,1/30° (THREDDS),1980-2020,325.381,331.419,92.946,250.075,0.429,-0.234
+MOD16A2GF,Penman–Monteith con LAI/FPAR y meteorología (MODIS),500 m (solo ~26 % de la cuenca),2001-2020,330.423,330.423,90.257,266.093,0.429,0.580
+Balance P_L − Q,ET = P − Q (ΔS ≈ 0 en el largo plazo),cuenca,1980-2019,92.946,90.257,92.946,0.000,0.123,1.000
