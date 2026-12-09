@@ -1,0 +1,16 @@
+Verificaciones de codigo/firmas.py (caudal observado)
+
+OK    A: Q5 ≥ Q50 ≥ Q95 (5.290 ≥ 1.587 ≥ 0.741)
+OK    A: 0 < BFI = 0.778 ≤ 1
+OK    B: Q5 ≥ Q50 ≥ Q95 (4.856 ≥ 1.371 ≥ 0.678)
+OK    B: 0 < BFI = 0.789 ≤ 1
+OK    A ∪ B: Q5 ≥ Q50 ≥ Q95 (5.017 ≥ 1.475 ≥ 0.716)
+OK    A ∪ B: 0 < BFI = 0.783 ≤ 1
+OK    1980–2010 (CAMELS-CL): Q5 ≥ Q50 ≥ Q95 (5.421 ≥ 1.643 ≥ 0.803)
+OK    1980–2010 (CAMELS-CL): 0 < BFI = 0.780 ≤ 1
+OK    contraste CAMELS-CL · q medio (mm/d): 2.188 frente a 2.182 (-0.3 %, tolerancia ±10 %: periodos y tratamiento de faltantes no son idénticos)
+OK    contraste CAMELS-CL · BFI Ladson α = 0.925: 0.813 frente a 0.780 (-4.1 %, tolerancia ±10 %: periodos y tratamiento de faltantes no son idénticos)
+OK    contraste CAMELS-CL · pendiente de la curva de duración: 1.623 frente a 1.634 (+0.7 %, tolerancia ±10 %: periodos y tratamiento de faltantes no son idénticos)
+OK    contraste CAMELS-CL · caudal bajo: «Q5» CAMELS = nuestro Q95 (mm/d): 0.795 frente a 0.803 (+1.1 %, tolerancia ±10 %: periodos y tratamiento de faltantes no son idénticos)
+OK    contraste CAMELS-CL · caudal alto: «Q95» CAMELS = nuestro Q5 (mm/d): 5.423 frente a 5.421 (-0.0 %, tolerancia ±10 %: periodos y tratamiento de faltantes no son idénticos)
+OK    contraste CAMELS-CL · día de la mitad del caudal (desde 1-abr): 236.300 frente a 238.364 (+0.9 %, tolerancia ±10 %: periodos y tratamiento de faltantes no son idénticos)

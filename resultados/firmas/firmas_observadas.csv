@@ -1,0 +1,5 @@
+periodo,dias_con_dato,q_medio_mm_d,Q5_mm_d,Q50_mm_d,Q95_mm_d,pendiente_cdc,coef_escorrentia,BFI_ladson,BFI_dias_usados,BFI_dias_descartados,q_max_anual_medio_mm_d,anios_con_maximo,dia_mitad_caudal_medio,anios_con_dia_mitad,recesion_abr-sep_n_puntos,recesion_abr-sep_n_tramos,recesion_abr-sep_a,recesion_abr-sep_b,recesion_abr-sep_k_r,recesion_abr-sep_tau_d,recesion_oct-mar_n_puntos,recesion_oct-mar_n_tramos,recesion_oct-mar_a,recesion_oct-mar_b,recesion_oct-mar_k_r,recesion_oct-mar_tau_d
+A,6595,2.1229,5.2904,1.5873,0.74097,1.6107,0.6959,0.77773,6508,87,7.1865,14,234,7,56,10,0.01353,1.6955,0.98309,58.64,35,6,0.0096621,2.205,0.96296,26.496
+B,7012,1.8261,4.8565,1.3713,0.67768,1.4753,0.7082,0.78945,7006,6,5.3498,19,238,11,83,14,0.014542,2.3123,0.9801,49.744,40,7,0.08948,-0.17387,0.96601,28.915
+A ∪ B,13607,1.9699,5.0172,1.4748,0.71629,1.5525,0.70173,0.78333,13514,93,6.129,33,236.44,18,139,24,0.013896,2.1746,0.98231,56.013,75,13,0.040859,0.65025,0.96454,27.698
+1980–2010 (CAMELS-CL),10949,2.1821,5.4207,1.6426,0.80346,1.634,0.70251,0.77976,10854,95,7.0876,25,238.36,11,106,19,0.011361,2.7633,0.98227,55.892,70,12,0.021059,1.2353,0.96648,29.329
