@@ -8,7 +8,7 @@ scripts de `codigo/datos/` en este orden: 01 → 02 → 03 → 04 → 05 (ver RE
 
 | Archivo | Qué es | Usado por |
 |---|---|---|
-| `cuenca_diario.csv` | Serie diaria agregada de la cuenca (M1, M2, balance) | A, B, D |
+| `cuenca_diario.csv` | Serie diaria agregada de la cuenca (M1, M2, balance) | A, B, C |
 | `unidades_diario.csv` | Serie diaria por unidad de elevación (formato largo: fecha, unidad) | M4a, M4b |
 | `suelos_unidades.csv` | Suelo resumido por unidad (AWC, θ, Ks, textura) | λ·AWC_i en M4b, módulo de suelos |
 | `suelos_unidades_por_capa.csv` | Las 6 capas de HiHydroSoil + OpenLandMap por unidad | laboratorio de suelos |

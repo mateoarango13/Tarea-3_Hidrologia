@@ -3,7 +3,9 @@
 Modelación hidrológica de la cuenca del Río Maipo en El Manzano (DGA 5710001, CAMELS-CL).
 Curso del profesor Carlos David Hoyos, Universidad Nacional de Colombia, sede Medellín.
 
-**Integrantes (4, con permiso del profesor):** Arango, Gómez, Ortega y Salazar.
+**Integrantes:** Mateo Arango, Tomás Gómez y Bryan Salazar.
+
+**Módulos de profundización:** B (suelos y flujo subsuperficial) y C (eventos de diseño).
 
 - Plan de trabajo, decisiones y reparto: [GUIA_TAREA3.md](GUIA_TAREA3.md)
 - Descripción de la base de datos, fuentes y licencias: [datos/METADATOS.md](datos/METADATOS.md)
