@@ -1,0 +1,66 @@
+# Protocolo común de calibración y validación (§5.1) · Tarea 3 · G02
+#
+# ESTADO: PROPUESTA de la Persona C (Tomás Gómez), 2026-12-09. Falta que el equipo la confirme.
+#   Según §3B.1, el calentamiento, los bloques A y B y la clasificación de años los decide y
+#   justifica el equipo. Esta versión debe quedar en un commit ANTERIOR a la primera
+#   calibración con caudal observado.
+#
+# Evidencia (resultados/protocolo/anios_hidrologicos.csv y verificaciones_protocolo.txt):
+#   - P, T y ETo están completas del 1980-01-01 al 2020-04-30.
+#   - El caudal tiene 644 días faltantes, que no se rellenan. Los vacíos largos son:
+#       1987-11-04 a 1988-05-26 (205 d), dentro de A;
+#       2015-03-23 a 2015-12-12 (265 d), dentro de B.
+#   - Régimen nival: la P cae en mayo–agosto y el caudal máximo llega en diciembre–enero
+#     (deshielo).
+#
+# Decisiones propuestas
+#   1. Año hidrológico de abril a marzo. Es el de la DGA y el que usaron las Tareas 1 y 2 (tablas
+#      3.6 de la T1 y balance_anual de la T2). Junta la lluvia y la nieve del invierno con el
+#      deshielo que producen.
+#   2. Calentamiento del 1980-01-01 al 1981-03-31 (456 días ≥ 365). Arranca en verano, cuando el
+#      manto estacional es mínimo. Hay que probar que basta con estados iniciales contrastantes
+#      apenas exista M2. Si no basta, se usa la alternativa de abajo.
+#   3. Bloques:
+#        A = 1981/82–1999/00 (19 años);
+#        B = 2000/01–2019/20 (20 años).
+#      Tienen duración comparable y no se superponen. B contiene la megasequía (2010–), así que
+#      V1 prueba la transferencia de un periodo más húmedo a uno más seco (Klemeš, 1986) y V2 la
+#      inversa.
+#   4. Años húmedos y secos: terciles de la P anual (CR2MET v2.5) de los 39 años de A ∪ B, con 13
+#      años por tercil. El tercil medio se excluye de las métricas de V3 y V4, no de la
+#      simulación.
+#   5. ε del NSE logarítmico = q̄_obs/100 (días válidos de A ∪ B), común a todos los modelos y
+#      periodos, como en el laboratorio 9.
+#
+# Alternativa si 456 días de calentamiento no bastan (por ejemplo, si el reservorio lento
+# tiene τ de años):
+#   calentamiento 1980-01-01 a 1982-03-31;
+#   A = 1982/83–2000/01 (19 años);
+#   B = 2001/02–2019/20 (19 años);
+#   clasificación de años 1982–2019 (38 años, 12 + 14 + 12).
+
+anio_hidrologico:
+  mes_inicio: 4                 # abril: el año 1981 va del 1981-04-01 al 1982-03-31
+
+calentamiento:
+  inicio: "1980-01-01"
+  fin: "1981-03-31"
+
+bloques:
+  A: {inicio: "1981-04-01", fin: "2000-03-31"}
+  B: {inicio: "2000-04-01", fin: "2020-03-31"}
+
+clasificacion_anios:
+  variable: P_mm                # P oficial de la base (CR2MET v2.5)
+  variable_contraste: P_cr2met_v20_mm   # solo para reportar cuántos años cambian de clase
+  anio_inicial: 1981            # años hidrológicos completos dentro de A ∪ B
+  anio_final: 2019
+
+nse_log:
+  factor_eps: 0.01              # ε = 0.01 · q̄_obs de A ∪ B (días válidos)
+
+experimentos:                   # periodo de calibración → periodo de validación
+  V1: {calibracion: A, validacion: B}
+  V2: {calibracion: B, validacion: A}
+  V3: {calibracion: humedo, validacion: seco}
+  V4: {calibracion: seco, validacion: humedo}

@@ -13,6 +13,7 @@ xarray==2026.9.0       # CR2MET en malla (NetCDF)
 netCDF4==1.7.5.1.post1
 dask==2026.1.1         # lectura perezosa de los NetCDF de CR2MET
 pytest==9.2.0          # pruebas físicas (§3A.4) y auditoría (§3B.3)
+pyyaml==6.0.4          # parametros/*.yaml (protocolo, rangos, calibración); ya venía con dask, se fija explícito
 
 # Solo para volver a descargar datos (los recortes y series ya vienen en datos/):
 earthengine-api==1.7.53   # 03_descargar_gee_unidades.py; requiere earthengine authenticate y --project

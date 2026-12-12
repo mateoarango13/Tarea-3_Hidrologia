@@ -1,0 +1,49 @@
+# Rangos de parámetros para calibración, sensibilidad y equifinalidad · Tarea 3 · G02
+#
+# ESTADO: PROPUESTA de la Persona C (Tomás Gómez), 2026-12-09, para discutir con el equipo.
+#   - La auditoría (§3B.3, «rangos o semillas elegidos a conveniencia») exige fijar estos rangos
+#     en un commit ANTERIOR a la primera calibración con caudal observado. Después no se tocan
+#     sin dejar registro en el historial.
+#   - La justificación física de cada rango le toca al equipo (§3B.1). Aquí están los rangos que
+#     sugiere el enunciado (§3.1 y §3.2) y lo que falta definir.
+#   - Los nombres deben ser los mismos que use codigo/modelos.py (persona A). Los bloques
+#     marcados «POR CONFIRMAR» dependen de cómo A y B implementen la nieve, Nash y M4b.
+#
+# Formato: parametro: [mínimo, máximo]   # unidad · fuente del rango
+# Restricciones: [menor, mayor] significa menor < mayor.
+
+M1:
+  parametros:
+    Sc: [10.0, 1000.0]     # mm · §3.1, umbral de almacenamiento para ET potencial
+    k: [0.001, 0.99]       # 1/d · §3.1, fracción diaria de descarga
+
+M2:
+  parametros:
+    FC: [20.0, 800.0]      # mm · §3.2, capacidad conceptual del suelo
+    beta: [0.5, 6.0]       # – · §3.2, no linealidad de la recarga
+    LP: [0.1, 1.0]         # – · §3.2, umbral relativo de ET
+    PERC: [0.0, 10.0]      # mm/d · §3.2, percolación máxima
+    k1: [0.01, 0.99]       # 1/d · §3.2, descarga rápida
+    k2: [0.001, 0.3]       # 1/d · §3.2, descarga lenta
+  restricciones:
+    - [k2, k1]             # k2 < k1 (§3.2)
+
+nieve:                     # POR CONFIRMAR con A: grado-día por unidad de elevación (decisión D2)
+  parametros:
+    TT: [-2.0, 3.0]        # °C · umbral lluvia/nieve y de fusión (rango habitual de HBV; Seibert y Vis, 2012)
+    CFMAX: [1.0, 10.0]     # mm/(°C·d) · factor grado-día
+  # Opcional, a discutir: SFCF [0.5, 1.5], corrección de nevadas. Ojo: puede «inventar» la P de
+  # alta montaña que CR2MET no ve (C = 0.70 con v2.5 y 0.90 con v2.0).
+
+ETp:                       # multiplicador calibrable opcional de la ETp (§2); cuenta como un parámetro más
+  parametros:
+    fETp: [0.5, 1.5]       # – · ETp del modelo = fETp · ETo FAO-56 (Tarea 2)
+
+Nash:                      # POR CONFIRMAR con A (§4.1): se estiman aparte, con HBV fijo
+  parametros:
+    n: [1.0, 10.0]         # número de reservorios
+    k: [0.1, 10.0]         # d · constante de cada reservorio
+
+M4b:                       # POR CONFIRMAR con B: FC_i = λ·AWC_i (§3.4)
+  parametros:
+    lambda: [0.1, 3.0]     # – · factor global (λ absorbe profundidad efectiva y escala)

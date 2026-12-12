@@ -1,0 +1,28 @@
+Verificaciones de codigo/protocolo.py (parametros/protocolo.yaml)
+
+OK    calentamiento de 456 días (mínimo 365)
+OK    calentamiento y A no se superponen (0 días en común)
+OK    calentamiento y B no se superponen (0 días en común)
+OK    A y B no se superponen (0 días en común)
+OK    el calentamiento termina (1981-03-31) antes del primer bloque (1981-04-01)
+OK    bloques de duración comparable: {'A': 6940, 'B': 7305} días (cociente 0.95, mínimo 0.80)
+OK    A: 19 años hidrológicos completos (1981/1982–1999/2000)
+OK    B: 20 años hidrológicos completos (2000/2001–2019/2020)
+OK    los 39 años clasificados están dentro de los bloques
+OK    terciles: 13 secos, 13 medios y 13 húmedos
+OK    clases ordenadas por P: seco ≤ 811 < medio 814–1151 < húmedo ≥ 1217 mm/año
+OK    V1: calibración en A (6595 días válidos) y validación en B (7012 días válidos), sin días en común
+OK    V1: ningún día de calibración ni de validación cae en el calentamiento
+OK    V1: solo entran días con caudal observado (no hay relleno)
+OK    V2: calibración en B (7012 días válidos) y validación en A (6595 días válidos), sin días en común
+OK    V2: ningún día de calibración ni de validación cae en el calentamiento
+OK    V2: solo entran días con caudal observado (no hay relleno)
+OK    V3: calibración en humedo (4490 días válidos) y validación en seco (4633 días válidos), sin días en común
+OK    V3: ningún día de calibración ni de validación cae en el calentamiento
+OK    V3: solo entran días con caudal observado (no hay relleno)
+OK    V3: el tercil medio queda fuera de calibración y validación
+OK    V4: calibración en seco (4633 días válidos) y validación en humedo (4490 días válidos), sin días en común
+OK    V4: ningún día de calibración ni de validación cae en el calentamiento
+OK    V4: solo entran días con caudal observado (no hay relleno)
+OK    V4: el tercil medio queda fuera de calibración y validación
+OK    ε común del NSE log = 0.01970 mm/d (= 0.01 · q̄ de A ∪ B), positivo

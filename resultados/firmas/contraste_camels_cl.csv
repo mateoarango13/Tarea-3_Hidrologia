@@ -1,0 +1,7 @@
+firma,CAMELS_CL_1979_2010,tarea3_1980_2010,diferencia_relativa_pct
+q medio (mm/d),2.188,2.182,-0.2901
+BFI Ladson α = 0.925,0.8134,0.7798,-4.135
+pendiente de la curva de duración,1.623,1.634,0.692
+caudal bajo: «Q5» CAMELS = nuestro Q95 (mm/d),0.7945,0.8035,1.123
+caudal alto: «Q95» CAMELS = nuestro Q5 (mm/d),5.423,5.421,-0.04934
+día de la mitad del caudal (desde 1-abr),236.3,238.4,0.8733

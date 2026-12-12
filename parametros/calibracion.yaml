@@ -1,0 +1,45 @@
+# Presupuesto, semillas y lista de calibraciones (§5) y muestreo de equifinalidad (§6.3) · Tarea 3 · G02
+#
+# ESTADO: PROPUESTA de la Persona C (Tomás Gómez), 2026-12-09. Igual que rangos.yaml, debe quedar
+# en un commit ANTERIOR a la primera calibración con caudal observado (§3B.3).
+# Lo lee codigo/calibrar.py (leer_configuracion).
+
+evolucion_diferencial:          # scipy.optimize.differential_evolution (SciPy 1.17.0)
+  estrategia: best1bin
+  popsize: 15                   # individuos por generación = 15 × número de parámetros
+  maxiter: 150                  # generaciones máximas: cota de (150 + 1)·15·n evaluaciones
+  tol: 0.0001                   # convergencia: desviación de la población ≤ tol·|media|
+  atol: 0.0
+  mutacion: [0.5, 1.0]          # factor de mutación con variación entre generaciones (dithering)
+  recombinacion: 0.7
+  init: latinhypercube
+  polish: false                 # sin pulido local: la solución reportada es la de DE
+
+semillas:
+  principal: 2026               # todas las calibraciones de referencia
+  robustez_V1_M2: [2027, 2028]  # V1 de M2 se repite con otras dos semillas; se reportan las tres
+
+bloques_parametros:             # qué bloques de rangos.yaml calibra cada modelo · POR CONFIRMAR con A y B
+  M1: [M1]                      # reservorio lineal sin nieve (decisión D2: nieve solo en HBV)
+  M2: [M2, nieve]
+  M4a: [M2, nieve]              # los mismos parámetros que M2, compartidos por las 5 unidades
+  M4b: [M2, nieve, M4b]         # FC_i = λ·AWC_i: λ reemplaza a FC (ver quitar_en)
+quitar_en:
+  M4b: [FC]
+
+calibraciones:                  # las 8 de referencia (§5.1): 7 con NSE + M2 con KGE en A y evaluado en B
+  - {id: V1_M1, modelo: M1, experimento: V1, criterio: NSE}
+  - {id: V1_M2, modelo: M2, experimento: V1, criterio: NSE}
+  - {id: V1_M4a, modelo: M4a, experimento: V1, criterio: NSE}
+  - {id: V1_M4b, modelo: M4b, experimento: V1, criterio: NSE}
+  - {id: V2_M2, modelo: M2, experimento: V2, criterio: NSE}
+  - {id: V3_M2, modelo: M2, experimento: V3, criterio: NSE}
+  - {id: V4_M2, modelo: M2, experimento: V4, criterio: NSE}
+  - {id: V1_M2_KGE, modelo: M2, experimento: V1, criterio: KGE}
+
+equifinalidad:                  # §6.3
+  muestreo: hipercubo_latino    # scipy.stats.qmc.LatinHypercube, independiente de la población de DE
+  n_conjuntos: 5000             # ≥ 2000; se descartan los que violan k2 < k1 (≈ 14 %) y se reporta cuántos
+  semilla: 2026
+  delta_nse: 0.05               # aceptables: NSE en A ≥ NSE óptimo (V1_M2) − 0.05
+  minimo_aceptables: 20

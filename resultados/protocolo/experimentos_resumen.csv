@@ -1,0 +1,5 @@
+experimento,calibracion,validacion,cal_anios,cal_dias_periodo,cal_dias_q_validos,cal_P_media_mm_anio,cal_q_media_mm_d,val_anios,val_dias_periodo,val_dias_q_validos,val_P_media_mm_anio,val_q_media_mm_d
+V1,A,B,19,6940,6595,1134.0,2.1229,20,7305,7012,950.0,1.8261
+V2,B,A,20,7305,7012,950.0,1.8261,19,6940,6595,1134.0,2.1229
+V3,humedo,seco,13,4747,4490,1493.5,2.735,13,4748,4633,646.2,1.2761
+V4,seco,humedo,13,4748,4633,646.2,1.2761,13,4747,4490,1493.5,2.735
