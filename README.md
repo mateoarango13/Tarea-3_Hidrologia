@@ -44,3 +44,79 @@ $env:T3_CRUDOS = "$HOME\datos_crudos_t3"
 
 Los enlaces de descarga y los md5 están en `datos/METADATOS.md`. El paso 5 termina con error si
 algún chequeo falla; el resultado queda en `datos/base/verificaciones_base.txt`.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `codigo/` | Lectura (`lectura.py`), pasos diarios (`modelos.py`), simulador (`simular.py`), Nash (`nash.py`), balance independiente (`balance.py`), métricas, protocolo, calibración, firmas, SCS-CN (`scs_cn.py`), suelos (`suelos.py`) |
+| `codigo/experimentos/` | Un script por experimento (§4, §6); cada uno exige su hipótesis con commit |
+| `codigo/pruebas/` | Pruebas con `pytest`: laboratorios 1, 2, 4, 6, 7, 8, 10 y 11, conservación de masa, casos límite (§3A.4) |
+| `parametros/` | Rangos y protocolo (fijados antes de calibrar), configuración de calibración, tormentas y parametrizaciones; `soluciones/` con los JSON calibrados |
+| `hipotesis/` | Predicciones escritas por el equipo antes de cada experimento (§3B.2) |
+| `auditoria/` | Auditoría del agente (§3B.3), tabla proceso–ecuación–código y hoja del seguimiento manual de HBV (§3A.5) |
+| `ia/` | Registro y declaración de uso de IA de cada integrante (§3B.4) |
+| `resultados/`, `figuras/` | Salidas de los scripts (cada carpeta de experimento trae `procedencia.json` con commit, hipótesis y soluciones usadas) |
+| `informe/` | Informe y presentación en PDF |
+
+## Modelos
+
+| Modelo | Qué es | Dónde |
+|---|---|---|
+| M1 | Reservorio con ET limitada por almacenamiento (§3.1) | `modelos.paso_m1` |
+| M2 | HBV agregado: nieve grado-día por banda de elevación, un suelo y dos reservorios (§3.2) | `modelos.paso_nieve`, `modelos.paso_hbv` |
+| M2N | M2 con tránsito de Nash de la descarga rápida (§4.1) | `nash.py` |
+| M4a | HBV por unidad de elevación con parámetros comunes (§3.4) | mismo paso diario con arreglos por unidad |
+| M4b | M4a con FCᵢ = λ·AWCᵢ (§3.4) | ídem |
+
+Todos se corren con `simular.simulador_para(modelo)`, el mismo simulador en calibración, validación
+y experimentos. Tabla proceso–ecuación–código: [auditoria/tabla_proceso_ecuacion_codigo.md](auditoria/tabla_proceso_ecuacion_codigo.md).
+
+## Cómo correr todo
+
+Desde la raíz del repositorio, con el entorno activado (en macOS o Linux, `python3` y rutas con `/`):
+
+```powershell
+python codigo/correr_todo.py --lista     # pasos, en orden, y la hipótesis que exige cada uno
+python codigo/correr_todo.py             # corre todo lo que ya tiene su hipótesis con commit
+```
+
+Orden: pruebas → protocolo → balance de largo plazo → firmas observadas → suelos → calibraciones
+(exige C1) → calentamiento → auditoría → tabla de calibraciones (C1) → sensibilidad y equifinalidad
+(C2) → Nash (A1) → M1–M2 (A2) → tormentas SCS-CN (A3) → análisis profundo de M2 (A4) → M2–M4 (B1)
+→ análisis profundo de M4b (B2) → actividades de suelos (B3). Un experimento sin hipótesis con
+commit se detiene y queda PENDIENTE; los demás siguen. Las 8 calibraciones tardan unos 10 minutos.
+
+Cada script también corre solo, por ejemplo `python codigo/experimentos/sensibilidad.py`. Con
+`--prueba --salida <carpeta temporal>` corren con un caudal **sintético** y fuera de `resultados/`:
+sirven para revisar que el código funciona sin adelantar ningún resultado.
+
+| Semilla | Uso |
+|---|---|
+| 2026 | Todas las calibraciones de referencia, el hipercubo latino de equifinalidad (5000 conjuntos) y de calentamiento (500), el caudal sintético del modo prueba |
+| 2027, 2028 | Repeticiones de V1_M2 para la robustez de la calibración |
+
+Evolución diferencial de SciPy 1.17 (`best1bin`, población 15 × n parámetros, 150 generaciones,
+tol 10⁻⁴, sin pulido), evaluada por lotes (`vectorized=True`, `updating="deferred"`). Ver
+[parametros/calibracion.yaml](parametros/calibracion.yaml) y [parametros/protocolo.yaml](parametros/protocolo.yaml).
+
+## Pruebas, auditoría y entrega
+
+```powershell
+python -m pytest -q codigo/pruebas        # pruebas físicas y de laboratorio
+python auditoria/correr_auditoria.py      # nueve riesgos de §3B.3 → auditoria/resultados_auditoria.md
+python auditoria/seguimiento_hbv.py       # hoja del seguimiento manual de dos días de HBV (§3A.5)
+python codigo/armar_zip.py                # ZIP desde el último commit, descomprimido y probado desde cero
+```
+
+`armar_zip.py` exige el árbol de trabajo limpio y deja `T3_202602_G02_Arango_Gomez_Salazar.zip`
+en la carpeta de arriba del repositorio, con `.git` completo.
+
+## Fuentes de datos
+
+CAMELS-CL (Alvarez-Garreton et al., 2018) para caudal y atributos; CR2MET v2.5 (Zenodo
+10.5281/zenodo.7529682) para P y T por unidad; ETo FAO-56 de la Tarea 2; ASTER GDEM v3 para las
+unidades de elevación; HiHydroSoil v2.0 (Simons et al., 2020) y OpenLandMap (Hengl, 2018) para
+suelos; Carsel y Parrish (1988) para los parámetros de van Genuchten por clase; ERA5-Land, GLEAM,
+TerraClimate y MOD16 (Tarea 2) para contrastar la ET de largo plazo. Detalle, licencias y md5 en
+[datos/METADATOS.md](datos/METADATOS.md).

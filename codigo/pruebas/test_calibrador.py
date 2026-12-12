@@ -13,7 +13,9 @@
 6. Una métrica no definida se penaliza Y SE CUENTA.
 
 M1 se copia aquí tal como está en el enunciado (§3A.2), solo para estas pruebas. El M1 oficial
-lo implementa la persona A en codigo/modelos.py.
+está en codigo/modelos.py; test_m1_del_andamio_coincide_con_el_oficial comprueba que son iguales.
+7. El camino vectorizado (población entera por llamada, vectorized=True) recupera un M2 gemelo y
+   pasa la verificación «mismo simulador».
 """
 import json
 
@@ -121,3 +123,33 @@ def test_archivos_de_parametros_se_leen():
     cfg = leer_configuracion()
     assert cfg["presupuesto"].polish is False and cfg["semillas"]["principal"] == 2026
     assert len(cfg["calibraciones"]) == 8
+
+
+def test_m1_del_andamio_coincide_con_el_oficial(forzamiento):
+    from lectura import forzamientos_sinteticos
+    from simular import simular
+    P, ETp, _ = forzamiento
+    par = {"Sc": 150.0, "k": 0.05}
+    oficial = simular("M1", forzamientos_sinteticos(P, ETp), par)["q"].to_numpy()
+    assert np.allclose(oficial, simular_m1(P, ETp, par), rtol=0, atol=1e-12)
+
+
+def test_calibracion_vectorizada_con_m2_gemelo():
+    """Camino por lotes con el M2 oficial, 3 años de forzamiento real de la cuenca (sin caudal observado)."""
+    from lectura import forzamientos_sinteticos
+    from simular import Simulador
+    c = leer_cuenca().loc["1980-01-01":"1983-03-31"]
+    F = forzamientos_sinteticos(c["P_mm"].to_numpy(), c["ETp_mm"].to_numpy(), T=c["Tmed_C"].to_numpy())
+    sim = Simulador("M2", F)
+    verdad = {"FC": 300.0, "beta": 2.5, "LP": 0.6, "PERC": 1.5, "k1": 0.25, "k2": 0.03, "TT": 0.5, "CFMAX": 3.5}
+    obs = sim(verdad)["q"].to_numpy().copy()
+    cal = np.asarray(c.index >= pd.Timestamp("1981-04-01"))
+    rangos, restr = leer_rangos(["M2", "nieve"])
+    res = calibrar(sim, obs, cal, rangos, semilla=2026, presupuesto=Presupuesto(popsize=10, maxiter=40),
+                   restricciones=restr, mascaras_eval={"validacion": ~cal})
+    assert res["evaluacion_vectorizada"] and res["actualizacion_de"] == "deferred"
+    assert res["verificacion_mismo_simulador"]["coinciden"]
+    assert res["evaluaciones_contadas"] > res["de"]["nfev"]          # SciPy cuenta lotes, no simulaciones
+    assert res["evaluaciones_contadas"] <= res["max_evaluaciones_teorico"]
+    assert res["cumple_restricciones"]
+    assert res["metricas"]["calibracion"]["NSE"] > 0.95

@@ -1,0 +1,23 @@
+modelo,conjunto,compartimento,S_inicial_mm,S_final_mm,entradas_mm,salidas_mm,dS_mm,residual_acumulado_mm,residual_max_abs_dia_mm,cierra
+M1,parámetros de referencia,S,0,23.5472,42222.8,42199.2,23.5472,8.22985e-13,1.42109e-13,True
+M2,parámetros de referencia,SWE (nieve),0,0,28662.6,28662.6,0,5.49343e-13,3.4639e-13,True
+M2,parámetros de referencia,SM (suelo),125,44.1427,42226.8,42307.7,-80.8573,1.77378e-12,4.26326e-14,True
+M2,parámetros de referencia,U (superior),0,0,18431.2,18431.2,0,3.33913e-14,5.32907e-15,True
+M2,parámetros de referencia,L (inferior),0,0.342131,11279.7,11279.4,0.342131,3.14256e-13,7.10543e-15,True
+M2,parámetros de referencia,Total,125,44.4849,42226.8,42307.4,-80.5151,2.8152e-12,5.91527e-13,True
+M2N,parámetros de referencia,SWE (nieve),0,0,28662.6,28662.6,0,5.49343e-13,3.4639e-13,True
+M2N,parámetros de referencia,SM (suelo),125,44.1427,42226.8,42307.7,-80.8573,1.77378e-12,4.26326e-14,True
+M2N,parámetros de referencia,U (superior),0,0,18431.2,18431.2,0,3.33913e-14,5.32907e-15,True
+M2N,parámetros de referencia,L (inferior),0,0.342131,11279.7,11279.4,0.342131,3.14256e-13,7.10543e-15,True
+M2N,parámetros de referencia,Tránsito de Nash,0,3.86182e-14,7151.47,7151.47,3.86182e-14,1.4021e-15,3.55271e-15,True
+M2N,parámetros de referencia,Total,125,44.4849,42226.8,42307.4,-80.5151,2.84476e-12,6.50147e-13,True
+M4a,parámetros de referencia,SWE (nieve),0,0,28662.6,28662.6,0,5.49343e-13,3.4639e-13,True
+M4a,parámetros de referencia,SM (suelo),125,44.1168,42226.8,42307.7,-80.8832,1.10606e-14,8.39329e-14,True
+M4a,parámetros de referencia,U (superior),0,0,22442.4,22442.4,0,6.77477e-14,8.88178e-15,True
+M4a,parámetros de referencia,L (inferior),0,0.307384,7059.5,7059.2,0.307384,2.76063e-13,1.04361e-14,True
+M4a,parámetros de referencia,Total,125,44.4242,42226.8,42307.4,-80.5758,9.75726e-13,6.5592e-13,True
+M4b,parámetros de referencia,SWE (nieve),0,0,28662.6,28662.6,0,5.49343e-13,3.4639e-13,True
+M4b,parámetros de referencia,SM (suelo),137.684,46.3646,42226.8,42318.2,-91.3191,4.92717e-13,7.37188e-14,True
+M4b,parámetros de referencia,U (superior),0,0,22000.2,22000.2,0,1.78098e-13,8.88178e-15,True
+M4b,parámetros de referencia,L (inferior),0,0.291189,7031.5,7031.21,0.291189,2.21113e-13,9.4369e-15,True
+M4b,parámetros de referencia,Total,137.684,46.6557,42226.8,42317.9,-91.0279,1.43543e-12,5.00933e-13,True

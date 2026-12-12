@@ -1,0 +1,42 @@
+# Módulo C (§4.2): tormentas de diseño, SCS-CN e hidrograma triangular · Tarea 3 · G02
+#
+# ESTADO: PROPUESTA (12-dic) para que la persona A (Mateo) la confirme o la cambie ANTES de
+# escribir y hacer commit de hipotesis/A3_*.md. Después no se toca sin dejar registro en Git.
+# La lee codigo/experimentos/tormentas_scs.py.
+#
+# Por qué esta cuenca: SCS-CN y el hidrograma triangular son para cuencas pequeñas; la cuenca del
+# Maipo (4839 km²) no lo es. La IDF de la Tarea 2 es de San Juan (Puerto Rico), así que se usa con
+# la microcuenca de la Tarea 2, que está en el mismo sitio (IDF y cuenca coherentes). La otra opción
+# del enunciado es la cuenca hipotética del laboratorio (bloque «laboratorio»). Hay que discutir en el
+# informe por qué el ejercicio no se extiende a la cuenca completa.
+
+usar: tarea2                    # tarea2 | laboratorio
+
+tarea2:
+  nombre: "Microcuenca urbana de la Tarea 2 (San Juan, Puerto Rico)"
+  area_km2: 2.0607              # datos/insumos/modulo_c/microcuenca_resumen.json
+  CN_II: 80.42                  # TR-55, grupo hidrológico C SUPUESTO; 51 % construido (coberturas_C.csv)
+  tc_min: 47.8                  # Kirpich (1940); fórmulas de la Tarea 2 entre 36.5 y 104.0 min
+  tc_alternativos_min: [36.5, 47.8, 69.6, 104.0]   # TR-55, Kirpich, retardo SCS, Témez (sensibilidad de Qp)
+  idf: tarea2                   # i = a(T)/(d + θ)^η, variante A′ (GEV-LMOM), válida d 10–1440 min, T 2–100 años
+  dt_min: 10                    # Δt = 10 min: mínimo de validez de la IDF y < tc/4
+  tormentas:                    # tres tormentas contrastantes (periodo de retorno, duración y posición del pico)
+    - {id: T10_d1h_centrado, T: 10, duracion_h: 1, posicion: 0.5}
+    - {id: T100_d1h_centrado, T: 100, duracion_h: 1, posicion: 0.5}
+    - {id: T10_d6h_adelantado, T: 10, duracion_h: 6, posicion: 0.25}
+
+laboratorio:
+  nombre: "Cuenca hipotética del laboratorio 8 (100 km²)"
+  area_km2: 100.0
+  CN_II: 75.0
+  Tp_h: 3.0                     # el laboratorio da Tp directamente
+  tc_alternativos_min: []
+  idf: laboratorio              # K = 1200, m = 0.2, θ = 10 min, η = 0.8
+  dt_min: 30
+  tormentas:
+    - {id: T25_d6h_centrado, T: 25, duracion_h: 6, posicion: 0.5}
+    - {id: T100_d6h_centrado, T: 100, duracion_h: 6, posicion: 0.5}
+    - {id: T25_d12h_adelantado, T: 25, duracion_h: 12, posicion: 0.25}
+
+condiciones_antecedentes: [I, II, III]   # CN(I) seca, CN(II) normal, CN(III) húmeda (Chow et al., 1988)
+lambda_Ia: 0.2                           # Ia = 0.2·S

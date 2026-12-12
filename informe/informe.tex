@@ -1,0 +1,191 @@
+% Informe de la Tarea 3 · Hidrología 202602 · G02 · máximo 35 páginas sin anexos (§7.1)
+% ESQUELETO (12-dic): la IA escribió solo las partes factuales (datos, modelos, protocolo, pruebas).
+% Los recuadros «PENDIENTE» son del equipo: resultados, contraste con las hipótesis, interpretación
+% física y conclusiones (§3B.1). Compilar desde informe/:  latexmk -pdf informe.tex
+% Al terminar, copie informe.pdf como T3_202602_G02_informe.pdf.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx,xcolor,float,caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figuras/}}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\pendiente}[1]{\par\noindent\fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{PENDIENTE (equipo).} #1}}\par\medskip}
+% Figura que todavía puede no existir: si falta, deja un recuadro con la ruta.
+\newcommand{\figura}[4][\linewidth]{\begin{figure}[H]\centering
+  \IfFileExists{../figuras/#2}{\includegraphics[width=#1]{#2}}{\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}\texttt{figuras/\detokenize{#2}}\\(se genera al correr el experimento)\vspace{1.2cm}}}}
+  \caption{#3}\label{#4}\end{figure}}
+
+\title{Tarea 3 · Modelación hidrológica conceptual de la cuenca del río Maipo en El Manzano}
+\author{Mateo Arango \and Tomás Gómez \and Bryan Salazar\\[2pt]
+\small Hidrología 202602 · Grupo G02 · Universidad Nacional de Colombia, sede Medellín}
+\date{13 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+%======================================================================
+\section{Introducción}
+La cuenca del río Maipo en El Manzano (DGA 5710001, CAMELS-CL) drena \(4839\ \mathrm{km^2}\) de los
+Andes de Chile central. Es una cuenca de régimen nival: la fracción de la precipitación que cae
+como nieve es 0.71, el 7.2\,\% del área está cubierta por glaciares y el caudal máximo mensual
+ocurre en verano, cuando casi no llueve. El embalse El Yeso regula parte del caudal (índice de
+alteración IAI\(_Q\) de 19.9\,\%). El índice de flujo base de CAMELS-CL es 0.81.
+
+\pendiente{Preguntas del trabajo e hipótesis principales (resumen de \texttt{hipotesis/}), y por qué
+eligieron los módulos B (suelos y flujo subsuperficial) y C (eventos de diseño).}
+
+%======================================================================
+\section{Datos y métodos}
+\subsection{Datos y control de calidad}
+El caudal diario viene de CAMELS-CL (Alvarez-Garreton et al., 2018), convertido a lámina con
+\(q = 86.4\,Q/A\) (\(Q\) en \(\mathrm{m^3/s}\), \(A\) en \(\mathrm{km^2}\), \(q\) en mm/d). Los 644
+días sin caudal del período 1980--2020 se dejan sin dato: ninguna métrica los rellena. La
+precipitación y la temperatura son de CR2MET v2.5 (0.05°, Zenodo 10.5281/zenodo.7529682),
+promediadas en cada unidad de elevación. La ETp es la ETo FAO-56 de la Tarea 2. Los suelos vienen
+de HiHydroSoil v2.0 (Simons et al., 2020) y OpenLandMap (Hengl, 2018) en seis capas de 0 a 200 cm.
+Las fuentes, licencias y verificaciones están en \texttt{datos/METADATOS.md}; la auditoría
+comprueba los hashes de los 123 archivos de datos (riesgo 7).
+
+\subsection{Unidades de elevación}
+Cinco unidades (U1 \(<2000\) m, U2 2000--3000 m, U3 3000--3500 m, U4 3500--4000 m y U5 \(>4000\) m)
+con pesos de área \(w_i = A_i/A\) de 0.107, 0.291, 0.237, 0.199 y 0.166.
+\figura[0.62\linewidth]{suelos/mapa_awc_unidades.png}{Unidades de elevación y agua disponible del suelo
+(AWC) de 0 a 1 m, con la capacidad de campo a 100 cm y a 330 cm de succión.}{fig:unidades}
+
+\subsection{Modelos}
+Todos los modelos avanzan un día con una función de paso que no recibe el caudal observado; el
+mismo simulador (\texttt{simular.simulador\_para}) se usa en calibración, validación y
+experimentos. La tabla proceso--ecuación--código está en el anexo y en
+\texttt{auditoria/tabla\_proceso\_ecuacion\_codigo.md}.
+\figura{esquemas/esquemas_modelos.png}{Compartimentos y flujos de M1, M2 (con tránsito de Nash
+opcional) y M4.}{fig:esquemas}
+
+\paragraph{M1.} \(W = S_{t-1} + P_t\); \(E = \min[W,\ ETp\min(1, W/S_c)]\); \(q = k(W-E)\); \(S_t = W - E - q\).
+
+\paragraph{Nieve por banda.} \(\text{nevada} = P\) si \(T < TT\); \(SWE^* = SWE_{t-1} + \text{nevada}\);
+\(\text{fusión} = \min[CFMAX\max(T - TT, 0),\ SWE^*]\).
+
+\paragraph{M2 (HBV).} La entrada líquida ponderada por área alimenta un único suelo:
+\begin{align*}
+R &= P\,(SM/FC)^{\beta}, & X &= \max(0, W - FC), & E &= \min[W,\ ETp\min(1, W/(LP\cdot FC))],\\
+D &= \min(PERC, U^*), & q_r &= k_1(U^* - D), & q_b &= k_2 L^*, \quad q = q_r + q_b.
+\end{align*}
+
+\paragraph{M2N (Nash).} Solo se transita \(q_r\), con pesos diarios
+\(w_j = \Gamma_{\mathrm{reg}}(n,(j+1)/k) - \Gamma_{\mathrm{reg}}(n, j/k)\), truncados a \(10^{-6}\) y
+normalizados; el agua en tránsito es un almacenamiento más del balance.
+
+\paragraph{M4a y M4b.} El mismo paso diario por unidad, con su P, T y ETp; \(q = \sum_i w_i q_i\).
+En M4b, \(FC_i = \lambda\,AWC_i\).
+
+\paragraph{SCS-CN (módulo C).} \(S = 25400/CN - 254\), \(I_a = 0.2S\), \(P_e\) sobre la lluvia
+acumulada, tormentas de bloques alternos con la IDF de la Tarea 2 e hidrograma unitario
+triangular (\(T_b = 2.67\,T_p\), \(Q_p = 2A/(3.6\,T_b)\) por mm). El código reproduce los
+laboratorios 7 y 8.
+
+\subsection{Protocolo de calibración y validación}
+Calentamiento del 1 de enero de 1980 al 31 de marzo de 1981, excluido de las métricas. Bloque A:
+abril de 1981 a marzo de 2000 (19 años hidrológicos); bloque B: abril de 2000 a marzo de 2020 (20 años).
+Los años se clasifican en terciles de P anual (seco \(\le 813\) mm, húmedo \(> 1173\) mm).
+Experimentos: V1 (A\(\to\)B), V2 (B\(\to\)A), V3 (húmedos\(\to\)secos) y V4 (secos\(\to\)húmedos).
+Evolución diferencial de SciPy 1.17 (\texttt{best1bin}, población \(15\times\) número de parámetros,
+150 generaciones, tol \(10^{-4}\), sin pulido), semilla 2026; V1 de M2 se repite con 2027 y 2028.
+Criterio NSE en las ocho calibraciones de referencia y KGE en una más de M2. Los rangos y el
+protocolo quedaron en un commit anterior a la primera calibración (\texttt{parametros/}).
+\figura[0.85\linewidth]{protocolo/anios_bloques_terciles.png}{Años hidrológicos, bloques A y B y clases por terciles de P.}{fig:protocolo}
+
+\subsection{Pruebas y auditoría}
+Las pruebas automáticas (\texttt{codigo/pruebas}, \texttt{pytest}) reproducen los laboratorios 1, 2, 4,
+6, 7, 8, 10 y 11, y comprueban que no aparece ni desaparece agua, que no hay estados negativos con
+ETp extrema y que el balance independiente cierra por día y por compartimento con tolerancia
+\(10^{-9}\) mm (\(10^{-6}\) mm acumulado). La auditoría del agente (§3B.3) prueba los nueve riesgos;
+sus resultados están en el anexo.
+\pendiente{Seguimiento manual de dos días de HBV (\texttt{auditoria/seguimiento\_hbv/hoja.md}) y su
+comparación con el código; un error que el equipo corrigió y cómo lo verificó (§3A.5).}
+
+%======================================================================
+\section{Resultados y discusión física}
+\subsection{Balance de largo plazo}
+\begin{table}[H]\centering\small
+\caption{Balance de largo plazo en A \(\cup\) B (33 años con caudal completo; mm/año).}\label{tab:balance}
+\begin{tabular}{lrrrr}\toprule
+Estimación & P & q & ET & \(\omega\) de Fu \\ \midrule
+P \(-\) q con CR2MET v2.5 & 1025.5 & 713.2 & 312.3 & 1.35 \\
+P \(-\) q con CR2MET v2.0 (Tarea 2) & 805.1 & 713.2 & 91.9 & 1.09 \\
+ERA5-Land / GLEAM / TerraClimate / MOD16 & --- & --- & 279 / 310 / 325 / 330 & --- \\ \bottomrule
+\end{tabular}\end{table}
+\figura[0.9\linewidth]{balance_largo_plazo/budyko_fu.png}{Posición de la cuenca en el espacio de Budyko.}{fig:budyko}
+\pendiente{Interpretación: coeficiente de escorrentía 0.70, ET de cierre frente a los productos,
+efecto de los derechos consuntivos (\(\approx 141\) mm/año como cota) y de la regulación.}
+
+\subsection{Calibración y validación V1--V4}
+\pendiente{Tabla de parámetros y métricas por configuración y período
+(\texttt{resultados/tabla\_calibraciones/parametros\_metricas.csv}) y figura
+\texttt{tabla\_calibraciones/nse\_calibracion\_validacion.png}; contraste con la hipótesis C1;
+suficiencia del calentamiento con las soluciones (\texttt{calentamiento/calentamiento.png}).}
+
+\subsection{Análisis profundo de los almacenamientos de M2 y M4b}
+\pendiente{Series sincronizadas de B y de los tres episodios (\texttt{analisis\_profundo/}),
+balances por compartimento y por episodio, tiempos de vaciado; contraste con A4 y B2.}
+
+\subsection{Firmas hidrológicas}
+\figura[0.8\linewidth]{firmas/ciclo_mensual_observado.png}{Ciclo mensual observado.}{fig:ciclo}
+\pendiente{Firmas simuladas frente a observadas (\texttt{tabla\_calibraciones/firmas\_V1.csv}),
+curvas de duración y ciclo mensual de B, BFI frente a \(q_b/q\).}
+
+\subsection{Sensibilidad y equifinalidad}
+\pendiente{Figuras de \texttt{sensibilidad/} y \texttt{equifinalidad/}; contraste con C2.}
+
+\subsection{Hidrogramas unitarios y tormentas de diseño}
+\pendiente{M2 con y sin Nash (\texttt{nash/}, A1) y tormentas SCS-CN (\texttt{tormentas\_scs/}, A3).}
+
+\subsection{Comparación de modelos}
+\pendiente{M1--M2 (A2) y M2--M4a--M4b (B1), con \texttt{comparaciones/}.}
+
+\subsection{Módulo B: suelos y flujo subsuperficial}
+\figura[0.9\linewidth]{suelos/perfiles_suelo.png}{Perfiles de textura y propiedades hidráulicas por unidad.}{fig:perfiles}
+\pendiente{Curvas \(\theta(\psi)\) y \(K(\theta)\), ejemplo de Darcy y acuífero libre
+(\texttt{resultados/suelos/}), actividades 4 y 6 (\texttt{actividades\_suelos/}); contraste con B3.}
+
+%======================================================================
+\section{Conclusiones}
+\pendiente{Respuestas a las preguntas de la introducción, sin resultados nuevos.}
+
+\section{Uso de IA}
+\pendiente{Resumen de la declaración de §3B.4 (\texttt{ia/}) y los dos ejemplos de razonamiento socrático de §3A.6.}
+
+\section*{Referencias}
+\begin{small}\begin{itemize}\setlength\itemsep{1pt}
+\item Alvarez-Garreton, C. et al. (2018). The CAMELS-CL dataset. \emph{Hydrol. Earth Syst. Sci.}, 22, 5817--5846.
+\item Bergström, S. (1995). The HBV model. En V. P. Singh (ed.), \emph{Computer Models of Watershed Hydrology}, 443--476.
+\item Boisier, J. P. et al. (2018). CR2MET: a high-resolution precipitation and temperature dataset for Chile. EGU General Assembly.
+\item Carsel, R. F. y Parrish, R. S. (1988). Developing joint probability distributions of soil water retention characteristics. \emph{Water Resour. Res.}, 24(5), 755--769.
+\item Chow, V. T., Maidment, D. R. y Mays, L. W. (1988). \emph{Applied Hydrology}. McGraw-Hill.
+\item Fu, B. P. (1981). On the calculation of the evaporation from land surface. \emph{Sci. Atmos. Sin.}, 5, 23--31.
+\item Gupta, H. V. et al. (2009). Decomposition of the mean squared error and NSE performance criteria. \emph{J. Hydrol.}, 377, 80--91.
+\item Klemeš, V. (1986). Operational testing of hydrological simulation models. \emph{Hydrol. Sci. J.}, 31(1), 13--24.
+\item Nash, J. E. (1957). The form of the instantaneous unit hydrograph. \emph{IAHS Publ.}, 45, 114--121.
+\item Seibert, J. y Vis, M. J. P. (2012). Teaching hydrological modeling with a user-friendly catchment-runoff-model software package. \emph{Hydrol. Earth Syst. Sci.}, 16, 3315--3325.
+\item Simons, G. et al. (2020). \emph{HiHydroSoil v2.0}. FutureWater Report 213.
+\item Storn, R. y Price, K. (1997). Differential evolution. \emph{J. Global Optim.}, 11, 341--359.
+\item van Genuchten, M. Th. (1980). A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. \emph{Soil Sci. Soc. Am. J.}, 44, 892--898.
+\end{itemize}\end{small}
+
+\appendix
+\section{Hipótesis registradas (§3B.2)}
+\pendiente{Incluir las hipótesis de \texttt{hipotesis/} con el hash del commit de cada una.}
+\section{Cuaderno de predicciones}
+\pendiente{Exportado desde la página de la tarea.}
+\section{Auditoría del agente (§3B.3)}
+\pendiente{\texttt{auditoria/resultados\_auditoria.md} con la revisión cruzada del equipo.}
+\section{Tablas proceso--ecuación--código (§3A.5)}
+\pendiente{\texttt{auditoria/tabla\_proceso\_ecuacion\_codigo.md}, revisada por el equipo.}
+\end{document}

@@ -40,9 +40,9 @@ ETp:                       # multiplicador calibrable opcional de la ETp (§2); 
     fETp: [0.5, 1.5]       # – · ETp del modelo = fETp · ETo FAO-56 (Tarea 2)
 
 Nash:                      # POR CONFIRMAR con A (§4.1): se estiman aparte, con HBV fijo
-  parametros:
-    n: [1.0, 10.0]         # número de reservorios
-    k: [0.1, 10.0]         # d · constante de cada reservorio
+  parametros:              # nombres con sufijo _nash para no confundirlos con k de M1 (12-dic)
+    n_nash: [1.0, 10.0]    # número de reservorios
+    k_nash: [0.1, 10.0]    # d · constante de cada reservorio
 
 M4b:                       # POR CONFIRMAR con B: FC_i = λ·AWC_i (§3.4)
   parametros:

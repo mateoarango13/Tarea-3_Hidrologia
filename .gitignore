@@ -20,3 +20,16 @@ datos_crudos/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# LaTeX: auxiliares y borradores (el PDF que se entrega es informe/T3_202602_G02_*.pdf)
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.nav
+informe/*.snm
+informe/*.fls
+informe/*.fdb_latexmk
+informe/*.synctex.gz
+informe/informe.pdf
+informe/presentacion.pdf

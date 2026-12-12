@@ -1,0 +1,42 @@
+% Presentación de la sustentación · Tarea 3 · G02 · ESQUELETO (12-dic): estructura y figuras ya
+% generadas; el mensaje de cada diapositiva lo escribe el equipo. Compilar: latexmk -pdf presentacion.tex
+% Al terminar, copie presentacion.pdf como T3_202602_G02_presentacion.pdf.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern,graphicx,booktabs}
+\usetheme{default}\usecolortheme{dove}\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\graphicspath{{../figuras/}}
+\newcommand{\pendiente}[1]{\begin{block}{PENDIENTE (equipo)}\small #1\end{block}}
+\newcommand{\fig}[2][0.8\textheight]{\IfFileExists{../figuras/#2}{\includegraphics[height=#1]{#2}}{\fbox{\texttt{figuras/\detokenize{#2}}}}}
+
+\title{Modelación hidrológica conceptual del río Maipo en El Manzano}
+\author{Mateo Arango · Tomás Gómez · Bryan Salazar}
+\institute{Hidrología 202602 · G02}
+\date{Tarea 3}
+\begin{document}
+\frame{\titlepage}
+\begin{frame}{La cuenca y las preguntas}
+4839 km² · régimen nival (71\,\% de la P como nieve) · 7.2\,\% de glaciares · El Yeso regula · BFI 0.81
+\pendiente{Pregunta central y las hipótesis que se contrastan.}
+\end{frame}
+\begin{frame}{Datos y balance de largo plazo}\centering\fig[0.72\textheight]{balance_largo_plazo/budyko_fu.png}
+\pendiente{Mensaje: ¿qué dice C = 0.70 y la ET de cierre frente a los productos?}\end{frame}
+\begin{frame}{Modelos}\centering\fig[0.78\textheight]{esquemas/esquemas_modelos.png}\end{frame}
+\begin{frame}{Protocolo: bloques A y B, años secos y húmedos}\centering\fig[0.8\textheight]{protocolo/anios_bloques_terciles.png}\end{frame}
+\begin{frame}{Verificación: pruebas, balance y auditoría}
+\begin{itemize}\item Laboratorios 1, 2, 4, 6, 7, 8, 10 y 11 reproducidos con el código.
+\item Balance independiente por compartimento: residual \(<10^{-9}\) mm por día.
+\item Nueve riesgos de la auditoría del agente.\end{itemize}
+\pendiente{Seguimiento manual de dos días de HBV y un error que corrigieron.}\end{frame}
+\begin{frame}{Calibración y validación V1--V4}\pendiente{\texttt{tabla\_calibraciones/nse\_calibracion\_validacion.png} y contraste con C1.}\end{frame}
+\begin{frame}{Almacenamientos de M2 en tres episodios}\pendiente{\texttt{analisis\_profundo/M2\_*.png} y contraste con A4.}\end{frame}
+\begin{frame}{M2 frente a M4a y M4b}\pendiente{\texttt{comparaciones/} y contraste con B1 y B2.}\end{frame}
+\begin{frame}{Sensibilidad y equifinalidad}\pendiente{\texttt{sensibilidad/} y \texttt{equifinalidad/}; contraste con C2.}\end{frame}
+\begin{frame}{Módulo B: suelos}\centering\fig[0.55\textheight]{suelos/perfiles_suelo.png}
+\pendiente{Curvas, Darcy y actividades 4 y 6; contraste con B3.}\end{frame}
+\begin{frame}{Módulo C: Nash y tormentas de diseño}\pendiente{\texttt{nash/} y \texttt{tormentas\_scs/}; contraste con A1 y A3.}\end{frame}
+\begin{frame}{Conclusiones y uso de IA}\pendiente{Respuestas a las preguntas; qué hizo la IA y qué hizo el equipo.}\end{frame}
+\end{document}

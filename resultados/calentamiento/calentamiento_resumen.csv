@@ -1,0 +1,9 @@
+ciclos_previos,modelo,n_lhs_validos,fraccion_lhs_suficiente,dif_q_fin_cal_mediana_lhs,dif_q_fin_cal_p95_lhs,dif_q_fin_cal[central],suficiente[central],dif_q_fin_cal[lento (k mínimo)],suficiente[lento (k mínimo)],dif_q_fin_cal[lento (k2 mínimo)],suficiente[lento (k2 mínimo)]
+0,M1,500,0.994,0,5.5668e-12,0,True,0.08935,False,,
+0,M2,428,0.73364,0.00051758,0.14736,7.2642e-05,True,,,0.29422,False
+0,M4a,428,0.75935,0.00045992,0.1103,2.2008e-05,True,,,0.26,False
+0,M4b,430,0.72326,0.00053756,0.14843,6.1398e-05,True,,,0.26402,False
+3,M1,500,1,0,0,0,True,0.029946,False,,
+3,M2,428,0.99299,4.8524e-14,1.648e-05,2.3939e-15,True,,,0.098095,False
+3,M4a,428,0.99299,1.3419e-12,7.1177e-05,0,True,,,0.086613,False
+3,M4b,430,0.99302,1.4522e-12,9.6041e-05,2.4702e-15,True,,,0.087922,False

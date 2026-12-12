@@ -96,7 +96,7 @@ def correr_una(cal: dict, simulador, q_obs, m: pd.DataFrame, eps: float, cfg: di
         filas.append({"id": cal["id"], "modelo": cal["modelo"], "experimento": cal["experimento"],
                       "criterio": cal["criterio"], "semilla": semilla, "periodo": periodo,
                       **{k: v for k, v in met.items() if k != "motivos"},
-                      "segundos_calibracion": round(res["segundos"], 1), "nfev": res["de"]["nfev"],
+                      "segundos_calibracion": round(res["segundos"], 1), "simulaciones": res["evaluaciones_contadas"],
                       "convergio": res["de"]["success"], "archivo": ruta.name,
                       **{f"par_{k}": v for k, v in res["parametros"].items()}})
     return res, filas

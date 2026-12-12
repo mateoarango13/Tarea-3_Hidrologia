@@ -1,6 +1,69 @@
-# Revisión del avance · Tarea 3 · estado al 9-dic-2026
+# Revisión del avance · Tarea 3 · estado al 12-dic-2026
 
-> **Documento interno. No va en el ZIP.** Lo preparó Tomás Gómez (persona C) con Claude Code; el registro está en `ia/registro_gomez.md`.
+> Actualización del 12-dic (sábado). Debajo sigue la revisión del 9-dic como registro histórico (solo se corrigió la nota sobre el ZIP).
+> **Lo que falta y cómo hacerlo, paso a paso: [PASO_A_PASO_T3.md](PASO_A_PASO_T3.md).**
+
+## 0. Estado al 12-dic
+
+**Remoto (consultado el 12-dic).** `origin/main` está en `08d4b7f`: la base de datos de Mateo, el PR #1
+de Tomás (persona C) y el reparto para 3 integrantes (`6ec6e23`, Mateo). La única otra rama,
+`persona-c-experimentos`, ya está fusionada. No hay forks, PR abiertos ni issues. **Mateo y Bryan no
+han subido código de modelos.** Si tienen algo local, hay que compararlo con la rama nueva antes de fusionar.
+
+**Lo que se hizo el 12-dic** en la rama `completar-nucleo-t3`, todavía sin commit. Lo escribió la IA
+con Tomás; el detalle está en `ia/registro_gomez.md`:
+
+| Pieza | Archivos | Verificación |
+|---|---|---|
+| Lectura de forzantes y caudal | `codigo/lectura.py` | Nunca lee q al simular (riesgo 1 de la auditoría) |
+| Modelos M1, nieve y HBV | `codigo/modelos.py` | Laboratorios 1, 2 y 4; transcripción literal del enunciado (riesgo 6) |
+| Simulador único M1, M2, M2N, M4a y M4b | `codigo/simular.py` | Lote = corrida individual (diferencia < 1e−15); experimento gemelo de M2 recupera los 8 parámetros |
+| Balance independiente | `codigo/balance.py` | Cierra en los 5 modelos (≈ 7e−13 mm por día) |
+| Tránsito de Nash | `codigo/nash.py` | Pesos = integrales del hidrograma gamma; volumen conservado; laboratorio 6 |
+| Balance de largo plazo (§2) | `codigo/balance_largo_plazo.py`, `resultados/balance_largo_plazo/` | C = 0.70; ET de cierre 312 mm/año frente a 279–330 de los productos de la Tarea 2 |
+| Calentamiento (§5.1) | `codigo/calentamiento.py`, `resultados/calentamiento/` | Hallazgo: 24–28 % de los conjuntos de HBV no se estabilizan sin ciclos previos (decisión de Tomás) |
+| SCS-CN y tormentas (módulo C) | `codigo/scs_cn.py`, `codigo/experimentos/tormentas_scs.py`, `parametros/tormentas_scs.yaml` | Laboratorios 7 y 8 exactos; volumen = 1.000 |
+| Suelos (§6.0A) | `codigo/suelos.py`, `codigo/experimentos/actividades_suelos.py`, `parametros/parametrizaciones_hbv.yaml` | Laboratorios 10 y 11; actividades 1 y 3 hechas; la 2, la 4 y la 6 esperan la hipótesis B3 |
+| Experimentos §4 y §6 | `codigo/experimentos/` (8 scripts) | Probados solo con caudal **sintético** (`--prueba`); cada uno exige su hipótesis con commit |
+| Auditoría (§3B.3) | `auditoria/correr_auditoria.py` | 7 PASA y 2 PENDIENTE (los riesgos 2 y 8 necesitan las calibraciones reales) |
+| Evidencias de comprensión (§3A.5) | `auditoria/tabla_proceso_ecuacion_codigo.md`, `auditoria/seguimiento_hbv.py`, `figuras/esquemas/` | El verificador del seguimiento manual acepta un cálculo independiente (90/90) |
+| Hipótesis | `hipotesis/A1…A4`, `B1…B3` (plantillas **sin predicciones**) | — |
+| Entrega | `codigo/correr_todo.py`, `codigo/armar_zip.py`, `README.md`, `informe/*.tex` | ZIP de prueba: descomprimido, `git status` limpio y 99 pruebas pasan desde cero |
+
+**Estado por sección del enunciado:**
+
+| § | Qué pide | Estado al 12-dic | Falta (quién) |
+|---|---|---|---|
+| 2 | Balance de largo plazo | Calculado y graficado | Interpretación (todos) |
+| 3.1–3.4, 3.6 | Modelos y balance de masa | Hechos y probados | Que cada uno pueda explicarlos (todos) |
+| 3A.4 | Pruebas físicas | 99 pruebas pasan | — |
+| 3A.5 | Tabla proceso–ecuación–código; seguimiento manual de dos días de HBV; un error corregido | Tabla y hoja listas | Revisar la tabla, hacer el seguimiento a mano y escribir el error (todos) |
+| 3A.6 | Dos ejemplos de diálogo socrático | — | Todos |
+| 3B.2 | Hipótesis antes de cada experimento | 9 plantillas | C1, C2 (Tomás); A1–A4 (Mateo); B1–B3 (Bryan) |
+| 3B.3 | Auditoría del agente | 7 PASA, 2 PENDIENTE | Volver a correr tras calibrar; revisión cruzada (Bryan coordina) |
+| 3B.4 | Declaración de IA | Registro de Tomás por confirmar | Registros de Mateo y Bryan |
+| 4.1 | Nash | Script listo | A1 (Mateo) |
+| 4.2 | SCS-CN y tormentas | Script y configuración propuesta | Sitio y A3 (Mateo) |
+| 5 | Calibración V1–V4 | Lista para correr (≈ 10 min) | Decisiones de calentamiento y rangos, y C1 (Tomás) |
+| 6.0 | Análisis profundo de M2 y M4b | Script listo | A4 (Mateo), B2 (Bryan) |
+| 6.0A | Física de suelos | Actividades 1 y 3 hechas | Actividades 2, 4 y 6 con B3 (Bryan) |
+| 6.1 | Firmas | Observadas hechas; simuladas, script listo | Calibraciones |
+| 6.2–6.3 | Sensibilidad y equifinalidad | Scripts listos | C2 (Tomás) |
+| 6.4 | Comparación de modelos | Scripts listos | A2 (Mateo), B1 (Bryan) |
+| 7.1 | Informe, presentación y ZIP | Esqueletos en LaTeX; `armar_zip.py` probado | Redacción (todos); congelar el domingo a las 4 p. m. |
+
+**Riesgos para el fin de semana:**
+1. Todo depende de que Tomás decida el calentamiento y los rangos y suba C1 **hoy**; sin eso nadie
+   puede correr experimentos.
+2. Si Mateo o Bryan tienen modelos propios sin subir, hay que elegir una sola versión antes de calibrar.
+3. Las hipótesis tienen que quedar en un commit antes de cada corrida. Los scripts lo exigen, así que
+   una hipótesis tardía retrasa el resultado, no lo invalida.
+
+---
+
+# Revisión del 9-dic (histórico)
+
+> **Documento interno del equipo** (queda en el historial de Git, así que también viaja en el ZIP). Lo preparó Tomás Gómez (persona C) con Claude Code; el registro está en `ia/registro_gomez.md`.
 > Fuentes revisadas: el enunciado (`Tarea 3 _ Hidrología 202602.pdf`), `GUIA_TAREA3.md` y el repositorio remoto (`origin/main`, consultado el 9-dic a las 17:40).
 > **Entrega: domingo 13-dic, 11:59 p. m. Quedan 4 días.** Los números entre paréntesis (§5, §6.3…) remiten al enunciado.
 

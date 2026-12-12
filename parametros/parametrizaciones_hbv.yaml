@@ -1,0 +1,27 @@
+# Actividad 4 de §6.0A (núcleo) y diagnósticos de la actividad 6 (módulo B) · Tarea 3 · G02
+#
+# ESTADO: PROPUESTA (12-dic) para que la persona B (Bryan) la confirme o la cambie ANTES de
+# escribir y hacer commit de hipotesis/B3_*.md. Después no se toca sin dejar registro en Git.
+# La lee codigo/experimentos/actividades_suelos.py.
+#
+# Dos parametrizaciones de HBV (M2) motivadas por el suelo, con la misma lluvia, ETp y SM/FC inicial.
+# Solo cambian FC y PERC; los demás parámetros son comunes (solución V1_M2 si existe; si no,
+# «respaldo»). PERC NO se iguala a Ks ni k2 a una conductividad (§6.0A): PERC es una tasa conceptual
+# de paso del almacenamiento superior al inferior; aquí solo se ordena según el drenaje relativo.
+
+SM_rel_inicial: 0.5            # idéntica humedad relativa inicial en todas las corridas
+base: V1_M2                    # parámetros comunes; si la solución no existe se usa «respaldo»
+respaldo: {beta: 2.0, LP: 0.7, k1: 0.2, k2: 0.02, TT: 0.0, CFMAX: 4.0}
+
+parametrizaciones:
+  P1:
+    nombre: "Franco arenoso local (HiHydroSoil)"
+    FC: 275.0     # mm · Σ (A_i/A)·AWC_i de 0–1 m con θFC a 100 cm (resultados/suelos/almacenamiento_por_unidad.csv)
+    PERC: 3.0     # mm/d · drenaje relativamente libre (Ks de 35–40 cm/d en superficie y ≈ 12 cm/d en el subsuelo)
+  P2:
+    nombre: "Arcilla hipotética contrastante (Carsel y Parrish, 1988)"
+    FC: 76.0      # mm · [θ(330 cm) − θ(15 000 cm)]·1 m con los parámetros de la clase Clay
+    PERC: 0.5     # mm/d · drenaje lento (Ks de la clase: 4.8 cm/d)
+
+ventana_figura: auto           # auto = año hidrológico más lluvioso del bloque B y el siguiente; o [AAAA-MM-DD, AAAA-MM-DD]
+racha_seca_min_d: 30           # rachas con P < 1 mm/d de al menos 30 días («¿por qué sigue la descarga sin lluvia?»)

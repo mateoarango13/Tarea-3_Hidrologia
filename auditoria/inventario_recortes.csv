@@ -1,0 +1,18 @@
+archivo,linea,operacion,justificacion
+codigo/modelos.py,46,"np.minimum(W, ETp * np.minimum(1.0, W / Sc))","Ecuación de ET de M1 (§3.1): E = min[W, ETp·min(1, W/Sc)]."
+codigo/modelos.py,65,"np.where(T < TT, P, 0.0)","Fase de la precipitación (umbral TT, decisión D2): no recorta estados."
+codigo/modelos.py,68,"np.minimum(CFMAX * np.maximum(T - TT, 0.0), SWE_star)",Fusión grado-día: no hay fusión bajo TT y no se funde más nieve de la que existe (SWE*).
+codigo/modelos.py,95,"np.maximum(0.0, W - FC)","Excedente por saturación X = max(0, W − FC) (§3.2)."
+codigo/modelos.py,96,"np.minimum(W, FC)","W = min(W, FC) (§3.2): el exceso ya salió como X."
+codigo/modelos.py,97,"np.minimum(W, ETp * np.minimum(1.0, W / (LP * FC)))","Ecuación de ET de HBV (§3.2): E = min[W, ETp·min(1, W/(LP·FC))]."
+codigo/modelos.py,100,"np.minimum(PERC, U_star)","Percolación D = min(PERC, U*) (§3.2)."
+codigo/modelos.py,46,"np.minimum(1.0, W / Sc)",Parte de la ecuación de ET de M1 (§3.1).
+codigo/modelos.py,68,"np.maximum(T - TT, 0.0)",Fusión potencial nula bajo el umbral TT (rutina grado-día).
+codigo/modelos.py,97,"np.minimum(1.0, W / (LP * FC))",Parte de la ecuación de ET de HBV (§3.2).
+codigo/simular.py,82,max(a.size for a in arr.values()),Tamaño de la población; no toca estados ni flujos.
+codigo/scs_cn.py,50,"np.maximum(P - Ia, 0.0)",Ecuación SCS-CN: Pe = 0 si P ≤ Ia (§4.2).
+codigo/scs_cn.py,81,"min(int(np.floor(posicion * n)), n - 1)",Índice del bloque mayor dentro de la tormenta; no toca láminas ni caudales.
+codigo/scs_cn.py,101,"np.where(t <= Tp_h, subida, np.clip(bajada, 0.0, None))",Forma del hidrograma triangular: rama de subida hasta Tp y de bajada hasta Tb.
+codigo/scs_cn.py,101,"np.clip(bajada, 0.0, None)","Hidrograma triangular: ordenadas fuera de [0, Tb] valen 0 (forma del HU)."
+codigo/scs_cn.py,75,abs(n * dt_h - duracion_h),Validación de entrada: la duración debe ser múltiplo de Δt.
+codigo/scs_cn.py,122,Q.max(),Caudal pico reportado (diagnóstico); no modifica la serie.

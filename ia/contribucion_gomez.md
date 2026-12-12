@@ -2,7 +2,8 @@
 
 **Rol:** persona C, "Experimentos": calibración, firmas, sensibilidad y equifinalidad (`GUIA_TAREA3.md`, sección 4).
 **Periodo:** desde el 9 de diciembre de 2026.
-**Estado:** todo está en la copia local. **Nada está en un commit todavía.**
+**Estado al 12-dic:** lo del 9-dic está en `main` (PR #1, commit `ae8f62c`). Lo del 12-dic está en la rama
+`completar-nucleo-t3`, todavía sin commit.
 
 Este documento resume lo que hice en la Tarea 3, en orden y con los archivos que lo respaldan. Cómo usé la IA (Claude Code con Claude Opus 5.5), qué verifiqué y qué corregí está en `ia/registro_gomez.md`. El estado del grupo y las decisiones pendientes están en `REVISION_AVANCE_T3.md`.
 
@@ -22,6 +23,12 @@ Este documento resume lo que hice en la Tarea 3, en orden y con los archivos que
 | Hipótesis | Plantillas de V1–V4 (C1) y de sensibilidad y equifinalidad (C2) | `hipotesis/` | **Por llenar** |
 | Pruebas | 38 pruebas automatizadas | `codigo/pruebas/` | Pasan |
 | Uso de IA | Registro de IA | `ia/registro_gomez.md` | Por confirmar |
+| 12-dic · Núcleo de modelos | M1, M2, M2N, M4a y M4b con un solo simulador; balance independiente | `codigo/lectura.py`, `modelos.py`, `simular.py`, `balance.py`, `nash.py` | Listo y probado; lo revisan Mateo y Bryan |
+| 12-dic · Calentamiento | Suficiencia con estados seco y húmedo y con ciclos previos | `codigo/calentamiento.py`, `resultados/calentamiento/` | **Decisión mía antes de calibrar** |
+| 12-dic · Experimentos | Un script por experimento, con puerta de hipótesis; probados solo con caudal sintético | `codigo/experimentos/` | Esperan hipótesis y calibraciones |
+| 12-dic · Auditoría | Nueve riesgos de §3B.3 | `auditoria/` | 7 PASA, 2 PENDIENTE |
+| 12-dic · Entrega | `correr_todo.py`, `armar_zip.py`, README y esqueletos del informe y la presentación | `codigo/`, `README.md`, `informe/` | Listos para usar |
+| Pruebas (total al 12-dic) | 99 pruebas automatizadas | `codigo/pruebas/` | Pasan |
 
 ---
 
@@ -82,32 +89,19 @@ Están en `resultados/protocolo/verificaciones_protocolo.txt`.
 | Recesión de invierno (abril–septiembre) | k_r = 0.982/d, τ ≈ 56 d | — |
 | Recesión de deshielo (octubre–marzo) | τ ≈ 28 d. **No se interpreta como almacenamiento**: mezcla deshielo y vaciado, y en B el exponente b sale negativo. | — |
 
-## 6. Lo que falta de mi parte
+## 6. Lo que falta de mi parte (actualizado el 12-dic)
+
+El paso a paso completo, con comandos, está en `PASO_A_PASO_T3.md`. Lo mío, en orden:
 
 | Pieza (§) | Depende de | Cuándo |
 |---|---|---|
-| Revisar, decidir y subir protocolo, rangos y presupuesto | Yo | Hoy, 9-dic |
-| Escribir la hipótesis C1 y subirla | Yo | Hoy, antes de calibrar |
-| Prueba de suficiencia del calentamiento: dos estados iniciales contrastantes (§5) | M2 de A | Jue 10 |
-| Las 8 calibraciones más las 2 semillas de robustez de V1 de M2 | M1 y M2 de A; M4a y M4b de B | Jue 10 y vie 11 |
-| Tabla de parámetros y métricas por configuración y periodo, con el costo computacional | Las calibraciones | Vie 11 |
-| Firmas simuladas frente a observadas, incluido el BFI frente al flujo lento simulado | Las calibraciones | Vie 11 |
-| Escribir la hipótesis C2 y subirla | Yo | Antes de la sensibilidad |
-| Script y corridas de sensibilidad (§6.2) | M2 calibrado | Vie 11 |
-| Script y corridas de equifinalidad (§6.3) | M2 calibrado | Vie 11 |
-| Comparación M1–M2 (§6.4) | Las calibraciones | Vie 11 |
-| Redacción de protocolo, calibración y validación, firmas, sensibilidad y equifinalidad | Todo lo anterior | Sáb 12 |
-
-Qué incluye cada script pendiente:
-- **Sensibilidad (§6.2):**
-  - perturbaciones: FC ±25 y ±50 %; ETp y P ±10 y ±20 %; PERC, k1 y k2 ±50 %; SM inicial al 10, 50 y 90 %;
-  - elasticidades;
-  - M1 solo frente a ETp y P.
-- **Equifinalidad (§6.3):**
-  - hipercubo latino con al menos 2000 conjuntos;
-  - al menos 20 conjuntos aceptables;
-  - distribuciones y correlaciones de los parámetros;
-  - envolventes de q, ET y SM en validación.
+| Decidir los ciclos de calentamiento previos y el límite inferior de k₂ (§5.1) | `resultados/calentamiento/` | Sáb 12 |
+| Revisar y justificar protocolo, rangos y presupuesto; subirlos en un commit | Yo | Sáb 12 |
+| Escribir la hipótesis C1, quitar «_PLANTILLA» y subirla | Yo | Sáb 12, antes de calibrar |
+| Correr las 8 calibraciones + 2 semillas (≈ 10 min) y luego la auditoría | Lo anterior | Sáb 12 |
+| Tabla de calibraciones, firmas simuladas y calentamiento con las soluciones | Las calibraciones | Sáb 12 |
+| Escribir la hipótesis C2, subirla y correr sensibilidad y equifinalidad | V1_M2 | Sáb 12 o dom 13 temprano |
+| Redactar protocolo, calibración y validación, firmas, sensibilidad y equifinalidad; integrar el informe | Todo lo anterior | Dom 13, antes de las 4 p. m. |
 
 ## 7. Lo que debo poder explicar en el oral (sin IA)
 
@@ -133,4 +127,6 @@ Qué incluye cada script pendiente:
   - qué significa τ ≈ 56 días en invierno;
   - por qué la recesión de deshielo no es un almacenamiento.
 - **Balance:** por qué el coeficiente de escorrentía pasa de 0.90 a 0.70 entre CR2MET v2.0 y v2.5, y qué implica para la ET y para los parámetros.
+- **Modelos (escritos por la IA el 12-dic):** el orden de cálculo de `paso_hbv`, por qué el balance de
+  `balance.py` es independiente del código que actualiza los estados, y cómo M4 reutiliza el mismo paso diario.
 - **Equifinalidad:** qué es un conjunto aceptable y qué dice una envolvente ancha de SM con una envolvente angosta de q.

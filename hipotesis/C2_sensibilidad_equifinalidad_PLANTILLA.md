@@ -1,4 +1,4 @@
-# Hipótesis antes de la sensibilidad (§6.2), la equifinalidad (§6.3) y la comparación M1–M2 (§6.4) · Persona C
+# Hipótesis antes de la sensibilidad (§6.2) y la equifinalidad (§6.3) · Persona C (Tomás Gómez)
 
 > **PLANTILLA para llenar a mano.** Se escribe cuando M2 ya esté calibrado (V1), pero **antes** de
 > correr los experimentos de sensibilidad y el muestreo de equifinalidad. Va en un commit anterior
@@ -48,11 +48,7 @@ Hipercubo latino de 5000 conjuntos, semilla 2026, aceptables con NSE en A ≥ NS
 
 **Por qué:**
 
-## Comparación M1–M2 (§6.4): ¿qué aporta la complejidad de los procesos?
+## Comparación M1–M2 (§6.4)
 
-¿M2 superará a M1 en validación? ¿En qué firmas se notará más la diferencia (ciclo mensual, fecha
-de la mitad del caudal, Q95, recesiones)? Recuerda que M1 no tiene nieve.
-
-**Mi predicción:**
-
-**Por qué:**
+Con el reparto de 3 personas (commit 6ec6e23) esta hipótesis pasó a la persona A:
+`hipotesis/A2_comparacion_M1_M2_PLANTILLA.md`.

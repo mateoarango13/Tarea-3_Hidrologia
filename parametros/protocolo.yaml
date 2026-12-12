@@ -45,6 +45,12 @@ anio_hidrologico:
 calentamiento:
   inicio: "1980-01-01"
   fin: "1981-03-31"
+  # Spin-up opcional (12-dic): repeticiones del año 1980 ANTES de la corrida, llevando los estados
+  # de un ciclo al siguiente (codigo/simular.py, estados_tras_ciclos). 0 = sin repeticiones.
+  # resultados/calentamiento/ muestra que con 0 ciclos el calentamiento NO basta en ≈ 25 % del
+  # espacio de parámetros de HBV (sobre todo con FC grande). DECISIÓN DE LA PERSONA C antes de
+  # calibrar: dejar 0 y verificar con los parámetros calibrados, o fijar 3 a 5 ciclos.
+  ciclos_previos: 0
 
 bloques:
   A: {inicio: "1981-04-01", fin: "2000-03-31"}
