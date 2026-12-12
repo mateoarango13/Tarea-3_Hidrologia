@@ -49,10 +49,11 @@ y [figuras/calentamiento/calentamiento.png](figuras/calentamiento/calentamiento.
 | 3 | 100 % | 99.3 % en los tres | no llega (Δq ≈ 0.09 mm/d) |
 
 Criterio: |Δq| < 0.01 mm/d al 31-mar-1981 entre un arranque seco y uno húmedo. Tres ciclos alargan
-cada simulación ≈ 7 %. Decida, y escriba la razón en el comentario del archivo:
-- `ciclos_previos` en [parametros/protocolo.yaml](parametros/protocolo.yaml): 0, 3 u otro valor;
-- si se mantiene el límite inferior de k₂ = 0.001 en [parametros/rangos.yaml](parametros/rangos.yaml)
-  (τ de L ≈ 1000 días) o se sube.
+cada simulación ≈ 7 %. Lo que más explica la insuficiencia es **FC** (correlación de Spearman 0.81
+con Δq); k₂ casi no influye (con k₂ ≥ 0.02 sin ciclos solo se llega al 78 %), y acotar FC a la AWC de
+0–2 m (≤ 575 mm) solo llega al 89 %. Decida `ciclos_previos` en
+[parametros/protocolo.yaml](parametros/protocolo.yaml) (0, 3 u otro valor) y escriba la razón en el
+comentario del archivo.
 
 ### 1b. Rangos, protocolo y presupuesto
 

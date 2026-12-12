@@ -179,8 +179,10 @@ Cómo se verificaron máscaras y terciles:
 
 **Hallazgo del 12-dic que no es error y debo decidir:** con el calentamiento de 15 meses y sin ciclos
 previos, entre 24 % y 28 % de los conjuntos de HBV del hipercubo no terminan el calentamiento en
-equilibrio (|Δq| ≥ 0.01 mm/d); son los de FC alto, PERC alto y k₂ bajo. Con 3 ciclos de 1980 queda
-el 99.3 %. Ver `resultados/calentamiento/`.
+equilibrio (|Δq| ≥ 0.01 mm/d). Lo explica sobre todo FC alto (correlación de Spearman 0.81); k₂ casi
+no influye. Con 3 ciclos de 1980 queda el 99.3 %. Ver `resultados/calentamiento/`. Corrección del
+mismo día: en un primer resumen la IA atribuyó el problema también a k₂ bajo y propuso subir su
+límite inferior; al medirlo, subir k₂ apenas cambia la suficiencia (73 % → 78 %).
 
 Los ítems 1 y 2 son los que cuentan para §3B.3 (al menos dos errores del agente detectados y corregidos). Los dos se detectaron con pruebas automatizadas que fallaron. El 1 era el más peligroso: el código corría y la calibración habría terminado con un óptimo aparentemente válido.
 

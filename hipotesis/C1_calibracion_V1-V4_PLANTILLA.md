@@ -40,13 +40,16 @@
   y los glaciares (8 % del área).
 - **Megasequía (2010–):** 9 de los 13 años secos están en B.
 
-## Calentamiento (antes de cualquier calibración)
+## Calentamiento (decisión, no predicción)
 
-¿Bastan 456 días (1980-01-01 a 1981-03-31)? ¿Qué almacenamiento tardará más en «olvidar» su estado
-inicial y por qué? Pista: τ = −1/ln(1 − k) para un reservorio sin entradas.
-¿Qué valores de k₂ del rango [0.001, 0.3] harían insuficiente el calentamiento?
+> La prueba de suficiencia con estados contrastantes ya se corrió el 12-dic, antes de esta hipótesis
+> (`resultados/calentamiento/`). Por eso aquí no va una predicción sino la **decisión** tomada con esa
+> evidencia y su justificación. Decirlo así es más honesto que «predecir» algo ya visto (§3B.2).
 
-**Mi predicción:**
+¿Cuántos ciclos previos se usan (`ciclos_previos` en `parametros/protocolo.yaml`) y por qué? ¿Qué
+almacenamiento es el que tarda en «olvidar» su estado inicial, y por qué ese y no L?
+
+**Decisión:**
 
 **Por qué (mecanismo):**
 
