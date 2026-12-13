@@ -104,6 +104,8 @@ def main(argv=None) -> int:
     ap = argumentos(__doc__.splitlines()[0])
     ap.add_argument("--principal", choices=["calibrar", "eventos"], default="calibrar",
                     help="qué estimación de n y k se usa en la comparación principal")
+    ap.add_argument("--recalibrar", action="store_true",
+                    help="volver a calibrar n y k aunque exista parametros/soluciones/V1_M2N_s2026.json")
     args = ap.parse_args(argv)
     hip = exigir_hipotesis(["nash"], args.prueba)
     res, fig = carpetas("nash", args.salida, args.prueba)
@@ -120,11 +122,18 @@ def main(argv=None) -> int:
     cfg = leer_configuracion()
     rangos, _ = leer_rangos(["Nash"])
     sim_n = simulador_para("M2N", F)
-    r = calibrar(sim_n, q_obs, mcal, rangos, criterio="NSE", semilla=cfg["semillas"]["principal"],
-                 presupuesto=cfg["presupuesto"], fijos=hbv, mascaras_eval={"validacion": mval}, eps=eps)
-    if not args.prueba:
-        guardar_solucion(r, "V1_M2N", "M2N", "V1", directorio=args.soluciones,
-                         notas="solo n_nash y k_nash; HBV fijo en V1_M2")
+    ruta_m2n = Path(args.soluciones) / f"V1_M2N_s{cfg['semillas']['principal']}.json"
+    if ruta_m2n.exists() and not args.prueba and not args.recalibrar:
+        # La calibración de n y k ya está registrada: se reutiliza para que volver a correr el script
+        # (por ejemplo con codigo/correr_todo.py) no agregue filas repetidas al registro de corridas.
+        r = cargar_solucion("V1_M2N", args.soluciones)
+        print(f"Se reutiliza {ruta_m2n.name} (use --recalibrar para repetir la calibración de n y k).")
+    else:
+        r = calibrar(sim_n, q_obs, mcal, rangos, criterio="NSE", semilla=cfg["semillas"]["principal"],
+                     presupuesto=cfg["presupuesto"], fijos=hbv, mascaras_eval={"validacion": mval}, eps=eps)
+        if not args.prueba:
+            guardar_solucion(r, "V1_M2N", "M2N", "V1", directorio=args.soluciones,
+                             notas="solo n_nash y k_nash; HBV fijo en V1_M2")
     est_cal = {"n_nash": r["parametros"]["n_nash"], "k_nash": r["parametros"]["k_nash"]}
 
     elegido = est_cal if args.principal == "calibrar" or not np.isfinite(est_ev["n_nash"]) else est_ev

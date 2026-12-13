@@ -1,0 +1,36 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/analisis_profundo/balance_por_episodio.csv. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Balance por compartimento y por episodio de M4b (V1), en mm de lámina sobre la cuenca.}\label{tab:episodios_M4b}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Episodio & Compartimento & $S_{\mathrm{ini}}$ & $S_{\mathrm{fin}}$ & Entradas & Salidas & $\Delta S$ & Residual \\
+\midrule
+B completo & SWE (nieve) & 406.4 & 0.0 & 13904.2 & 14310.6 & $-$406.4 & $<10^{-9}$ \\
+ & SM (suelo) & 29.8 & 1.5 & 19408.5 & 19436.8 & $-$28.3 & $<10^{-9}$ \\
+ & U (superior) & 0.0 & 0.0 & 13066.9 & 13066.9 & 0.0 & $<10^{-9}$ \\
+ & L (inferior) & 60.8 & 8.0 & 11855.6 & 11908.5 & $-$52.8 & $<10^{-9}$ \\
+ & Total & 497.0 & 9.4 & 19002.1 & 19489.7 & $-$487.6 & $<10^{-9}$ \\
+\midrule
+Creciente & SWE (nieve) & 992.6 & 468.4 & 0.5 & 524.7 & $-$524.3 & $<10^{-9}$ \\
+ & SM (suelo) & 68.0 & 48.3 & 536.5 & 556.2 & $-$19.6 & $<10^{-9}$ \\
+ & U (superior) & 0.0 & 8.6 & 417.3 & 408.7 & 8.6 & $<10^{-9}$ \\
+ & L (inferior) & 208.4 & 232.5 & 298.1 & 274.0 & 24.0 & $<10^{-9}$ \\
+ & Total & 1269.0 & 757.8 & 12.3 & 523.6 & $-$511.3 & $<10^{-9}$ \\
+\midrule
+Recesión & SWE (nieve) & 192.4 & 212.5 & 43.5 & 23.4 & 20.0 & $<10^{-9}$ \\
+ & SM (suelo) & 53.2 & 48.2 & 40.6 & 45.6 & $-$5.0 & $<10^{-9}$ \\
+ & U (superior) & 0.0 & 0.0 & 21.5 & 21.5 & 0.0 & $<10^{-9}$ \\
+ & L (inferior) & 68.2 & 39.7 & 21.5 & 50.0 & $-$28.5 & $<10^{-9}$ \\
+ & Total & 313.9 & 300.4 & 60.6 & 74.1 & $-$13.5 & $<10^{-9}$ \\
+\midrule
+Transición & SWE (nieve) & 448.5 & 534.5 & 945.2 & 859.3 & 86.0 & $<10^{-9}$ \\
+ & SM (suelo) & 39.5 & 52.1 & 1142.6 & 1130.1 & 12.5 & $<10^{-9}$ \\
+ & U (superior) & 0.5 & 2.4 & 804.4 & 802.6 & 1.9 & $<10^{-9}$ \\
+ & L (inferior) & 118.8 & 201.6 & 685.6 & 602.8 & 82.8 & $<10^{-9}$ \\
+ & Total & 607.4 & 790.6 & 1228.6 & 1045.4 & 183.2 & $<10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize Episodios elegidos con reglas fijadas antes de simular (creciente: 2005-12-07 a 2006-02-05; recesión: 2011-04-20 a 2011-06-05; transición: 2008-01-01 a 2008-12-31). Residual = $\Delta S - $(entradas $-$ salidas), calculado con \texttt{codigo/balance.py} a partir de las series guardadas. Fuente: \texttt{resultados/analisis\_profundo/balance\_por\_episodio.csv}.}
+\end{table}

@@ -1,5 +1,8 @@
-% Presentación de la sustentación · Tarea 3 · G02 · ESQUELETO (12-dic): estructura y figuras ya
-% generadas; el mensaje de cada diapositiva lo escribe el equipo. Compilar: latexmk -pdf presentacion.tex
+% Presentación de la sustentación · Tarea 3 · G02 · BORRADOR (12-dic).
+% La IA dejó la estructura y las figuras ya generadas; el MENSAJE de cada diapositiva (la idea física que
+% la figura demuestra) lo escribe el equipo en los recuadros «PENDIENTE» (§3B.1). 10 minutos de
+% exposición: apunten a unas 12 diapositivas y borren las que no usen.
+% Compilar desde informe/: latexmk -pdf presentacion.tex
 % Al terminar, copie presentacion.pdf como T3_202602_G02_presentacion.pdf.
 \documentclass[aspectratio=169,10pt]{beamer}
 \usepackage[utf8]{inputenc}
@@ -14,29 +17,70 @@
 
 \title{Modelación hidrológica conceptual del río Maipo en El Manzano}
 \author{Mateo Arango · Tomás Gómez · Bryan Salazar}
-\institute{Hidrología 202602 · G02}
+\institute{Hidrología 202602 · G02 · Universidad Nacional de Colombia}
 \date{Tarea 3}
 \begin{document}
 \frame{\titlepage}
+
 \begin{frame}{La cuenca y las preguntas}
 4839 km² · régimen nival (71\,\% de la P como nieve) · 7.2\,\% de glaciares · El Yeso regula · BFI 0.81
 \pendiente{Pregunta central y las hipótesis que se contrastan.}
 \end{frame}
-\begin{frame}{Datos y balance de largo plazo}\centering\fig[0.72\textheight]{balance_largo_plazo/budyko_fu.png}
-\pendiente{Mensaje: ¿qué dice C = 0.70 y la ET de cierre frente a los productos?}\end{frame}
+
+\begin{frame}{Datos y balance de largo plazo}\centering\fig[0.62\textheight]{balance_largo_plazo/budyko_fu.png}
+\pendiente{Mensaje: ¿qué dice C = 0.70 y la ET de cierre (312 mm/año) frente a los productos (279--330)?}\end{frame}
+
 \begin{frame}{Modelos}\centering\fig[0.78\textheight]{esquemas/esquemas_modelos.png}\end{frame}
-\begin{frame}{Protocolo: bloques A y B, años secos y húmedos}\centering\fig[0.8\textheight]{protocolo/anios_bloques_terciles.png}\end{frame}
-\begin{frame}{Verificación: pruebas, balance y auditoría}
-\begin{itemize}\item Laboratorios 1, 2, 4, 6, 7, 8, 10 y 11 reproducidos con el código.
+
+\begin{frame}{Protocolo y calentamiento}
+\begin{columns}
+\column{0.5\textwidth}\centering\fig[0.6\textheight]{protocolo/anios_bloques_terciles.png}
+\column{0.5\textwidth}\centering\fig[0.6\textheight]{calentamiento/calentamiento.png}
+\end{columns}
+\pendiente{Por qué 3 ciclos previos de 1980 (73\,\% \(\to\) 99.3\,\% de conjuntos suficientes en M2).}
+\end{frame}
+
+\begin{frame}{Verificación: pruebas, balance, auditoría y seguimiento manual}
+\begin{itemize}\item 101 pruebas automáticas; laboratorios 1, 2, 4, 6, 7, 8, 10 y 11 reproducidos con el código.
 \item Balance independiente por compartimento: residual \(<10^{-9}\) mm por día.
-\item Nueve riesgos de la auditoría del agente.\end{itemize}
-\pendiente{Seguimiento manual de dos días de HBV y un error que corrigieron.}\end{frame}
-\begin{frame}{Calibración y validación V1--V4}\pendiente{\texttt{tabla\_calibraciones/nse\_calibracion\_validacion.png} y contraste con C1.}\end{frame}
-\begin{frame}{Almacenamientos de M2 en tres episodios}\pendiente{\texttt{analisis\_profundo/M2\_*.png} y contraste con A4.}\end{frame}
-\begin{frame}{M2 frente a M4a y M4b}\pendiente{\texttt{comparaciones/} y contraste con B1 y B2.}\end{frame}
-\begin{frame}{Sensibilidad y equifinalidad}\pendiente{\texttt{sensibilidad/} y \texttt{equifinalidad/}; contraste con C2.}\end{frame}
-\begin{frame}{Módulo B: suelos}\centering\fig[0.55\textheight]{suelos/perfiles_suelo.png}
-\pendiente{Curvas, Darcy y actividades 4 y 6; contraste con B3.}\end{frame}
-\begin{frame}{Módulo C: Nash y tormentas de diseño}\pendiente{\texttt{nash/} y \texttt{tormentas\_scs/}; contraste con A1 y A3.}\end{frame}
+\item Nueve riesgos de la auditoría del agente: los nueve PASA.
+\item Seguimiento manual de dos días de HBV: 90 de 90 valores iguales al código.\end{itemize}
+\pendiente{Un error que el equipo corrigió y cómo lo verificó.}\end{frame}
+
+\begin{frame}{Calibración y validación V1--V4}\centering\fig[0.62\textheight]{tabla_final/nse_calibracion_validacion.png}
+\pendiente{Contraste con C1. ¿Por qué LP, \(\beta\) (en M2) y PERC (en M4) quedaron en los bordes de sus rangos?}\end{frame}
+
+\begin{frame}{Firmas en validación}\centering\fig[0.6\textheight]{tabla_final/cdc_y_ciclo_mensual_B.png}
+\pendiente{Qué firma reproduce cada modelo y cuál no.}\end{frame}
+
+\begin{frame}{Almacenamientos de M2 en una creciente}\centering\fig[0.72\textheight]{analisis_profundo/M2_creciente.png}
+\pendiente{Contraste con A4: qué depósito sube primero y cuál sostiene el caudal.}\end{frame}
+
+\begin{frame}{M4b: nieve y suelo por unidad de elevación}\centering\fig[0.62\textheight]{analisis_profundo/M4b_unidades_bloque_B.png}
+\pendiente{Contraste con B2 (y B1: qué aportan el forzamiento por unidad y los suelos).}\end{frame}
+
+\begin{frame}{M1 frente a M2}\centering\fig[0.55\textheight]{comparaciones/M1_vs_M2.png}
+\pendiente{Contraste con A2: qué aporta la complejidad de procesos.}\end{frame}
+
+\begin{frame}{Sensibilidad}\centering\fig[0.66\textheight]{sensibilidad/sensibilidad_M2.png}
+\pendiente{Contraste con C2: elasticidad a P, P frente a ETp, \(k_2\) y Q95.}\end{frame}
+
+\begin{frame}{Equifinalidad}\centering\fig[0.6\textheight]{equifinalidad/puntos_nse_parametros.png}
+\pendiente{0 aceptables con \(\delta = 0.05\) en 42\,804 conjuntos: qué significa y qué se hizo.}\end{frame}
+
+\begin{frame}{Módulo B: suelos}
+\begin{columns}
+\column{0.5\textwidth}\centering\fig[0.5\textheight]{suelos/curvas_retencion_conductividad.png}
+\column{0.5\textwidth}\centering\fig[0.5\textheight]{actividades_suelos/parametrizaciones_medias_anuales.png}
+\end{columns}
+\pendiente{Contraste con B3: FC cambia el balance, PERC reparte entre \(q_r\) y \(q_b\).}\end{frame}
+
+\begin{frame}{Módulo C y Nash}
+\begin{columns}
+\column{0.5\textwidth}\centering\fig[0.5\textheight]{nash/creciente_B.png}
+\column{0.5\textwidth}\centering\fig[0.5\textheight]{tormentas_scs/tormenta_T10_d1h_centrado.png}
+\end{columns}
+\pendiente{Contraste con A1 y A3: redundancia de Nash con \(U\); efecto de la humedad antecedente en \(Q_p\).}\end{frame}
+
 \begin{frame}{Conclusiones y uso de IA}\pendiente{Respuestas a las preguntas; qué hizo la IA y qué hizo el equipo.}\end{frame}
 \end{document}

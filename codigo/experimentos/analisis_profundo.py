@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (argumentos, cargar_solucion, carpetas, escribir_procedencia, exigir_hipotesis,  # noqa: E402
+from comun import (argumentos, cargar_solucion, carpetas, escribir_procedencia, exigir_hipotesis, guardar_fusionando,  # noqa: E402
                    observado)
 from balance import balance  # noqa: E402
 from estilo_figuras import SERIE, TINTA, TINTA_2, aplicar_estilo  # noqa: E402
@@ -166,10 +166,13 @@ def main(argv=None) -> int:
         taus.append({"modelo": mo, "k1": k1, "tau_U_d": -1 / np.log(1 - k1), "k2": k2, "tau_L_d": -1 / np.log(1 - k2),
                      "FC_mm": float(df["FC"].iloc[0]), "SM_rel_medio_B": float((df["SM"] / df["FC"]).loc["2000-04-01":"2020-03-31"].mean()),
                      "fraccion_dias_B_SM_mayor_LP": float(((df["SM"] / df["FC"]) > sol["parametros"]["LP"]).loc["2000-04-01":"2020-03-31"].mean())})
-    tabla = pd.concat(tablas, ignore_index=True)
-    tabla.to_csv(res / "balance_por_episodio.csv", index=False, float_format="%.4f")
-    pd.DataFrame(taus).to_csv(res / "tiempos_de_vaciado.csv", index=False, float_format="%.4f")
-    escribir_procedencia(res, hip, usadas, args.prueba, {"episodios": {k: [str(v[0].date()), str(v[1].date())] for k, v in ep.items()}})
+    # Se corre por partes (M2 con la hipótesis A4 y M4b con la B2): cada parte reemplaza solo sus filas.
+    orden = list(HIP)
+    tabla = guardar_fusionando(pd.concat(tablas, ignore_index=True), res / "balance_por_episodio.csv", "modelo", orden,
+                               float_format="%.4f")
+    guardar_fusionando(pd.DataFrame(taus), res / "tiempos_de_vaciado.csv", "modelo", orden, float_format="%.4f")
+    escribir_procedencia(res, hip, usadas, args.prueba,
+                         {"episodios": {k: [str(v[0].date()), str(v[1].date())] for k, v in ep.items()}}, fusionar=True)
     with pd.option_context("display.width", 220):
         print(pd.DataFrame(taus).round(3).to_string(index=False))
         print(tabla[tabla["compartimento"] == "Total"].round(3).to_string(index=False))

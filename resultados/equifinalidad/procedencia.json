@@ -1,5 +1,5 @@
 {
-  "commit": "392d07e",
+  "commit": "1719b5f",
   "hipotesis": [
     "hipotesis/C2_sensibilidad_equifinalidad.md"
   ],
@@ -7,7 +7,7 @@
     "V1_M2_s2026.json"
   ],
   "modo_prueba_caudal_sintetico": false,
-  "fecha": "2026-12-12T22:21:32",
+  "fecha": "2026-12-12T23:19:53",
   "n_muestra": 50000,
   "semilla": 2026,
   "descartados_k2_mayor_k1": 7196,

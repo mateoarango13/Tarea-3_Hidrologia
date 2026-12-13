@@ -116,11 +116,42 @@ def observado(prueba: bool, F=None):
     return cuenca, m, clasif, prot, eps, q
 
 
-def escribir_procedencia(carpeta: Path, hipotesis: list[str], soluciones: list[str], prueba: bool, extra: dict | None = None):
+def escribir_procedencia(carpeta: Path, hipotesis: list[str], soluciones: list[str], prueba: bool, extra: dict | None = None,
+                         fusionar: bool = False):
+    """Escribe procedencia.json. Con fusionar=True conserva lo que dejó otra parte del mismo script.
+
+    Hace falta cuando un script se corre por partes que escriben en la misma carpeta (por ejemplo,
+    el análisis profundo de M2 y el de M4b): las listas se unen sin repetir y el resto se actualiza.
+    """
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=RAIZ, capture_output=True, text=True).stdout.strip()
     info = {"commit": commit, "hipotesis": hipotesis, "soluciones": soluciones, "modo_prueba_caudal_sintetico": prueba,
             "fecha": pd.Timestamp.now().isoformat(timespec="seconds"), **(extra or {})}
-    (carpeta / "procedencia.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+    ruta = carpeta / "procedencia.json"
+    if fusionar and ruta.exists():
+        previa = json.loads(ruta.read_text(encoding="utf-8"))
+        if previa.get("modo_prueba_caudal_sintetico") == prueba:
+            for clave, valor in previa.items():
+                if isinstance(valor, list) and isinstance(info.get(clave), list):
+                    info[clave] = list(dict.fromkeys(valor + info[clave]))
+                elif clave not in info:
+                    info[clave] = valor
+    ruta.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def guardar_fusionando(tabla: pd.DataFrame, ruta: Path, columna: str, orden: list[str], **kw) -> pd.DataFrame:
+    """Guarda `tabla` reemplazando solo sus filas en `ruta` y conservando las de otras partes.
+
+    `columna` identifica la parte (modelo o comparación) y `orden`, el orden en que se escriben.
+    Sin esto, correr el script por partes borraba los resultados de la parte anterior.
+    """
+    if ruta.exists():
+        previa = pd.read_csv(ruta)
+        previa = previa[~previa[columna].isin(tabla[columna].unique())]
+        tabla = pd.concat([previa, tabla], ignore_index=True)
+    rango = {v: i for i, v in enumerate(orden)}
+    tabla = tabla.sort_values(columna, key=lambda s: s.map(rango).fillna(len(orden)), kind="stable")
+    tabla.to_csv(ruta, index=False, **kw)
+    return tabla
 
 
 def q_exc(q: np.ndarray, p: float) -> float:

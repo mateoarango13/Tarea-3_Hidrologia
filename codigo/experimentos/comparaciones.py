@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (argumentos, cargar_solucion, carpetas, escribir_procedencia, exigir_hipotesis,  # noqa: E402
+from comun import (argumentos, cargar_solucion, carpetas, escribir_procedencia, exigir_hipotesis, guardar_fusionando,  # noqa: E402
                    observado)
 from balance import resumen as resumen_balance  # noqa: E402
 from estilo_figuras import SERIE, TINTA, TINTA_2, aplicar_estilo  # noqa: E402
@@ -136,9 +136,9 @@ def main(argv=None) -> int:
             u = aporte_unidades(dfs[nombre], F.w_u, F.nombres_u, mval)
             u.to_csv(res / f"aporte_unidades_{nombre.split()[0]}.csv", index=False, float_format="%.4f")
 
-    tabla = pd.DataFrame(filas)
-    tabla.to_csv(res / "comparaciones.csv", index=False, float_format="%.5g")
-    escribir_procedencia(res, hip, usadas, args.prueba, {"partes": args.parte})
+    # Se corre por partes (M1_M2 con la hipótesis A2 y M2_M4 con la B1): cada parte reemplaza solo sus filas.
+    tabla = guardar_fusionando(pd.DataFrame(filas), res / "comparaciones.csv", "parte", list(PARTES), float_format="%.5g")
+    escribir_procedencia(res, hip, usadas, args.prueba, {"partes": args.parte}, fusionar=True)
     with pd.option_context("display.width", 220, "display.max_colwidth", 60):
         print(tabla[["parte", "configuracion", "NSE_A", "NSE_B", "KGE_B", "PBIAS_B", "NSElog_B",
                      "balance_max_residual_mm"]].round(3).to_string(index=False))
