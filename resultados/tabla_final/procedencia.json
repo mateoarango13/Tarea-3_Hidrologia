@@ -1,0 +1,21 @@
+{
+  "commit": "5153fa4",
+  "hipotesis": [
+    "hipotesis/C1_calibracion_V1-V4.md"
+  ],
+  "soluciones": [
+    "V1_M1_s2026.json",
+    "V1_M2N_s2026.json",
+    "V1_M2_KGE_s2026.json",
+    "V1_M2_s2026.json",
+    "V1_M2_s2027.json",
+    "V1_M2_s2028.json",
+    "V1_M4a_s2026.json",
+    "V1_M4b_s2026.json",
+    "V2_M2_s2026.json",
+    "V3_M2_s2026.json",
+    "V4_M2_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T22:16:14"
+}

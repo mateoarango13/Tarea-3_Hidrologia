@@ -1,19 +1,19 @@
 # Auditoría del agente (§3B.3) · Tarea 3 · G02
 
-Generado por `python auditoria/correr_auditoria.py` el 2026-12-12 18:14, commit `08d4b7f` (con cambios sin commit).
+Generado por `python auditoria/correr_auditoria.py` el 2026-12-12 22:16, commit `5153fa4`.
 
 PENDIENTE = depende de las calibraciones; vuelva a correr el script después de calibrar.
 
 | # | Riesgo | Prueba | Resultado |
 |---|---|---|---|
 | 1 | El simulador usa caudales observados | Simular con q reemplazado por NaN o permutado | **PASA** |
-| 2 | Calibración y validación usan simuladores distintos | Recalcular la métrica de calibración desde la validación | **PENDIENTE** |
+| 2 | Calibración y validación usan simuladores distintos | Recalcular la métrica de calibración desde la validación | **PASA** |
 | 3 | Datos de validación al calibrar | Máscaras de calibración, validación y calentamiento sin superposición | **PASA** |
 | 4 | Recortes silenciosos de estados | Inventario de max/min/clip con justificación + balance | **PASA** |
 | 5 | Balance de masa tautológico | Balance independiente con las series guardadas | **PASA** |
 | 6 | Ecuaciones modificadas | Laboratorio 4 y transcripción literal del enunciado | **PASA** |
 | 7 | Datos sintéticos o rellenados | Hashes, fuentes y faltantes contra la Tarea 1 | **PASA** |
-| 8 | Rangos o semillas a conveniencia | Commit de rangos anterior a la calibración y todas las semillas | **PENDIENTE** |
+| 8 | Rangos o semillas a conveniencia | Commit de rangos anterior a la calibración y todas las semillas | **PASA** |
 | 9 | Errores de unidades | q = 86.4·Q/A a mano y ETp frente a la Tarea 2 | **PASA** |
 
 ## Detalle
@@ -22,9 +22,9 @@ PENDIENTE = depende de las calibraciones; vuelva a correr el script después de 
 
 Simulación con q original, con q = NaN y con q permutado (semilla 2026): M1: idéntica; M2: idéntica; M2N: idéntica; M4a: idéntica; M4b: idéntica. Menciones a columnas de caudal en los archivos del modelo: ['codigo/lectura.py:7', 'codigo/lectura.py:110', 'codigo/lectura.py:114', 'codigo/lectura.py:115'] (solo se permiten en lectura.leer_caudal, que no usa el simulador).
 
-### 2. Calibración y validación usan simuladores distintos — PENDIENTE
+### 2. Calibración y validación usan simuladores distintos — PASA
 
-Aún no hay soluciones en parametros/soluciones/. Gemelo M2 (3 años, sin caudal observado): NSE desde la evolución diferencial (camino por lotes) = 0.995026300877; recalculado con evaluar() y la corrida individual = 0.995026300877. Repetir después de calibrar: entonces se usan las soluciones reales.
+V1_M1_s2026.json: NSE DE = -0.060876436150, recalculado = -0.060876436150 (igual); V1_M2N_s2026.json: NSE DE = 0.819182296455, recalculado = 0.819182296455 (igual); V1_M2_KGE_s2026.json: KGE DE = 0.904199665441, recalculado = 0.904199665441 (igual); V1_M2_s2026.json: NSE DE = 0.819182383648, recalculado = 0.819182383648 (igual); V1_M2_s2027.json: NSE DE = 0.820825492264, recalculado = 0.820825492264 (igual); V1_M2_s2028.json: NSE DE = 0.820837393309, recalculado = 0.820837393309 (igual); V1_M4a_s2026.json: NSE DE = 0.828108708496, recalculado = 0.828108708496 (igual); V1_M4b_s2026.json: NSE DE = 0.827962801709, recalculado = 0.827962801709 (igual); V2_M2_s2026.json: NSE DE = 0.822810954106, recalculado = 0.822810954106 (igual); V3_M2_s2026.json: NSE DE = 0.822127755006, recalculado = 0.822127755006 (igual); V4_M2_s2026.json: NSE DE = 0.596505222268, recalculado = 0.596505222268 (igual)
 
 ### 3. Datos de validación al calibrar — PASA
 
@@ -36,7 +36,7 @@ V1: cal∩val = 0 d, cal∩calentamiento = 0 d, val∩calentamiento = 0 d (cal 6
 
 ### 5. Balance de masa tautológico — PASA
 
-ΔS = Σentradas − Σsalidas por compartimento y total, con las series guardadas (codigo/balance.py, sin usar W, U*, L* del paso). Tolerancia: 1e-09 mm/día y 1e-06 mm acumulado. Peor residual diario: 6.56e-13 mm en 22 filas (5 corridas). Tabla: auditoria/balance_independiente.csv
+ΔS = Σentradas − Σsalidas por compartimento y total, con las series guardadas (codigo/balance.py, sin usar W, U*, L* del paso). Tolerancia: 1e-09 mm/día y 1e-06 mm acumulado. Peor residual diario: 1.43e-12 mm en 74 filas (16 corridas). Tabla: auditoria/balance_independiente.csv
 
 ### 6. Ecuaciones modificadas — PASA
 
@@ -46,9 +46,9 @@ Laboratorio 4 con paso_m1: E = 2.8, q = 13.44, S = 53.76 (esperado 2.8, 13.44, 5
 
 SHA-256 de 123 archivos en auditoria/hashes_datos.csv. Insumos copiados de T1/T2 contra el md5 del manifiesto: 11 idénticos, 48 idénticos tras normalizar el fin de línea (CRLF/LF de Git), 0 distintos. Días sin caudal: T3 = 644, Tarea 1 = 644; días con q_valido = 0 y caudal relleno: 0. Faltantes en P, T y ETp de la cuenca: 0.
 
-### 8. Rangos o semillas a conveniencia — PENDIENTE
+### 8. Rangos o semillas a conveniencia — PASA
 
-Aún no hay calibraciones. Último commit de rangos/protocolo/calibración: ae8f62c 2026-12-09T18:28:32-05:00; cambios sin commit en esos archivos: M parametros/protocolo.yaml;  M parametros/rangos.yaml. Antes de calibrar deben quedar en un commit (correr_calibraciones.py lo exige).
+Último commit de rangos/protocolo/calibración: ae3e30c 2026-12-12T21:00:29-05:00; primer commit con soluciones: 13ade25 2026-12-12T21:58:05-05:00. Rangos en un ancestro del commit de cada calibración: True. Calibraciones sin cambios pendientes en código/parámetros/datos: True. Semillas registradas por calibración: {'V1_M1': [2026], 'V1_M2': [2026, 2027, 2028], 'V1_M2N': [2026], 'V1_M2_KGE': [2026], 'V1_M4a': [2026], 'V1_M4b': [2026], 'V2_M2': [2026], 'V3_M2': [2026], 'V4_M2': [2026]}. Registro completo: parametros/soluciones/registro_corridas.csv
 
 ### 9. Errores de unidades — PASA
 

@@ -1,0 +1,16 @@
+{
+  "commit": "5153fa4",
+  "hipotesis": [
+    "hipotesis/B1_comparacion_M2_M4a_M4b.md"
+  ],
+  "soluciones": [
+    "V1_M2_s2026.json",
+    "V1_M4a_s2026.json",
+    "V1_M4b_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T22:17:04",
+  "partes": [
+    "M2_M4"
+  ]
+}

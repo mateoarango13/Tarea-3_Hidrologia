@@ -1,0 +1,36 @@
+{
+  "commit": "5153fa4",
+  "hipotesis": [
+    "hipotesis/B3_actividades_suelos.md"
+  ],
+  "soluciones": [
+    "V1_M2_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T22:17:19",
+  "parametros_comunes": {
+    "beta": 0.5000236347374867,
+    "LP": 0.9999541953283377,
+    "k1": 0.04847761359790631,
+    "k2": 0.020450174438831126,
+    "TT": 1.7777178726407752,
+    "CFMAX": 3.7087738852314747
+  },
+  "parametrizaciones": {
+    "P1": {
+      "nombre": "Franco arenoso local (HiHydroSoil)",
+      "FC": 275.0,
+      "PERC": 3.0
+    },
+    "P2": {
+      "nombre": "Arcilla hipotética contrastante (Carsel y Parrish, 1988)",
+      "FC": 76.0,
+      "PERC": 0.5
+    }
+  },
+  "SM_rel_inicial": 0.5,
+  "ventana_figura": [
+    "2005-04-01",
+    "2007-03-31"
+  ]
+}

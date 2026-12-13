@@ -1,0 +1,31 @@
+{
+  "commit": "5153fa4",
+  "hipotesis": [
+    "hipotesis/A1_transito_nash.md"
+  ],
+  "soluciones": [
+    "V1_M2_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T22:16:46",
+  "estimacion_eventos": {
+    "tp_d": 1.0,
+    "tm_d": 4.863856851076474,
+    "n_nash": 1.2588087598849318,
+    "k_nash": 3.8638568510764744,
+    "nota": ""
+  },
+  "estimacion_calibrada": {
+    "n_nash": 1.0281836771442006,
+    "k_nash": 0.10089463798538922
+  },
+  "principal": "calibrar",
+  "elegido": {
+    "n_nash": 1.0281836771442006,
+    "k_nash": 0.10089463798538922
+  },
+  "n_eventos_A": 14,
+  "n_eventos_B": 13,
+  "tp_mediano_observado_B_d": 1.0,
+  "tm_mediano_observado_B_d": 5.552141566585184
+}

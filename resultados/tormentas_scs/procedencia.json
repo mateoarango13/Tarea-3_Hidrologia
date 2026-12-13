@@ -1,0 +1,11 @@
+{
+  "commit": "5153fa4",
+  "hipotesis": [
+    "hipotesis/A3_tormentas_scs.md"
+  ],
+  "soluciones": [],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T22:16:51",
+  "configuracion": "tarea2",
+  "Tp_h": 0.5613333333333332
+}

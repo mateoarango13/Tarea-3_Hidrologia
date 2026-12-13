@@ -1,0 +1,6 @@
+perfil,fuente,theta_r,theta_s,alpha_1_cm,n,Ks_cm_d,clase
+U1 0–5 cm,HiHydroSoil v2.0 (local),0.0410,0.5473,0.0252,1.3943,39.0218,Sandy loam
+U1 100–200 cm,HiHydroSoil v2.0 (local),0.0410,0.4650,0.0148,1.3748,12.8344,Sandy clay loam
+U5 0–5 cm,HiHydroSoil v2.0 (local),0.0410,0.5638,0.0233,1.4020,46.3306,Sandy loam
+"Franco arenoso (clase, referencia)",Carsel y Parrish (1988),0.0650,0.4100,0.0750,1.8900,106.1000,Sandy loam
+Arcilla HIPOTÉTICA contrastante,Carsel y Parrish (1988),0.0680,0.3800,0.0080,1.0900,4.8000,Clay
