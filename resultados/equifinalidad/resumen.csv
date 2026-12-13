@@ -1,8 +1,8 @@
 ,valor
-n_muestra,5000
+n_muestra,50000
 semilla,2026
-descartados_k2_mayor_k1,720
-n_validos,4280
+descartados_k2_mayor_k1,7196
+n_validos,42804
 NSE_optimo_V1_M2,0.8191823836484643
 delta_NSE,0.05
 umbral_NSE,0.7691823836484643
