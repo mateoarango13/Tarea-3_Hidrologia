@@ -1,6 +1,6 @@
 # Auditoría del agente (§3B.3) · Tarea 3 · G02
 
-Generado por `python auditoria/correr_auditoria.py` el 2026-12-12 21:35, commit `c2be6ff` (con cambios sin commit).
+Generado por `python auditoria/correr_auditoria.py` el 2026-12-12 22:16, commit `5153fa4`.
 
 PENDIENTE = depende de las calibraciones; vuelva a correr el script después de calibrar.
 
@@ -24,7 +24,7 @@ Simulación con q original, con q = NaN y con q permutado (semilla 2026): M1: id
 
 ### 2. Calibración y validación usan simuladores distintos — PASA
 
-V1_M1_s2026.json: NSE DE = -0.060876436150, recalculado = -0.060876436150 (igual); V1_M2_KGE_s2026.json: KGE DE = 0.904199665441, recalculado = 0.904199665441 (igual); V1_M2_s2026.json: NSE DE = 0.819182383648, recalculado = 0.819182383648 (igual); V1_M2_s2027.json: NSE DE = 0.820825492264, recalculado = 0.820825492264 (igual); V1_M2_s2028.json: NSE DE = 0.820837393309, recalculado = 0.820837393309 (igual); V1_M4a_s2026.json: NSE DE = 0.828108708496, recalculado = 0.828108708496 (igual); V1_M4b_s2026.json: NSE DE = 0.827962801709, recalculado = 0.827962801709 (igual); V2_M2_s2026.json: NSE DE = 0.822810954106, recalculado = 0.822810954106 (igual); V3_M2_s2026.json: NSE DE = 0.822127755006, recalculado = 0.822127755006 (igual); V4_M2_s2026.json: NSE DE = 0.596505222268, recalculado = 0.596505222268 (igual)
+V1_M1_s2026.json: NSE DE = -0.060876436150, recalculado = -0.060876436150 (igual); V1_M2N_s2026.json: NSE DE = 0.819182296455, recalculado = 0.819182296455 (igual); V1_M2_KGE_s2026.json: KGE DE = 0.904199665441, recalculado = 0.904199665441 (igual); V1_M2_s2026.json: NSE DE = 0.819182383648, recalculado = 0.819182383648 (igual); V1_M2_s2027.json: NSE DE = 0.820825492264, recalculado = 0.820825492264 (igual); V1_M2_s2028.json: NSE DE = 0.820837393309, recalculado = 0.820837393309 (igual); V1_M4a_s2026.json: NSE DE = 0.828108708496, recalculado = 0.828108708496 (igual); V1_M4b_s2026.json: NSE DE = 0.827962801709, recalculado = 0.827962801709 (igual); V2_M2_s2026.json: NSE DE = 0.822810954106, recalculado = 0.822810954106 (igual); V3_M2_s2026.json: NSE DE = 0.822127755006, recalculado = 0.822127755006 (igual); V4_M2_s2026.json: NSE DE = 0.596505222268, recalculado = 0.596505222268 (igual)
 
 ### 3. Datos de validación al calibrar — PASA
 
@@ -36,7 +36,7 @@ V1: cal∩val = 0 d, cal∩calentamiento = 0 d, val∩calentamiento = 0 d (cal 6
 
 ### 5. Balance de masa tautológico — PASA
 
-ΔS = Σentradas − Σsalidas por compartimento y total, con las series guardadas (codigo/balance.py, sin usar W, U*, L* del paso). Tolerancia: 1e-09 mm/día y 1e-06 mm acumulado. Peor residual diario: 1.43e-12 mm en 68 filas (15 corridas). Tabla: auditoria/balance_independiente.csv
+ΔS = Σentradas − Σsalidas por compartimento y total, con las series guardadas (codigo/balance.py, sin usar W, U*, L* del paso). Tolerancia: 1e-09 mm/día y 1e-06 mm acumulado. Peor residual diario: 1.43e-12 mm en 74 filas (16 corridas). Tabla: auditoria/balance_independiente.csv
 
 ### 6. Ecuaciones modificadas — PASA
 
@@ -48,7 +48,7 @@ SHA-256 de 123 archivos en auditoria/hashes_datos.csv. Insumos copiados de T1/T2
 
 ### 8. Rangos o semillas a conveniencia — PASA
 
-Último commit de rangos/protocolo/calibración: ae3e30c 2026-12-12T21:00:29-05:00; primer commit con soluciones: aún sin commit. Rangos en un ancestro del commit de cada calibración: True. Calibraciones sin cambios pendientes en código/parámetros/datos: True. Semillas registradas por calibración: {'V1_M1': [2026], 'V1_M2': [2026, 2027, 2028], 'V1_M2_KGE': [2026], 'V1_M4a': [2026], 'V1_M4b': [2026], 'V2_M2': [2026], 'V3_M2': [2026], 'V4_M2': [2026]}. Registro completo: parametros/soluciones/registro_corridas.csv
+Último commit de rangos/protocolo/calibración: ae3e30c 2026-12-12T21:00:29-05:00; primer commit con soluciones: 13ade25 2026-12-12T21:58:05-05:00. Rangos en un ancestro del commit de cada calibración: True. Calibraciones sin cambios pendientes en código/parámetros/datos: True. Semillas registradas por calibración: {'V1_M1': [2026], 'V1_M2': [2026, 2027, 2028], 'V1_M2N': [2026], 'V1_M2_KGE': [2026], 'V1_M4a': [2026], 'V1_M4b': [2026], 'V2_M2': [2026], 'V3_M2': [2026], 'V4_M2': [2026]}. Registro completo: parametros/soluciones/registro_corridas.csv
 
 ### 9. Errores de unidades — PASA
 

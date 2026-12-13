@@ -2,10 +2,10 @@
   "id": "V1_M2N",
   "modelo": "M2N",
   "experimento": "V1",
-  "fecha_hora": "2026-12-12T21:58:45",
+  "fecha_hora": "2026-12-12T22:16:45",
   "notas": "solo n_nash y k_nash; HBV fijo en V1_M2",
   "git": {
-    "commit": "13ade25",
+    "commit": "5153fa4",
     "cambios_sin_commit_en_codigo_parametros_datos": false
   },
   "versiones": {
@@ -102,8 +102,8 @@
     0.18081770592259838,
     0.18081770354506843
   ],
-  "segundos": 7.123537708001095,
-  "segundos_por_simulacion": 0.011872562846668492,
+  "segundos": 7.366454625000188,
+  "segundos_por_simulacion": 0.012277424375000312,
   "metricas": {
     "calibracion": {
       "n": 6595,
