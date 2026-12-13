@@ -1,0 +1,4 @@
+configuracion,n_nash,k_nash,tp_d,tm_d,n_pesos,masa_truncada,almacen_transito_medio_mm,NSE_A,KGE_A,NSElog_A,PBIAS_A,NSE_B,KGE_B,NSElog_B,PBIAS_B,tp_mediano_eventos_B_d,tm_mediano_eventos_B_d,balance_cierra
+M2 sin tránsito,,,,,,,,0.81918,0.87444,0.74465,-4.3049,0.79747,0.83823,0.64423,-6.003,0,4.9552,True
+M2 + Nash (calibrado en A),1.0282,0.10089,0.0028436,0.10374,2,2.7231e-09,8.6706e-06,0.81918,0.87444,0.74465,-4.3049,0.79747,0.83823,0.64423,-6.003,0,4.9552,True
+M2 + Nash (eventos de A),1.2588,3.8639,1,4.8639,57,8.8409e-07,0.70332,0.8068,0.87012,0.73784,-4.3284,0.78531,0.83545,0.63651,-5.9897,1,5.0128,True

@@ -1,0 +1,15 @@
+{
+  "commit": "13ade25",
+  "hipotesis": [
+    "hipotesis/A2_comparacion_M1_M2.md"
+  ],
+  "soluciones": [
+    "V1_M1_s2026.json",
+    "V1_M2_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T21:58:49",
+  "partes": [
+    "M1_M2"
+  ]
+}

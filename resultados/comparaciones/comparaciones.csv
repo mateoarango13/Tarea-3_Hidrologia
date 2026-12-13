@@ -1,0 +1,3 @@
+parte,configuracion,modelo,n_parametros_calibrados,recalibrado,NSE_A,KGE_A,KGE_r_A,KGE_alfa_A,KGE_beta_A,PBIAS_A,NSElog_A,NSE_B,KGE_B,KGE_r_B,KGE_alfa_B,KGE_beta_B,PBIAS_B,NSElog_B,segundos_calibracion,simulaciones,balance_max_residual_mm,par_Sc,par_k,par_FC,par_beta,par_LP,par_PERC,par_k1,par_k2,par_TT,par_CFMAX
+M1_M2,M1 recalibrado (V1),M1,2,True,-0.060876,0.072125,0.26625,0.47797,0.77627,-22.373,-0.17106,-0.063709,0.072527,0.29243,0.45595,0.74788,-25.212,-0.17339,2.0221,990,3.1264e-13,999.95,0.0025082,,,,,,,,
+M1_M2,M2 recalibrado (V1),M2,8,True,0.81918,0.87444,0.90709,0.92734,0.95695,-4.3049,0.74465,0.79747,0.83823,0.89691,0.89073,0.93997,-6.003,0.64423,52.119,14179,1.0587e-12,,,794.06,0.50002,0.99995,4.7988,0.048478,0.02045,1.7777,3.7088
