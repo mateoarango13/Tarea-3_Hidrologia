@@ -1,0 +1,138 @@
+{
+  "id": "V1_M1",
+  "modelo": "M1",
+  "experimento": "V1",
+  "fecha_hora": "2026-12-12T21:25:59",
+  "notas": "",
+  "git": {
+    "commit": "c2be6ff",
+    "cambios_sin_commit_en_codigo_parametros_datos": false
+  },
+  "versiones": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3"
+  },
+  "parametros": {
+    "Sc": 999.9523669492638,
+    "k": 0.002508200076481837
+  },
+  "parametros_calibrados": [
+    "Sc",
+    "k"
+  ],
+  "fijos": {},
+  "rangos": {
+    "Sc": [
+      10.0,
+      1000.0
+    ],
+    "k": [
+      0.001,
+      0.99
+    ]
+  },
+  "restricciones": [],
+  "cumple_restricciones": true,
+  "criterio": "NSE",
+  "objetivo_1_menos_criterio": 1.0608764361504512,
+  "semilla": 2026,
+  "presupuesto": {
+    "estrategia": "best1bin",
+    "popsize": 15,
+    "maxiter": 150,
+    "tol": 0.0001,
+    "atol": 0.0,
+    "mutacion": [
+      0.5,
+      1.0
+    ],
+    "recombinacion": 0.7,
+    "init": "latinhypercube",
+    "polish": false
+  },
+  "max_evaluaciones_teorico": 4530,
+  "de": {
+    "nit": 32,
+    "nfev": 33,
+    "success": true,
+    "message": "Optimization terminated successfully.",
+    "constr_violation": 0.0
+  },
+  "evaluacion_vectorizada": true,
+  "actualizacion_de": "deferred",
+  "evaluaciones_contadas": 990,
+  "evaluaciones_no_definidas_penalizadas": 0,
+  "historia_mejor_objetivo": [
+    3.524845706627841,
+    3.524845706627841,
+    1.3781014583482276,
+    1.3781014583482276,
+    1.3781014583482276,
+    1.3781014583482276,
+    1.184159813663778,
+    1.184159813663778,
+    1.1498077206997523,
+    1.1498077206997523,
+    1.0873682078437497,
+    1.0668108833457746,
+    1.0668108833457746,
+    1.0668108833457746,
+    1.0668108833457746,
+    1.0619934313507284,
+    1.0619934313507284,
+    1.0619934313507284,
+    1.0613187789256935,
+    1.0612578730316824,
+    1.0612578730316824,
+    1.0611449022857233,
+    1.0611449022857233,
+    1.0609952987659141,
+    1.0609476361931693,
+    1.0609476361931693,
+    1.0609459697320487,
+    1.0609137409060572,
+    1.0608912138276976,
+    1.0608912138276976,
+    1.0608795212209152,
+    1.0608764361504512
+  ],
+  "segundos": 2.022098541001469,
+  "segundos_por_simulacion": 0.002042523778789363,
+  "metricas": {
+    "calibracion": {
+      "n": 6595,
+      "eps": 0.019699229448078195,
+      "motivos": {},
+      "NSE": -0.06087643615045124,
+      "KGE": 0.07212473410369646,
+      "KGE_r": 0.2662514637364946,
+      "KGE_alfa": 0.4779736820745133,
+      "KGE_beta": 0.7762722234802801,
+      "PBIAS": -22.372777651971983,
+      "MAE": 1.1314157592572138,
+      "RMSE": 1.6590925245542438,
+      "NSElog": -0.17105736510730885
+    },
+    "validacion": {
+      "n": 7012,
+      "eps": 0.019699229448078195,
+      "motivos": {},
+      "NSE": -0.06370943822284247,
+      "KGE": 0.07252654737351916,
+      "KGE_r": 0.2924349578068712,
+      "KGE_alfa": 0.45594676569403386,
+      "KGE_beta": 0.7478794045811837,
+      "PBIAS": -25.212059541881626,
+      "MAE": 0.9125492262986852,
+      "RMSE": 1.3566864579929605,
+      "NSElog": -0.17339251589453397
+    }
+  },
+  "verificacion_mismo_simulador": {
+    "criterio_recalculado": -0.06087643615045124,
+    "criterio_desde_de": -0.06087643615045124,
+    "coinciden": true
+  }
+}
