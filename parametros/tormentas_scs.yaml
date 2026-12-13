@@ -1,14 +1,17 @@
 # Módulo C (§4.2): tormentas de diseño, SCS-CN e hidrograma triangular · Tarea 3 · G02
 #
-# ESTADO: PROPUESTA (12-dic) para que la persona A (Mateo) la confirme o la cambie ANTES de
-# escribir y hacer commit de hipotesis/A3_*.md. Después no se toca sin dejar registro en Git.
-# La lee codigo/experimentos/tormentas_scs.py.
+# ESTADO: APROBADO por Mateo Arango, 12-dic-2026.
+#   Confirmado y registrado en commit ANTERIOR a hipotesis/A3_tormentas_scs.md y a la corrida de
+#   codigo/experimentos/tormentas_scs.py.
 #
-# Por qué esta cuenca: SCS-CN y el hidrograma triangular son para cuencas pequeñas; la cuenca del
-# Maipo (4839 km²) no lo es. La IDF de la Tarea 2 es de San Juan (Puerto Rico), así que se usa con
-# la microcuenca de la Tarea 2, que está en el mismo sitio (IDF y cuenca coherentes). La otra opción
-# del enunciado es la cuenca hipotética del laboratorio (bloque «laboratorio»). Hay que discutir en el
-# informe por qué el ejercicio no se extiende a la cuenca completa.
+# Justificación del sitio: SCS-CN y el hidrograma unitario triangular suponen lluvia espacialmente
+# uniforme y respuesta rápida sin tránsito significativo por cauces largos, por lo que están
+# diseñados para cuencas pequeñas (< ~25–100 km²). La cuenca del Maipo en El Manzano (4839 km²,
+# con 71 % de precipitación nival, 5 bandas altitudinales y regulación) incumple esas hipótesis.
+# Se elige la microcuenca urbana de la Tarea 2 (2.06 km², San Juan, Puerto Rico), coherente con
+# la curva IDF ajustada en la Tarea 2 para esa misma ciudad, con Δt = 10 min (< tc/4 = 11.95 min
+# y límite inferior de validez de la IDF) y tres tormentas que contrastan T, duración y posición
+# del pico.
 
 usar: tarea2                    # tarea2 | laboratorio
 
