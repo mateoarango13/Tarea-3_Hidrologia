@@ -19,7 +19,7 @@
   - corrección de errores de código y de reproducibilidad;
   - tablas, figuras y anexos del informe generados desde los CSV, sin texto de interpretación.
 
-**Periodo:** desde el 9 de diciembre de 2026. **Última actualización:** 2026-12-12, noche (auditoría independiente; 101 pruebas aprobadas). Las filas marcadas «12-dic (noche)» están pendientes de mi revisión.
+**Periodo:** desde el 9 de diciembre de 2026. **Última actualización:** 2026-12-13 (diagnóstico de equifinalidad y tablas de contraste). Las filas marcadas «12-dic (noche)» y «13-dic» están pendientes de mi revisión.
 
 > **Registro revisado por Tomás Gómez Zuleta.** Las decisiones, calibraciones, auditoría (9/9 PASA) y verificación manual HBV (90/90) quedaron revisadas y contrastadas antes de cerrar la entrega.
 
@@ -128,6 +128,8 @@ Instrucción del 12-dic, en resumen:
 | 12-dic (noche) | Corrección de código | Fusión de resultados entre integrantes, reproducibilidad de la equifinalidad y de Nash, y tabla de aceptables según δ | `codigo/experimentos/comun.py`, `analisis_profundo.py`, `comparaciones.py`, `transito_nash.py`, `equifinalidad.py`, `codigo/correr_todo.py`, `codigo/pruebas/test_experimentos_comun.py` |
 | 12-dic (noche) | Diagnóstico de nieve | SWE simulado de M2 y M4b frente al SWE de CAMELS-CL (solo comparación, sin interpretación) | `codigo/experimentos/nieve_vs_camels.py`, `resultados/nieve/` |
 | 12-dic (noche) | Informe | Generador de tablas (desde los CSV) y anexos (desde los `.md`, con pandoc). Tablas y figuras puestas en el informe y la presentación. La interpretación, el contraste y las conclusiones quedan en recuadros para el equipo. | `informe/generar_tablas_y_anexos.py`, `informe/tablas/`, `informe/anexos/`, `informe/informe.tex`, `informe/presentacion.tex` |
+| 13-dic | Equifinalidad | Diagnóstico de por qué no hubo aceptables con δ = 0.05: perfiles del NSE en A alrededor del óptimo y estados internos de los aceptables del análisis complementario con δ = 0.20 (que yo decido si va al informe) | `codigo/experimentos/perfiles_equifinalidad.py`, `resultados/equifinalidad/perfiles/`, `resultados/equifinalidad/delta_0.20/` |
+| 13-dic | Contraste C1 y C2 | Tablas que ponen cada predicción registrada junto a la cifra que la contrasta, **sin veredicto**: el veredicto y el porqué los escribo yo | `informe/tablas/contraste_*.tex` |
 
 Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 - curva de duración y Q5, Q50 y Q95;
@@ -165,6 +167,9 @@ Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 | 12-dic (noche) · Resultados regenerados | Filas de M2 y de M1–M2 frente a `git show 1d4dff4:<archivo>` | Idénticas |
 | 12-dic (noche) · Borrador del informe | Cada cifra del texto frente a su CSV; referencias cruzadas; compilación con `latexmk` | 24 páginas de cuerpo y 26 de anexos; sin referencias rotas |
 | 12-dic (noche) · Pruebas | `pytest` | 101 pasan (2 nuevas de regresión) |
+| 13-dic · Perfiles de equifinalidad | El NSE en A del óptimo re-simulado frente al de la solución; máximo de los perfiles | 0.81918 en los dos: ningún punto de los perfiles supera el óptimo |
+| 13-dic · Estados de los aceptables (δ = 0.20) | NSE en A de conjuntos re-simulados frente al de la muestra | Iguales hasta el redondeo del CSV (0.6251 frente a 0.6252) |
+| 13-dic · Tablas de contraste C1 y C2 | Cada predicción releída en `hipotesis/C1_*.md` y `C2_*.md`; cada cifra sale del CSV en el generador | Sin cifras escritas a mano; compilación sin referencias rotas; 101 pruebas pasan |
 | Orden hipótesis → resultados | Corrí `correr_calibraciones.py` con la plantilla C1 en blanco y con `parametros/` sin commit; una prueba cubre además el caso sin hipótesis | Se niega a correr (código de salida 2) y dice qué falta |
 
 Cómo se verificaron máscaras y terciles:
@@ -235,3 +240,12 @@ Los ítems 1 y 2 son los que cuentan para §3B.3 (al menos dos errores del agent
 - [ ] Coordinación final con Mateo Arango y Bryan Salazar (registros/contribuciones en `ia/`, ejemplos socráticos, Anexo B, revisión de `resultados/` y cierre del informe/ZIP).
 - [x] Versión de la aplicación Claude confirmada: 18.35363.2
 
+---
+
+## 8. Quién hizo cada commit (§3B.4)
+
+Todos los commits del 12 y 13-dic los hice yo desde mi cuenta (`togomezz1`), también los que llevan
+mensajes sin sentido; no se reescribió el historial. Quién escribió cada hipótesis está en el
+encabezado de su archivo: A1–A4, Mateo Arango; B1–B3, Bryan Salazar; C1 y C2, yo. Los cinco commits
+de Mateo salen con su cuenta (`e7421af`, `339282b`, `98f8aef`, `0540938` y `6ec6e23`). La tabla
+completa, commit por commit, está en `PASO_A_PASO_T3.md` (paso 2, «Los tres»).

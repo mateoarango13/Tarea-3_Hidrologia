@@ -61,7 +61,7 @@ def tabla(nombre: str, titulo: str, etiqueta: str, columnas: list[str], filas: l
         lineas.append(r"\midrule" if f == ["---regla---"] else " & ".join(f) + r" \\")
     lineas += [r"\bottomrule", r"\end{tabular}"]
     if nota:
-        lineas.append(f"\\par\\smallskip\\parbox{{0.95\\linewidth}}{{\\footnotesize {nota}}}")
+        lineas.append(f"\\par\\smallskip\\parbox{{0.95\\linewidth}}{{\\footnotesize\\raggedright {nota}}}")
     lineas.append(r"\end{table}")
     (TAB / f"{nombre}.tex").write_text("\n".join(lineas) + "\n", encoding="utf-8")
 
@@ -217,6 +217,25 @@ def t_episodios():
           filas, "lrrrrrrr", fuente="resultados/analisis_profundo/tiempos_de_vaciado.csv")
 
 
+def t_nieve():
+    ruta = RES / "nieve" / "swe_vs_camels_resumen.csv"
+    if not ruta.exists():
+        return
+    t = pd.read_csv(ruta)
+    filas = [[r["modelo"], num(r["r_diario"], 3), f"{num(r['mediana_max_anual_sim_mm'], 0)} / {num(r['mediana_max_anual_CAMELS_mm'], 0)}",
+              f"{num(r['mediana_min_anual_sim_mm'], 0)} / {num(r['mediana_min_anual_CAMELS_mm'], 0)}",
+              f"{num(r['SWE_U5_max_mm'], 0)} ({r['fecha_SWE_U5_max']})", num(r["dSWE_cuenca_bloque_B_mm"], 1)]
+             for _, r in t.iterrows()]
+    tabla("nieve", "SWE de la cuenca simulado frente al de CAMELS-CL.", "tab:nieve",
+          ["Modelo", "$r$ diario", "Máx. anual sim./CAMELS", "Mín. anual sim./CAMELS", "Máx. en U5 (fecha)",
+           "$\\Delta$SWE en B"], filas, "lrrrrr", tamano="footnotesize",
+          nota=f"Periodo común {tex(t['periodo_comun'].iloc[0])}; máximos y mínimos anuales como mediana de los años "
+               "hidrológicos, en mm. El SWE de CAMELS-CL viene de un reanálisis de nieve, no de una medición directa. "
+               "$\\Delta$SWE en B: cambio del SWE de la cuenca entre el inicio y el fin del bloque B (mm). Fuente: "
+               "\\texttt{resultados/nieve/} (\\texttt{codigo/experimentos/nieve\\_vs\\_camels.py}).",
+          fuente="resultados/nieve/")
+
+
 def t_comparaciones():
     t = pd.read_csv(RES / "comparaciones" / "comparaciones.csv")
     filas, previo = [], None
@@ -298,6 +317,280 @@ def t_equifinalidad():
                f"de la muestra = {num(d['NSE_A_maximo_muestra'].iloc[0], 4)}. El $\\delta$ del protocolo es "
                f"{num(float(r['delta_NSE']), 2)}; las demás filas solo describen la muestra. "
                "Fuente: \\texttt{resultados/equifinalidad/}.", fuente="resultados/equifinalidad/")
+
+
+# ----------------------------------------------------------------------------- contrastes C1 y C2 (solo cifras)
+# Cada fila pone, junto a la predicción registrada (resumida del archivo de hipótesis), la cifra que la
+# contrasta. No hay columna de veredicto: decidir si se cumplió y explicar por qué le toca al equipo (§3B.1).
+NOMBRE_PAR = {"FC": "FC", "beta": "$\\beta$", "LP": "LP", "PERC": "PERC", "k1": "$k_1$", "k2": "$k_2$",
+              "TT": "TT", "CFMAX": "CFMAX"}
+UNIDAD_PAR = {"FC": "mm", "beta": "--", "LP": "--", "PERC": "mm/d", "k1": "1/d", "k2": "1/d", "TT": "°C",
+              "CFMAX": "mm/(°C·d)"}
+COLS_CONTRASTE = (">{\\raggedright\\arraybackslash}p{0.085\\linewidth}>{\\raggedright\\arraybackslash}p{0.34\\linewidth}"
+                  ">{\\raggedright\\arraybackslash}p{0.5\\linewidth}")
+
+
+def pb(x) -> str:
+    """PBIAS con un decimal, o con dos si es casi cero."""
+    return num(x, 2) if abs(float(x)) < 0.1 else num(x, 1)
+
+
+def miles(n: int) -> str:
+    return f"{n:,}".replace(",", "\\,")
+
+
+def sci(x: float) -> str:
+    m, e = f"{x:.1e}".split("e")
+    return f"${m} \\times 10^{{{int(e)}}}$"
+
+
+def tabla_contraste(nombre, titulo, etiqueta, filas, nota):
+    tabla(nombre, titulo, etiqueta, ["Ítem", "Predicción registrada (resumida del archivo)", "Resultado (cifras medidas)"],
+          filas, COLS_CONTRASTE, tamano="scriptsize", nota=nota, fuente="resultados/ e hipotesis/")
+
+
+def t_contraste_C1():
+    t = pd.read_csv(RES / "tabla_final" / "parametros_metricas.csv")
+    g = lambda i, s=2026: t[(t["id"] == i) & (t["semilla"] == s)].iloc[0]  # noqa: E731
+    m1, m2, m4a, m4b = g("V1_M1"), g("V1_M2"), g("V1_M4a"), g("V1_M4b")
+    v2, v3, v4, kg, s27 = g("V2_M2"), g("V3_M2"), g("V4_M2"), g("V1_M2_KGE"), g("V1_M2", 2027)
+    sem = t[t["id"] == "V1_M2"]
+    ab = lambda r: (f"{num(r['NSE_calibracion'], 3)} $\\to$ {num(r['NSE_validacion'], 3)} "  # noqa: E731
+                    f"({num(r['NSE_validacion'] - r['NSE_calibracion'], 3)})")
+    var = {p: 100 * (sem[f"par_{p}"].max() / sem[f"par_{p}"].min() - 1) for p in ("CFMAX", "TT", "k1", "k2", "PERC", "FC")}
+    var_txt = ", ".join(f"{NOMBRE_PAR[p]} {v:.0f}\\,\\%" if v >= 1 else f"{NOMBRE_PAR[p]} {v:.1f}\\,\\%"
+                        for p, v in sorted(var.items(), key=lambda kv: -kv[1]))
+    cal = pd.read_csv(RES / "calentamiento" / "calentamiento_muestra.csv")
+    cal = cal[cal["conjunto"].str.startswith("calibrado")]
+    c0, c3 = cal[cal["ciclos_previos"] == 0], cal[cal["ciclos_previos"] == 3]
+    filas = [
+        ["Calen\\-tamiento", "Decisión: 3 ciclos previos; tras calibrar, confirmar $|\\Delta q| < 0.01$ mm/d al 31-mar-1981 en los "
+                             "conjuntos calibrados",
+         f"Con 3 ciclos cumplen {int(c3['suficiente'].sum())} de {len(c3)} conjuntos calibrados (máximo "
+         f"{sci(c3['dif_q_fin_calentamiento_mm_d'].max())} mm/d); sin ciclos cumplirían {int(c0['suficiente'].sum())} de "
+         f"{len(c0)} (máximo {num(c0['dif_q_fin_calentamiento_mm_d'].max(), 3)} mm/d). Tabla~\\ref{{tab:calentamiento_cal}}"],
+        ["V1-1", "NSE en B menor que en A en M2, M4a y M4b (caída de 0.05 a 0.15), aceptable (0.55 a 0.75)",
+         f"NSE A $\\to$ B (cambio): M2 {ab(m2)}; M4a {ab(m4a)}; M4b {ab(m4b)}"],
+        ["V1-1", "M1 con NSE muy bajo o cercano a cero en A y B, y más pobre en B",
+         f"M1: NSE A {num(m1['NSE_calibracion'], 3)}; NSE B {num(m1['NSE_validacion'], 3)}"],
+        ["V1-2", "PBIAS en B ligeramente negativo en los HBV ($-5$ a $-12$\\,\\%)",
+         f"PBIAS B: M2 {pb(m2['PBIAS_validacion'])}; M4a {pb(m4a['PBIAS_validacion'])}; M4b {pb(m4b['PBIAS_validacion'])} (\\%)"],
+        ["V1-3", "M2, M4a y M4b superan ampliamente a M1 en validación",
+         f"NSE B: M1 {num(m1['NSE_validacion'], 3)}; M2 {num(m2['NSE_validacion'], 3)}; M4a {num(m4a['NSE_validacion'], 3)}; "
+         f"M4b {num(m4b['NSE_validacion'], 3)}"],
+        ["V1-3", "M4a valida algo mejor que M2 (+0.02 a +0.08 de NSE)",
+         f"NSE B de M4a menos el de M2: {num(m4a['NSE_validacion'] - m2['NSE_validacion'], 3)} (M2 con semilla 2027: "
+         f"NSE B {num(s27['NSE_validacion'], 3)})"],
+        ["V1-3", "M4b prácticamente igual a M4a (diferencia $< 0.01$--$0.02$)",
+         f"NSE B de M4b menos el de M4a: {num(m4b['NSE_validacion'] - m4a['NSE_validacion'], 4)}"],
+        ["V1-5", "Peor restringidos: PERC, $k_1$, el par FC--LP y $\\beta$",
+         f"Variación entre las semillas 2026--2028 de M2 · V1 (máximo/mínimo $-$ 1): {var_txt}; $\\beta$ y LP en el borde del "
+         "rango en las tres. Perfiles: Tabla~\\ref{tab:restriccion}"],
+        ["V2", "No simétrico: FC menor y/o LP mayor (o $\\beta$ menor); CFMAX distinto o TT algo más bajo",
+         f"V2 y V1: FC {num(v2['par_FC'], 0)} y {num(m2['par_FC'], 0)} mm; LP {num(v2['par_LP'], 3)} y {num(m2['par_LP'], 3)}; "
+         f"$\\beta$ {num(v2['par_beta'], 2)} y {num(m2['par_beta'], 2)}; TT {num(v2['par_TT'], 2)} y {num(m2['par_TT'], 2)} °C; "
+         f"CFMAX {num(v2['par_CFMAX'], 2)} y {num(m2['par_CFMAX'], 2)}"],
+        ["V2", "En A, PBIAS positivo (+5 a +12\\,\\%) y NSE algo menor o similar al de V1 en B",
+         f"V2 validado en A: PBIAS {pb(v2['PBIAS_validacion'])}\\,\\%; NSE {num(v2['NSE_validacion'], 3)} (V1 en B: "
+         f"{num(m2['NSE_validacion'], 3)})"],
+        ["V3", "Húmedos $\\to$ secos: PBIAS de $-10$ a $-25$\\,\\%; caída fuerte de NSE y de NSE$_{\\log}$",
+         f"NSE {num(v3['NSE_calibracion'], 3)} $\\to$ {num(v3['NSE_validacion'], 3)}; NSE$_{{\\log}}$ "
+         f"{num(v3['NSElog_calibracion'], 3)} $\\to$ {num(v3['NSElog_validacion'], 3)}; PBIAS en secos "
+         f"{pb(v3['PBIAS_validacion'])}\\,\\%"],
+        ["V4", "Secos $\\to$ húmedos: PBIAS de +10 a +20\\,\\%; NSE de validación más estable que en V3",
+         f"NSE {num(v4['NSE_calibracion'], 3)} $\\to$ {num(v4['NSE_validacion'], 3)}; PBIAS en húmedos "
+         f"{pb(v4['PBIAS_validacion'])}\\,\\%"],
+        ["V3, V4", "V3 es la transferencia más difícil",
+         f"NSE de validación: V3 {num(v3['NSE_validacion'], 3)}; V4 {num(v4['NSE_validacion'], 3)}"],
+        ["KGE", "$\\alpha$ más cercano a 1; $\\beta_{\\mathrm{KGE}}$ muy cercano a 1 en A",
+         f"En A, con KGE y con NSE: $\\alpha$ {num(kg['KGE_alfa_calibracion'], 3)} y {num(m2['KGE_alfa_calibracion'], 3)}; "
+         "$\\beta_{\\mathrm{KGE}}$ " + f"{num(kg['KGE_beta_calibracion'], 3)} y {num(m2['KGE_beta_calibracion'], 3)}"],
+        ["KGE", "NSE baja de 0.01 a 0.04; NSE$_{\\log}$ igual o algo mayor",
+         f"Con KGE y con NSE: NSE A {num(kg['NSE_calibracion'], 3)} y {num(m2['NSE_calibracion'], 3)}; NSE B "
+         f"{num(kg['NSE_validacion'], 3)} y {num(m2['NSE_validacion'], 3)}; NSE$_{{\\log}}$ B {num(kg['NSElog_validacion'], 3)} y "
+         f"{num(m2['NSElog_validacion'], 3)}"],
+        ["KGE", "$k_1$ más alto y/o CFMAX mayor (o FC menor)",
+         f"Con KGE y con NSE: $k_1$ {num(kg['par_k1'], 3)} y {num(m2['par_k1'], 3)} 1/d; CFMAX {num(kg['par_CFMAX'], 2)} y "
+         f"{num(m2['par_CFMAX'], 2)}; FC {num(kg['par_FC'], 0)} y {num(m2['par_FC'], 0)} mm"],
+    ]
+    tabla_contraste("contraste_C1", "Hipótesis C1: cada predicción registrada (commit \\texttt{ae3e30c}) junto a la cifra que "
+                    "la contrasta. El veredicto y el porqué van en el texto.", "tab:contraste_C1", filas,
+                    "Ítems con la numeración de \\texttt{hipotesis/C1\\_calibracion\\_V1-V4.md}. M2 · V1 es la semilla 2026 salvo "
+                    "que se diga otra. Fuente: \\texttt{resultados/tabla\\_final/parametros\\_metricas.csv} y "
+                    "\\texttt{resultados/calentamiento/}.")
+
+
+def t_contraste_C2_sensibilidad():
+    s = pd.read_csv(RES / "sensibilidad" / "sensibilidad.csv")
+    s = s[s["modelo"] == "M2"]
+    d = lambda f, c, col: float(s[(s["factor"] == f) & (s["cambio_pct"] == c)][col].iloc[0])  # noqa: E731
+    serie = lambda f, cs, col, dd=1: " / ".join(num(d(f, c, col), dd) for c in cs)  # noqa: E731
+    q, Q5, Q95, ET = "dif_q_medio_mm_d_pct", "dif_Q5_mm_d_pct", "dif_Q95_mm_d_pct", "dif_ET_real_mm_d_pct"
+    el = s[s["factor"] == "P"]["elasticidad_q"]
+    rp = (abs(d("P", -20, q)) + abs(d("P", 20, q))) / (abs(d("ETp", -20, q)) + abs(d("ETp", 20, q)))
+    h = pd.read_csv(RES / "sensibilidad" / "humedad_antecedente.csv")
+    c = pd.read_csv(RES / "sensibilidad" / "ciclo_mensual_q_M2.csv", index_col="mes")
+    frac = {}
+    for col in c.columns[1:]:
+        dq = (c[col] - c["base"]).abs()
+        frac.setdefault(col.split()[0], []).append(dq[[4, 5, 6, 7, 8, 9]].sum() / dq.sum())
+    meses = sorted({int((c[col] - c["base"]).abs().idxmax()) for col in c.columns[1:]}, key=lambda x: (x - 4) % 12)
+    nom_mes = {1: "enero", 2: "febrero", 3: "marzo", 4: "abril", 5: "mayo", 6: "junio", 7: "julio", 8: "agosto",
+               9: "septiembre", 10: "octubre", 11: "noviembre", 12: "diciembre"}
+    meses_txt = [nom_mes[x] for x in meses]
+    meses_txt = meses_txt[0] if len(meses_txt) == 1 else ", ".join(meses_txt[:-1]) + " o " + meses_txt[-1]
+    frac_txt = "; ".join(f"{NOMBRE_PAR.get(k, k)} {num(min(v), 2)}" + (f"--{num(max(v), 2)}" if max(v) - min(v) >= 0.005 else "")
+                         for k, v in sorted(frac.items(), key=lambda kv: -max(kv[1])))
+    cuatro = [-50, -25, 25, 50]
+    pm20 = [-20, -10, 10, 20]
+    filas = [
+        ["FC", "q sube con $-$FC (+5 a +15\\,\\%) y baja con +FC ($-3$ a $-10$\\,\\%); Q5 igual que q; Q95 cambia poco o sube algo "
+               "con $-$FC; ET baja con $-$FC",
+         f"FC $-50$/$-25$/+25/+50\\,\\%: q {serie('FC', cuatro, q, 2)}; Q5 {serie('FC', cuatro, Q5)}; "
+         f"Q95 {serie('FC', cuatro, Q95)}; ET {serie('FC', cuatro, ET)} (\\%)"],
+        ["P", "q en la misma dirección y más que proporcional ($\\pm$22 a $\\pm$28\\,\\% con $\\pm$20\\,\\%); Q5 muy fuerte y Q95 "
+              "moderado; ET $\\pm$3 a $\\pm$8\\,\\%",
+         f"P $-20$/$-10$/+10/+20\\,\\%: q {serie('P', pm20, q)}; Q5 {serie('P', pm20, Q5)}; Q95 {serie('P', pm20, Q95)}; "
+         f"ET {serie('P', pm20, ET)} (\\%)"],
+        ["P", "Elasticidad de q a P entre 1.15 y 1.35", f"De {num(el.min(), 2)} a {num(el.max(), 2)}"],
+        ["ETp", "Con $\\pm$20\\,\\%: q $\\mp$4 a $\\mp$8\\,\\%; Q5 $\\mp$2 a $\\mp$5\\,\\%; Q95 $\\mp$5 a $\\mp$10\\,\\%; ET $\\pm$8 a "
+                "$\\pm$14\\,\\%",
+         f"ETp $-20$/+20\\,\\%: q {serie('ETp', [-20, 20], q)}; Q5 {serie('ETp', [-20, 20], Q5)}; "
+         f"Q95 {serie('ETp', [-20, 20], Q95)}; ET {serie('ETp', [-20, 20], ET)} (\\%)"],
+        ["P, ETp", "q de 3 a 5 veces más sensible a P que a ETp",
+         f"Con $\\pm$20\\,\\%, cambio de q por P dividido por el cambio por ETp: {num(rp, 1)}"],
+        ["PERC", "q y ET sin cambio; Q5 baja con +PERC y sube con $-$PERC; Q95 al revés",
+         f"PERC $-50$/+50\\,\\%: q {serie('PERC', [-50, 50], q, 2)}; ET {serie('PERC', [-50, 50], ET, 2)}; "
+         f"Q5 {serie('PERC', [-50, 50], Q5)}; Q95 {serie('PERC', [-50, 50], Q95)} (\\%)"],
+        ["$k_1$", "q, Q95 y ET sin cambio; Q5 sube con +$k_1$ y baja con $-k_1$",
+         f"$k_1$ $-50$/+50\\,\\%: q {serie('k1', [-50, 50], q, 2)}; Q5 {serie('k1', [-50, 50], Q5)}; "
+         f"Q95 {serie('k1', [-50, 50], Q95)} (\\%)"],
+        ["$k_2$", "q y ET sin cambio; Q5 con cambio mínimo; Q95 baja ligeramente con +$k_2$",
+         f"$k_2$ $-50$/+50\\,\\%: q {serie('k2', [-50, 50], q, 2)}; Q5 {serie('k2', [-50, 50], Q5)}; "
+         f"Q95 {serie('k2', [-50, 50], Q95)} (\\%)"],
+        ["SM$_0$", "q del evento crece de forma marcadamente no lineal de 10 a 90\\,\\% de FC; pico hasta 2 a 5 veces mayor; ET "
+                   "mayor con 90\\,\\%; con 90\\,\\% el agua pasa a U por R y X",
+         f"SM$_0$ 10/50/90\\,\\%: q del evento {' / '.join(num(x, 1) for x in h['q_total_mm'])} mm; pico "
+         f"{' / '.join(num(x, 2) for x in h['q_pico_mm_d'])} mm/d ({num(h['q_pico_mm_d'].iloc[-1] / h['q_pico_mm_d'].iloc[0], 2)} "
+         f"veces); E {' / '.join(num(x, 1) for x in h['E_total_mm'])} mm; R {' / '.join(num(x, 1) for x in h['R_total_mm'])} mm; "
+         f"X {' / '.join(num(abs(x), 1) for x in h['X_total_mm'])} mm"],
+        ["Esta\\-cionalidad", "P y $k_1$ pesan en el deshielo (nov--ene) y las lluvias de invierno; ETp y FC en primavera--verano; "
+                              "$k_2$ y PERC en la recesión de abril a septiembre",
+         f"Con todos los factores, el mayor cambio mensual de q cae en {meses_txt}. "
+         f"Fracción del cambio absoluto que cae en abr--sep: {frac_txt}"],
+    ]
+    tabla_contraste("contraste_C2_sensibilidad", "Hipótesis C2, sensibilidad: cada predicción registrada (commit "
+                    "\\texttt{20915f3}) junto a la cifra que la contrasta.", "tab:contraste_C2s", filas,
+                    "Cambios relativos a la corrida base de M2 · V1 (1981-04-01 a 2020-03-31), sin recalibrar. Fuente: "
+                    "\\texttt{resultados/sensibilidad/} (\\texttt{sensibilidad.csv}, \\texttt{humedad\\_antecedente.csv} y "
+                    "\\texttt{ciclo\\_mensual\\_q\\_M2.csv}).")
+
+
+def t_restriccion():
+    per_ruta = RES / "equifinalidad" / "perfiles" / "perfiles_resumen.csv"
+    if not per_ruta.exists():
+        return
+    per = pd.read_csv(per_ruta, index_col=0)
+    extra = pd.read_csv(RES / "equifinalidad" / "perfiles" / "perfiles_extra.csv", index_col=0)["valor"]
+    dist_ruta = RES / "equifinalidad" / "delta_0.20" / "distribucion_parametros_aceptables.csv"
+    dist = pd.read_csv(dist_ruta, index_col=0) if dist_ruta.exists() else None
+    filas = []
+    for p, r in per.iterrows():
+        ancho = r["maximo_rango"] - r["minimo_rango"]
+        dec = 3 if ancho < 1 else (2 if ancho < 20 else 0)
+        fila = [NOMBRE_PAR.get(p, p), UNIDAD_PAR.get(p, ""), f"{num(r['minimo_rango'], dec)}--{num(r['maximo_rango'], dec)}",
+                num(r["optimo_V1"], dec), num(r["posicion_optimo_en_rango"], 2),
+                f"{100 * r['fraccion_rango_delta_0.05']:.0f}", f"{100 * r['fraccion_rango_delta_0.20']:.0f}",
+                num(r["posicion_mediana_50_mejores_LHS"], 2)]
+        if dist is not None:
+            fila += [f"{num(dist.loc[p, 'min'], dec)}--{num(dist.loc[p, 'max'], dec)}",
+                     f"{100 * (dist.loc[p, 'max'] - dist.loc[p, 'min']) / ancho:.0f}"]
+        filas.append(fila)
+    cols = ["Parám.", "Unidad", "Rango", "Óptimo", "Posición", "\\% ($\\delta$ 0.05)", "\\% ($\\delta$ 0.20)",
+            "50 mejores"]
+    alin = "llrrrrrr"
+    if dist is not None:
+        cols += [f"{int(dist['count'].iloc[0])} aceptables", "\\% del rango"]
+        alin += "rr"
+    f05, f20 = float(extra["producto_fracciones_delta_0.05"]), float(extra["producto_fracciones_delta_0.20"])
+    tabla("restriccion_parametros", "Cuánto restringe el caudal a cada parámetro de M2 alrededor del óptimo de V1.",
+          "tab:restriccion", cols, filas, alin, tamano="scriptsize",
+          nota="«Posición»: lugar del óptimo en su rango (0, borde inferior; 1, borde superior). «\\% ($\\delta$)»: porcentaje del "
+               "rango en que el NSE en A sigue sobre el umbral si se mueve solo ese parámetro y los otros siete quedan en el "
+               "óptimo (Figura~\\ref{fig:perfiles_nse}; con $k_1$ y $k_2$ cuenta además $k_2 < k_1$). «50 mejores»: posición "
+               "mediana del parámetro en los 50 conjuntos con mayor NSE en A de la muestra de 50\\,000 (NSE en A de "
+               f"{tex(extra['NSE_A_de_los_50_mejores_LHS'])}). «37 aceptables»: mínimo y máximo en el análisis complementario con "
+               "$\\delta = 0.20$, elegido después de ver la muestra. Si los parámetros no se compensaran entre sí, la fracción "
+               f"aceptable del espacio sería el producto de las fracciones: {sci(f05)} con $\\delta = 0.05$ (unos "
+               f"{num(50000 * f05, 1)} conjuntos esperados en 50\\,000) y {sci(f20)} con $\\delta = 0.20$ (unos "
+               f"{num(50000 * f20, 0)}). Fuente: \\texttt{{resultados/equifinalidad/perfiles/}} y \\texttt{{delta\\_0.20/}}.",
+          fuente="resultados/equifinalidad/")
+
+
+def t_estados_aceptables():
+    ruta = RES / "equifinalidad" / "perfiles" / "estados_aceptables_delta_0.20_resumen.csv"
+    if not ruta.exists():
+        return
+    e = pd.read_csv(ruta, index_col=0)
+    filas_def = [("q_mm_d", "Caudal medio $q$", "mm/d", 2), ("ET_mm_anio", "ET real", "mm/año", 0),
+                 ("SM_mm", "Humedad del suelo SM", "mm", 0), ("SM_rel", "SM/FC", "--", 2),
+                 ("L_mm", "Reservorio lento L", "mm", 0), ("SWE_mm", "SWE de la cuenca", "mm", 0),
+                 ("qb_sobre_q", "Flujo base $q_b/q$", "--", 2)]
+    filas = [[nom, uni, num(e.loc[k, "optimo_V1"], dd), num(e.loc[k, "minimo"], dd), num(e.loc[k, "mediana"], dd),
+              num(e.loc[k, "maximo"], dd), num(e.loc[k, "maximo_sobre_minimo"], 2 if e.loc[k, "maximo_sobre_minimo"] < 10 else 1)]
+             for k, nom, uni, dd in filas_def]
+    obs = pd.read_csv(RES / "protocolo" / "experimentos_resumen.csv").set_index("experimento").loc["V1"]
+    n = int(e["n_conjuntos"].iloc[0])
+    tabla("estados_aceptables", f"Medias del bloque B de los {n} conjuntos aceptables con $\\delta = 0.20$: qué tanto difieren "
+          "los estados internos entre conjuntos que reproducen el caudal de forma parecida.", "tab:estados_aceptables",
+          ["Variable", "Unidad", "Óptimo V1", "Mínimo", "Mediana", "Máximo", "Máx./mín."], filas, "llrrrrr",
+          nota=f"Caudal observado medio en B: {num(obs['val_q_media_mm_d'], 2)} mm/d. El umbral con $\\delta = 0.20$ (NSE en A "
+               "$\\ge 0.619$) se eligió después de ver la muestra; no es el criterio del protocolo. Fuente: "
+               "\\texttt{resultados/equifinalidad/perfiles/estados\\_aceptables\\_delta\\_0.20.csv}.",
+          fuente="resultados/equifinalidad/perfiles/")
+
+
+def t_contraste_C2_equifinalidad():
+    a = pd.read_csv(RES / "equifinalidad" / "aceptables_segun_delta.csv")
+    r = pd.read_csv(RES / "equifinalidad" / "resumen.csv", index_col=0)["valor"]
+    d05 = a[np.isclose(a["delta_NSE"], 0.05)].iloc[0]
+    dd = RES / "equifinalidad" / "delta_0.20"
+    per_ruta = RES / "equifinalidad" / "perfiles" / "perfiles_resumen.csv"
+    est_ruta = RES / "equifinalidad" / "perfiles" / "estados_aceptables_delta_0.20_resumen.csv"
+    filas = [["1", "Entre 30 y 250 conjuntos aceptables con $\\delta = 0.05$ en 5000 muestras (1 a 5\\,\\% de los válidos)",
+              f"0 con 5000 y {int(d05['n_aceptables'])} con 50\\,000 ({miles(int(float(r['n_validos'])))} válidos). Mejor NSE en A "
+              f"de la muestra: {num(d05['NSE_A_maximo_muestra'], 3)}; umbral: {num(d05['umbral_NSE_A'], 3)}"]]
+    if per_ruta.exists() and (dd / "distribucion_parametros_aceptables.csv").exists():
+        per = pd.read_csv(per_ruta, index_col=0).sort_values("fraccion_rango_delta_0.05")
+        dist = pd.read_csv(dd / "distribucion_parametros_aceptables.csv", index_col=0)
+        txt1 = ", ".join(f"{NOMBRE_PAR.get(p, p)} {100 * f:.0f}" for p, f in per["fraccion_rango_delta_0.05"].items())
+        anchos = {p: 100 * (dist.loc[p, "max"] - dist.loc[p, "min"]) / (per.loc[p, "maximo_rango"] - per.loc[p, "minimo_rango"])
+                  for p in per.index}
+        txt2 = ", ".join(f"{NOMBRE_PAR.get(p, p)} {v:.0f}" for p, v in sorted(anchos.items(), key=lambda kv: kv[1]))
+        filas.append(["2", "Mejor restringidos TT, CFMAX y $k_2$; FC, LP, $\\beta$, PERC y $k_1$ ocupan buena parte de su rango",
+                      f"Perfiles, \\% del rango sobre el umbral con $\\delta = 0.05$: {txt1}. Los 37 conjuntos con "
+                      f"$\\delta = 0.20$, \\% del rango que abarcan: {txt2}"])
+    if (dd / "correlaciones_spearman_aceptables.csv").exists():
+        rho = pd.read_csv(dd / "correlaciones_spearman_aceptables.csv", index_col=0)
+        pares = [("FC", "LP"), ("TT", "CFMAX"), ("PERC", "k1"), ("PERC", "k2"), ("k1", "k2"), ("beta", "LP"), ("k1", "CFMAX")]
+        txt = "; ".join(f"{NOMBRE_PAR[x]}--{NOMBRE_PAR[y]} {num(rho.loc[x, y], 2)}" for x, y in pares)
+        filas.append(["3", "Correlación negativa FC--LP (o positiva según el régimen); positiva TT--CFMAX; compensación entre "
+                           "PERC, $k_1$ y $k_2$",
+                      f"Spearman entre los 37 conjuntos con $\\delta = 0.20$: {txt}. Con $n = 37$, $|\\rho| > 0.32$ difiere de "
+                      "cero al 5\\,\\%; en toda la muestra válida $\\rho(k_1, k_2) = 0.16$ solo por la restricción $k_2 < k_1$"])
+    if est_ruta.exists():
+        e = pd.read_csv(est_ruta, index_col=0)
+        txt = "; ".join(f"{nom} {num(e.loc[k, 'maximo_sobre_minimo'], 2 if e.loc[k, 'maximo_sobre_minimo'] < 10 else 1)}" for k, nom in
+                        (("q_mm_d", "q"), ("ET_mm_anio", "ET"), ("SM_rel", "SM/FC"), ("SM_mm", "SM"), ("L_mm", "L"),
+                         ("SWE_mm", "SWE")))
+        filas.append(["4", "Envolventes estrechas para q, intermedias para la ET y muy anchas para SM (y el reparto entre U y L)",
+                      f"Medias del bloque B en los 37 conjuntos, máximo dividido por mínimo: {txt} "
+                      "(Tabla~\\ref{tab:estados_aceptables} y Figura~\\ref{fig:envolventes})"])
+    tabla_contraste("contraste_C2_equifinalidad", "Hipótesis C2, equifinalidad: cada predicción registrada (commit "
+                    "\\texttt{20915f3}) junto a la cifra que la contrasta.", "tab:contraste_C2e", filas,
+                    "C2 se escribió para 5000 muestras; se usaron 50\\,000 porque con 5000 no hubo aceptables (§6.3). Las filas 2 "
+                    "a 4 usan el análisis complementario con $\\delta = 0.20$, elegido después de ver la muestra: no es el "
+                    "criterio del protocolo. Fuente: \\texttt{resultados/equifinalidad/}.")
 
 
 def t_tormentas():
@@ -448,7 +741,9 @@ def anexos():
 def main() -> int:
     TAB.mkdir(parents=True, exist_ok=True)
     for f in (t_calibraciones, t_parametros, t_et, t_firmas, t_calentamiento, t_episodios, t_comparaciones, t_nash,
-              t_sensibilidad, t_equifinalidad, t_tormentas, t_suelos, t_auditoria, t_orden_hipotesis):
+              t_sensibilidad, t_equifinalidad, t_tormentas, t_suelos, t_auditoria, t_orden_hipotesis,
+              t_contraste_C1, t_contraste_C2_sensibilidad, t_restriccion, t_estados_aceptables, t_contraste_C2_equifinalidad,
+              t_nieve):
         f()
     anexos()
     print(f"Tablas en {TAB.relative_to(RAIZ)}/ y anexos en {ANX.relative_to(RAIZ)}/")

@@ -6,7 +6,7 @@ y subir antes de las **8 p. m.**
 **Dónde estamos.**
 - Todo lo numérico está hecho y verificado. La auditoría independiente está en
   [REVISION_AVANCE_T3.md](REVISION_AVANCE_T3.md), secciones A a G.
-- El informe ya tiene todas las tablas, figuras y anexos, y usa 24 de las 35 páginas.
+- El informe ya tiene todas las tablas, figuras y anexos, y usa 29 de las 35 páginas (13-dic).
 - Falta lo que solo puede hacer el equipo (§3B.1): contrastar cada hipótesis, interpretar, concluir y
   declarar el uso de IA. Además faltan cinco requisitos formales.
 - La versión anterior de este archivo (12-dic por la tarde) está en el historial de Git.
@@ -40,7 +40,7 @@ Para regenerar los anexos del informe hace falta pandoc; en el Mac de Tomás vie
 
 ## Paso 1 · Decisiones de Tomás (bloquean secciones del informe)
 
-### 1a. Equifinalidad: qué hacer con 0 conjuntos aceptables (§6.3)
+### 1a. Equifinalidad: qué hacer con 0 conjuntos aceptables (§6.3) · actualizado el 13-dic
 
 **Datos** (`resultados/equifinalidad/aceptables_segun_delta.csv`):
 - Con δ = 0.05 no hubo aceptables entre 42 804 conjuntos válidos de 50 000.
@@ -53,38 +53,43 @@ Para regenerar los anexos del informe hace falta pandoc; en el Mac de Tomás vie
 | (a) Solo explicar la limitación | Sin envolventes ni correlaciones. El texto explica por qué el óptimo es casi único dentro de los rangos y qué significa para la incertidumbre. |
 | (b) Explicar la limitación y añadir un análisis complementario con δ = 0.20 | δ = 0.20 es el menor valor de la tabla con al menos 20 conjuntos (37, umbral NSE_A ≥ 0.619). Se declara que se eligió **después** de ver la muestra. El análisis principal no cambia. |
 
-Mi recomendación es la **(b)**. Da las envolventes y las correlaciones que pide §7.1 y cumple §6.3 si se
-declara con honestidad. La decisión y su justificación son suyas (§3B.1).
+Recomendación: **(b), que incluye la (a)**. La decisión y su justificación son de Tomás (§3B.1).
 
-Si elige (b), corra:
-```bash
-python codigo/experimentos/equifinalidad.py --n 50000 --delta 0.20
-```
-Tarda unos 2 minutos. Escribe:
-- en `resultados/equifinalidad/delta_0.20/`: `distribucion_parametros_aceptables.csv`, `correlaciones_spearman_aceptables.csv`, `envolventes_validacion.csv` y `resumen.csv`;
-- en `figuras/equifinalidad/delta_0.20/`: `envolventes_validacion.png` y `puntos_nse_parametros.png`.
+**Ya está hecho (13-dic)**, para cualquiera de las dos opciones:
+- La corrida con δ = 0.20 (`resultados/equifinalidad/delta_0.20/`, `figuras/equifinalidad/delta_0.20/`).
+- El diagnóstico `codigo/experimentos/perfiles_equifinalidad.py` (`resultados/equifinalidad/perfiles/`,
+  `figuras/equifinalidad/perfiles_nse_optimo.png`): mueve cada parámetro por todo su rango con los demás en
+  el óptimo, y resume los estados internos de los 37 aceptables.
+- En la sección 3.6 del informe: un párrafo factual, la Figura de perfiles, la Tabla de restricción de
+  parámetros, la Figura de envolventes, la Tabla de estados internos y la Tabla de contraste de C2.
+  Los dos pasos nuevos también están en `codigo/correr_todo.py`.
 
-Luego añada la figura en la sección 3.6 de `informe/informe.tex`, antes del recuadro naranja:
-```latex
-\figura{equifinalidad/delta_0.20/envolventes_validacion.png}{Envolventes mín--máx de q, ET y SM/FC en el bloque B con los 37 conjuntos de NSE en A \(\ge 0.619\) (\(\delta = 0.20\), elegido después de ver la muestra; no son intervalos de probabilidad).}{fig:envolventes}
-```
-Por último, haga commit de los resultados nuevos.
+**Falta (Tomás):**
+1. Decidir (a) o (b). Si es (a), borre de la sección 3.6 las frases, la figura y las tablas de δ = 0.20
+   (`fig:envolventes`, `tab:estados_aceptables` y las filas 2 a 4 de `tab:contraste_C2e`), y el paso
+   `equi_delta020` de `codigo/correr_todo.py`.
+2. Escribir el recuadro naranja de la sección 3.6: la limitación con sus palabras, qué se puede concluir con
+   δ = 0.20 y el veredicto de cada fila de la tabla de contraste.
 
 ### 1b. «Un error o hipótesis que corregimos» (§3A.5) (equipo)
 
 Lo que hay ahora en `auditoria/tabla_proceso_ecuacion_codigo.md` cuenta el seguimiento manual, que
-coincidió. **No es un error corregido.** Elija un caso real que entienda bien y escríbalo en esa sección
-y en el recuadro de la sección 2.5 del informe. El texto responde cuatro preguntas:
-1. qué estaba mal o qué se creía;
-2. cómo se detectó;
-3. cómo se corrigió;
-4. cómo se verificó la corrección.
+coincidió. **No es un error corregido.** Recomendado: el caso del calentamiento, que es una **hipótesis**
+corregida con datos, que Tomás entiende y que cambió una decisión del protocolo. Se escribe en esa sección
+del `.md` (anexo D del informe) y en el recuadro de la sección 2.5 del informe, con cuatro partes:
 
-Casos documentados:
+| Parte | Hechos (verificados el 13-dic) |
+|---|---|
+| 1. Qué se creía | En un primer resumen, la IA atribuyó el calentamiento insuficiente también a k₂ bajo y propuso subir su límite inferior (registro de IA, hallazgo del 12-dic). |
+| 2. Qué lo contradijo | Sin ciclos previos, 73.4 % de 428 conjuntos de M2 bastaban. Spearman con \|Δq\|: FC 0.81, k₂ −0.27. Con k₂ ≥ 0.02, solo 77.8 %. |
+| 3. Qué se cambió | No se tocó el rango de k₂: `ciclos_previos: 3` en `parametros/protocolo.yaml` (commit `ae3e30c`, antes de calibrar). |
+| 4. Cómo se verificó | Con 3 ciclos, 99.3 % del hipercubo y 9 de 9 conjuntos calibrados bastan (máximo 9.3e−4 mm/d). Sin ciclos, 6 de 9 calibrados no habrían bastado (hasta 0.234 mm/d). `resultados/calentamiento/` |
+
+El porqué físico (qué almacenamiento tarda en olvidar la condición inicial y por qué en esta cuenca) va
+con sus palabras. Otros casos documentados, si prefiere uno de código:
 
 | Caso | Evidencia |
 |---|---|
-| El calentamiento insuficiente se atribuyó primero a k₂ bajo; la medición mostró que lo explica FC (Spearman 0.81). Subir k₂ solo llevaba la suficiencia de 73 % a 78 %; con 3 ciclos previos llegó a 99.3 %. | `ia/registro_gomez.md` (hallazgo del 12-dic), `resultados/calentamiento/calentamiento_resumen.csv` |
 | Dos scripts borraban los resultados de otro integrante (E1). | `REVISION_AVANCE_T3.md` E1; `git show 1d4dff4` frente a `5153fa4` |
 | El hidrograma triangular encerraba 0.988 mm por mm de lluvia efectiva; se reescaló a 1.000. | `ia/registro_gomez.md` (fila 12), `codigo/scs_cn.py` |
 
@@ -119,34 +124,43 @@ Casos documentados:
 ### Tomás Gómez
 
 1. Cuaderno de predicciones, en `informe/anexos/cuaderno_gomez.<ext>`.
-2. Firmar «Integrante C» como «Tomás Gómez (C)».
+2. Firmar la revisión cruzada: en `auditoria/resultados_auditoria.md`, línea 63, cambiar «revisó: Integrante C»
+   por «revisó: Tomás Gómez (C)». Antes, relea lo que dice esa línea: firma que usted hizo esa revisión.
 3. **Declarar F6** (equipo): C2 dice 5000 muestras y el resultado usa 50 000, porque con 5000 no hubo
-   aceptables. No edite la hipótesis; dígalo en la sección 3.6 del informe.
+   aceptables. No edite la hipótesis. Ya quedó dicho en la nota de la tabla de contraste de C2
+   (equifinalidad); repítalo en una frase de su texto de la sección 3.6.
 4. Marcar la casilla pendiente de la sección 7 de `ia/registro_gomez.md` cuando termine la
    coordinación.
 
 ### Los tres
 
-1. **Quién hizo cada commit (§3B.4).** Todos los commits salen como `togomezz1` y varios mensajes no
-   dicen nada. No reescriban el historial. Completen la columna «Quién» de esta tabla y péguenla en
+1. **Quién hizo cada commit (§3B.4).** Todos los commits del 12 y 13-dic salen como `togomezz1`, y varios
+   mensajes no dicen nada. No reescriban el historial. Tomás confirmó (13-dic) que él hizo todos esos commits
+   desde su cuenta; quién escribió el contenido está en el encabezado de cada archivo de `hipotesis/`. Los
+   cinco commits de Mateo salen con su propia cuenta (`e7421af`, `339282b`, `98f8aef` y `0540938`, del 3 y
+   4-dic, y `6ec6e23`, del 11-dic), y `ae8f62c` (9-dic) es de Tomás. Esta tabla va también en
    `ia/registro_gomez.md` y en la sección 5 del informe:
 
-   | Commit | Hora | Mensaje | Qué contiene (según `git show --stat`) | Quién |
-   |---|---|---|---|---|
-   | `8604111` | 18:47 | Tomas Contribution | Núcleo del 12-dic hecho con la IA: código, auditoría, plantillas, informe | Tomás, con la IA |
-   | `c91a107` | 18:58 | Hipotesis | Ajustes a la plantilla C1, al paso a paso y al registro de IA | |
-   | `ae3e30c` | 21:00 | git add | Hipótesis C1 y `parametros/` aprobados | |
-   | `c2be6ff` | 21:06 | changes hipotesis | Hipótesis A1–A4 | |
-   | `13ade25` | 21:58 | Calibraciones V1-V4… | 11 calibraciones, auditoría 9/9, tabla final | |
-   | `1d4dff4` | 21:59 | Resultados experimentos A1-A4… | Nash, M1–M2, SCS-CN, análisis profundo de M2 | |
-   | `20915f3` | 22:07 | das | Hipótesis B1–B3 y C2; `parametrizaciones_hbv.yaml` | |
-   | `5153fa4` | 22:14 | Resultados Persona B… | Suelos, actividades 2, 4 y 6, M2–M4a–M4b, análisis profundo de M4b | |
-   | `392d07e` | 22:19 | Resultados C2… | Sensibilidad y equifinalidad con 5000 conjuntos | |
-   | `234c15a` | 22:23 | Resultados C2… LHS 50000 | Equifinalidad con 50 000 conjuntos | |
-   | `4874361` | 22:24 | sdfsd | Auditoría repetida; Nash recalibrado (fila repetida en el registro) | |
-   | `8a68799` | 22:30 | asda | Primera verificación del seguimiento manual (hoja vacía: 90 falsos) | |
-   | `fb4de1e` | 22:42 | csdcsdcsdcsdcsdc | Hoja `a_mano.csv` llena | |
-   | `1719b5f` | 23:04 | dsada | Verificación 90/90; revisión de la auditoría; tabla proceso–ecuación–código; `ia/` de Tomás | |
+   | Commit | Hora | Mensaje | Qué contiene (según `git show --stat`) | Commit hecho por | Autor del contenido |
+   |---|---|---|---|---|---|
+   | `8604111` | 12-dic 18:47 | Tomas Contribution | Núcleo del 12-dic: código, auditoría, plantillas, informe | Tomás | La IA, a pedido de Tomás |
+   | `c91a107` | 12-dic 18:58 | Hipotesis | Ajustes a la plantilla C1, al paso a paso y al registro de IA | Tomás | Tomás con la IA |
+   | `ae3e30c` | 12-dic 21:00 | git add | Hipótesis C1 y `parametros/` aprobados | Tomás | Tomás (C1; la revisó Mateo sin ver resultados) |
+   | `c2be6ff` | 12-dic 21:06 | changes hipotesis | Hipótesis A1–A4 | Tomás | Mateo |
+   | `13ade25` | 12-dic 21:58 | Calibraciones V1-V4… | 11 calibraciones, auditoría 9/9, tabla final | Tomás | Corridas de los scripts |
+   | `1d4dff4` | 12-dic 21:59 | Resultados experimentos A1-A4… | Nash, M1–M2, SCS-CN, análisis profundo de M2 | Tomás | Corridas de los scripts |
+   | `20915f3` | 12-dic 22:07 | das | Hipótesis B1–B3 y C2; `parametrizaciones_hbv.yaml` | Tomás | Bryan (B1–B3) y Tomás (C2) |
+   | `5153fa4` | 12-dic 22:14 | Resultados Persona B… | Suelos, actividades 2, 4 y 6, M2–M4a–M4b, análisis profundo de M4b | Tomás | Corridas de los scripts |
+   | `392d07e` | 12-dic 22:19 | Resultados C2… | Sensibilidad y equifinalidad con 5000 conjuntos | Tomás | Corridas de los scripts |
+   | `234c15a` | 12-dic 22:23 | Resultados C2… LHS 50000 | Equifinalidad con 50 000 conjuntos | Tomás | Corridas de los scripts |
+   | `4874361` | 12-dic 22:24 | sdfsd | Auditoría repetida; Nash recalibrado (fila repetida en el registro) | Tomás | Corridas de los scripts |
+   | `8a68799` | 12-dic 22:30 | asda | Primera verificación del seguimiento manual (hoja vacía: 90 falsos) | Tomás | Tomás |
+   | `fb4de1e` | 12-dic 22:42 | csdcsdcsdcsdcsdc | Hoja `a_mano.csv` llena | Tomás | Tomás (cálculo a mano) |
+   | `1719b5f` | 12-dic 23:04 | dsada | Verificación 90/90; revisión de la auditoría; tabla proceso–ecuación–código; `ia/` de Tomás | Tomás | Tomás |
+   | `eb1c251` | 13-dic 05:58 | fsdasdas | Auditoría independiente: correcciones de código, generador de tablas, informe y presentación | Tomás | La IA, a pedido de Tomás |
+
+   Los merge de los PR #1 a #5 los hizo Tomás en GitHub. Si algo de la última columna no es exacto
+   (por ejemplo, quién escribió la revisión de la auditoría en `1719b5f`), corríjanlo antes de copiar.
 
    Desde ahora, mensajes de commit que digan qué contienen.
 2. **Dos ejemplos de diálogo socrático (§3A.6)** (equipo). Cada uno tiene tres partes: la hipótesis
@@ -160,7 +174,7 @@ Casos documentados:
 
 Archivo: `informe/informe.tex`. Cada recuadro **naranja** se reemplaza por texto del equipo. Los
 recuadros **azules** solo dicen dónde están la predicción y la cifra que la contrasta: se borran al
-escribir el contraste. Quedan unas 11 páginas libres antes del límite de 35.
+escribir el contraste. El cuerpo llega a la página 29: quedan unas 6 páginas antes del límite de 35.
 
 | Sección del informe | Dueño | Qué escribir | Hipótesis |
 |---|---|---|---|

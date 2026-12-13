@@ -83,7 +83,7 @@ python codigo/correr_todo.py             # corre todo lo que ya tiene su hipóte
 
 Orden: pruebas → protocolo → balance de largo plazo → firmas observadas → suelos → calibraciones
 (exige C1) → calentamiento → auditoría → tabla de calibraciones (C1) → sensibilidad y equifinalidad
-(C2) → Nash (A1) → M1–M2 (A2) → tormentas SCS-CN (A3) → análisis profundo de M2 (A4) → M2–M4 (B1)
+(C2), con su análisis complementario (δ = 0.20) y los perfiles del NSE → Nash (A1) → M1–M2 (A2) → tormentas SCS-CN (A3) → análisis profundo de M2 (A4) → M2–M4 (B1)
 → análisis profundo de M4b (B2) → diagnóstico de nieve frente a CAMELS-CL → actividades de suelos (B3).
 Un experimento sin hipótesis con
 commit se detiene y queda PENDIENTE; los demás siguen. Las 8 calibraciones tardan unos 10 minutos.
@@ -97,6 +97,7 @@ Notas de reproducibilidad:
 - `equifinalidad.py --n 50000` es la corrida entregada. `correr_todo.py` ya pasa ese valor; el valor por defecto es 5000.
 - `equifinalidad.py --delta <δ>` hace un análisis complementario con otro umbral y lo escribe aparte, en `resultados/equifinalidad/delta_<δ>/`.
 - `aceptables_segun_delta.csv` dice cuántos conjuntos serían aceptables con cada δ, de 0.05 a 0.30.
+- `perfiles_equifinalidad.py` mueve cada parámetro de M2 por todo su rango con los demás en el óptimo de V1 (diagnóstico de por qué no hubo aceptables con δ = 0.05). Si existe `delta_0.20/`, también resume los estados internos (ET, SM, L, SWE) de esos aceptables. Escribe en `resultados/equifinalidad/perfiles/`.
 - Cuando dos integrantes escriben en el mismo CSV (`analisis_profundo.py` con M2 y M4b; `comparaciones.py` con M1_M2 y M2_M4), cada corrida reemplaza solo sus filas.
 
 | Semilla | Uso |
