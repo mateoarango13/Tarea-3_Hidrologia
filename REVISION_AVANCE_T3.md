@@ -1,9 +1,199 @@
-# Revisión del avance · Tarea 3 · estado al 12-dic-2026
+# Revisión del avance · Tarea 3 · auditoría independiente del 12-dic (noche)
 
-> Actualización del 12-dic (sábado). Debajo sigue la revisión del 9-dic como registro histórico (solo se corrigió la nota sobre el ZIP).
-> **Lo que falta y cómo hacerlo, paso a paso: [PASO_A_PASO_T3.md](PASO_A_PASO_T3.md).**
+> Revisión independiente que Tomás le pidió a la IA después de los cambios manuales del equipo (los 13
+> commits de `c91a107` a `1719b5f`). Debajo siguen, como registro histórico, el estado del 12-dic por la
+> tarde y la revisión del 9-dic.
+> **Lo que falta, paso a paso y por persona: [PASO_A_PASO_T3.md](PASO_A_PASO_T3.md).**
 
-## 0. Estado al 12-dic
+## A. Veredicto
+
+El núcleo numérico está bien y se reproduce. Las calibraciones, la auditoría (9 de 9 PASA) y el
+seguimiento manual (90 de 90) resistieron la revisión. Hubo **un error real de código**: dos scripts
+borraban los resultados de otro integrante. Ya está corregido y verificado. Lo que falta es, sobre todo,
+la redacción que solo puede hacer el equipo, más **cinco requisitos formales que hoy costarían nota**:
+
+1. el registro de IA de Mateo y de Bryan;
+2. el cuaderno de predicciones;
+3. «un error corregido» (§3A.5);
+4. los dos ejemplos socráticos;
+5. los PDF con su nombre final.
+
+## B. Qué se revisó y cómo
+
+| Revisión | Resultado |
+|---|---|
+| Diferencias de cada commit desde `8604111` | Hallazgos en las secciones D y E |
+| `pytest` | 101 pasan (99 anteriores y 2 nuevas de regresión) |
+| `python codigo/correr_todo.py` completo (2 min 20 s) | Todos los pasos OK. Destapó E2 y E3. Tras corregirlos, las salidas numéricas coinciden con las del commit, salvo los tres CSV que E1 había dejado incompletos. |
+| M1 · V1 y M2 · V1 (semillas 2026, 2027 y 2028) repetidas en un clon limpio con `requirements.txt` (SciPy 1.17.0; el equipo calibró con SciPy 1.16.3 de Anaconda) | Parámetros y NSE idénticos |
+| Equifinalidad con 50 000 conjuntos desde cero | Muestra idéntica a la del commit |
+| Métricas de las 11 soluciones recalculadas desde validación | Iguales (riesgo 2) |
+| Orden hipótesis → resultados en `git log` | Cada hipótesis tiene un solo commit y nunca se editó después. Excepción a declarar: F5. |
+| Historial del seguimiento manual | Orden esperado. Primero se verificó con la hoja vacía (`8a68799`, 90 falsos), después se llenó la hoja (`fb4de1e`) y la verificación dio 90 de 90 (`1719b5f`). 21 de los 90 valores difieren del valor del código redondeado, hasta en 2e−4 mm: lo esperable al calcular a mano con redondeos intermedios. |
+| Cada cifra del borrador del informe frente a su CSV | El borrador ahora se arma desde los CSV (E5) |
+
+## C. Estado por sección del enunciado
+
+| § | Qué pide | Estado | Falta (quién) |
+|---|---|---|---|
+| 2 | Balance de largo plazo | Hecho; tabla y figura en el informe | Interpretación |
+| 3.1–3.6 | Modelos y balance de masa | Hechos y probados | Saber explicarlos en el oral (todos) |
+| 3A.4 | Pruebas físicas | 101 pruebas pasan | — |
+| 3A.5 | Tabla proceso–ecuación–código | Hecha; anexo D del informe | — |
+| 3A.5 | Seguimiento manual de dos días de HBV | `a_mano.csv` lleno; 90 de 90 coinciden; anexo E | — |
+| 3A.5 | Un error o hipótesis corregido | **No cumple** (F3) | Escribirlo (Tomás) |
+| 3A.6 | Dos ejemplos de diálogo socrático | **Falta** | Dos integrantes, uno cada uno |
+| 3B.2 | Hipótesis antes de cada experimento | 9 de 9 en orden | Declarar F5 (Bryan) y F6 (Tomás) |
+| 3B.2 | Cuaderno de predicciones exportado y anexado | **Falta** | Los tres (anexo B del informe) |
+| 3B.3 | Auditoría del agente | 9 de 9 PASA (corrida en `5153fa4`) | Firmar con nombres y repetir sobre el commit final (F8) |
+| 3B.4 | Declaración de IA | Solo la de Tomás | **Mateo y Bryan** (F1) |
+| 3B.4 | Historial de Git | Completo, sin squash | Decir en `ia/` quién hizo cada commit (F2) |
+| 4.1 | Nash | Resultados listos | Contraste con A1 (Mateo) |
+| 4.2 | SCS-CN y tormentas (módulo C) | Resultados listos | Contraste con A3 (Mateo) |
+| 5 | Calibración V1–V4 | 11 soluciones; tabla de parámetros y métricas | Contraste con C1 (Tomás) |
+| 6.0 | Análisis profundo de M2 y M4b | Series, tres episodios, balances y τ | Contraste con A4 (Mateo) y B2 (Bryan) |
+| 6.0A | Suelos: actividades 1 y 4 (núcleo); 2, 3 y 6 (módulo B) | Todas con resultados | Contraste con B3 (Bryan) |
+| 6.1 | Firmas | Observadas y simuladas | Interpretación |
+| 6.2 | Sensibilidad | M2 y M1 | Contraste con C2 (Tomás) |
+| 6.3 | Equifinalidad | 0 aceptables con δ = 0.05 | **Decisión de Tomás** (F7) |
+| 6.4 | Comparación de modelos | M1–M2 y M2–M4a–M4b, con costo y balance | Contraste con A2 (Mateo) y B1 (Bryan) |
+| 7.1 | Informe | Borrador: 24 páginas más anexos, con todas las tablas y figuras | Recuadros naranjas (todos) |
+| 7.1 | Presentación | Borrador de 16 diapositivas con figuras | El mensaje de cada una (todos) |
+| 7.1 | PDF con nombre final y ZIP | **Falta** | Tomás, al cierre |
+
+## D. Errores encontrados y corregidos en esta revisión
+
+**E1 · Error real: dos scripts borraban los resultados de otro integrante.**
+- `analisis_profundo.py --modelo M4b` reescribía `balance_por_episodio.csv` y `tiempos_de_vaciado.csv` solo con M4b.
+- `comparaciones.py --parte M2_M4` reescribía `comparaciones.csv` solo con su parte.
+- Lo mismo pasaba con `procedencia.json`.
+- Evidencia en git: en `1d4dff4` (Mateo) esos CSV tenían 20 filas de M2 y 2 de M1–M2. Desde `5153fa4` (Bryan) solo quedaban las de M4b y M2–M4.
+- Consecuencia: en `1719b5f` faltaba la evidencia numérica de A4 (balances y τ de M2) y de A2 (M1–M2).
+- Corrección: `guardar_fusionando()` y `escribir_procedencia(..., fusionar=True)` en `codigo/experimentos/comun.py`. Cada parte reemplaza solo sus filas.
+- Verificación:
+  - se regeneraron los resultados, y las filas de M2 y de M1–M2 son idénticas a las de `1d4dff4`;
+  - dos pruebas nuevas en `codigo/pruebas/test_experimentos_comun.py`.
+
+**E2 · `correr_todo.py` no reproducía la equifinalidad entregada.** Corría con 5000 conjuntos, el valor
+por defecto, pero los resultados del commit son de 50 000 (`234c15a`). Correr el pipeline los reemplazaba
+en silencio. Ahora pasa `--n 50000`.
+
+**E3 · `transito_nash.py` recalibraba en cada corrida** y agregaba una fila repetida al registro de
+corridas. Ya había pasado una vez: el commit `4874361` («sdfsd») agregó una segunda fila de V1_M2N a
+`registro_corridas.csv` (22:16:45), con parámetros y métricas idénticos a la primera. Es inofensiva y se
+deja, porque el registro es histórico. Ahora el script reutiliza `parametros/soluciones/V1_M2N_s2026.json`
+si existe; para recalibrar, `--recalibrar`.
+
+**E4 · La equifinalidad no dejaba rastro para decidir.**
+- Nuevo `resultados/equifinalidad/aceptables_segun_delta.csv`: cuántos conjuntos serían aceptables con δ de 0.05 a 0.30, sin volver a simular.
+- Nueva opción `--delta`, que escribe en una subcarpeta aparte y no toca el análisis principal.
+
+**E5 · El informe era un esqueleto.**
+- Citaba una carpeta que no existe (`tabla_calibraciones/` en lugar de `tabla_final/`).
+- Ahora `informe/generar_tablas_y_anexos.py` arma todas las tablas desde los CSV (`informe/tablas/`).
+- También convierte con pandoc los anexos desde los `.md` (`informe/anexos/`).
+- Ninguna cifra de resultados está copiada a mano.
+- Compila: 24 páginas de cuerpo (límite 35) y 26 de anexos.
+
+**Nota.** Al regenerar, las figuras cambian en bytes con matplotlib 3.10.8 frente a la 3.10.6 que usó el
+equipo, pero no en contenido. Se dejaron las del commit.
+
+## E. Lo que el equipo debe resolver (la IA no puede ni debe hacerlo, §3B.1)
+
+**F1 · Falta la declaración de IA de Mateo y de Bryan (§3B.4).** En `ia/` solo están los archivos de
+Tomás. §3B.4 pide, por integrante:
+- herramientas y versiones;
+- instrucciones principales;
+- qué delegó;
+- qué verificó y cómo;
+- propuestas rechazadas o corregidas;
+- su contribución.
+
+**F2 · Historial de Git.**
+- Los 13 commits salen como `togomezz1`.
+- Varios mensajes no dicen nada: «das», «sdfsd», «asda», «csdcsdcsdcsdcsdc» y «dsada».
+- No se debe reescribir el historial, porque §3B.4 lo pide completo.
+- Hay que explicarlo: una tabla commit → integrante → qué contiene, en `ia/` y en el informe.
+
+**F3 · «Un error corregido» (§3A.5) no describe ningún error.** La sección de
+`auditoria/tabla_proceso_ecuacion_codigo.md` cuenta el seguimiento manual, que coincidió. Hay casos
+reales y documentados para elegir; el equipo escoge uno que entienda y lo cuenta con sus palabras.
+1. Calentamiento: primero se atribuyó a k₂ y la medición mostró que era FC (`ia/registro_gomez.md`, 12-dic).
+2. E1 de esta revisión.
+3. Hidrograma triangular con 0.988 mm por mm de lluvia efectiva, corregido a 1.000 (`codigo/scs_cn.py`).
+
+**F4 · Faltan los dos ejemplos socráticos (§3A.6).** Cada uno necesita:
+- la hipótesis inicial;
+- la evidencia que la cuestionó;
+- la conclusión.
+
+Tienen que ser diálogos reales del equipo.
+
+**F5 · Orden de B1 (§3B.2).**
+- B1 se subió a las 22:07 (`20915f3`).
+- Eso fue 9 minutos después de las calibraciones V1 de M4a y M4b (`13ade25`, 21:58), que ya mostraban su NSE de validación.
+- El informe debe decir si Bryan las había visto.
+- Lo demás está en orden: C1 y A1–A4 son anteriores a toda calibración, y ninguna hipótesis se editó después de su commit (`informe/tablas/orden_hipotesis.tex`).
+
+**F6 · C2 dice «5000 muestras LHS».** El resultado usa 50 000, porque con 5000 hubo 0 aceptables y §6.3
+pide ampliar el muestreo. No se edita la hipótesis; se declara en el informe.
+
+**F7 · Equifinalidad: decisión de Tomás.**
+- Con δ = 0.05 no hubo aceptables entre 42 804 conjuntos válidos.
+- El mejor NSE en A de la muestra es 0.760; el umbral es 0.769.
+- Sin aceptables no hay envolventes, y §7.1 las lista como contenido mínimo.
+- Conjuntos aceptables según δ: 2 con 0.10, 14 con 0.15, 37 con 0.20, 90 con 0.25 y 177 con 0.30.
+- Opciones:
+  - (a) explicar solo la limitación;
+  - (b) explicar la limitación y añadir un análisis complementario con δ = 0.20, el menor de la tabla con al menos 20 conjuntos, declarado como elegido después de ver la muestra.
+- La opción (b) da envolventes y correlaciones sin tocar el análisis principal.
+
+**F8 · Auditoría.**
+- La revisión cruzada está firmada como «Integrante A, B, C». Hay que poner los nombres (A = Mateo, B = Bryan, C = Tomás).
+- Los resultados son de `5153fa4`. Hay que repetirla sobre el commit final y subir el resultado.
+
+**F9 · Cuaderno de predicciones.** No está en el repositorio. Cada integrante lo exporta desde la
+página de la tarea.
+
+**F10 · PDF finales.** `codigo/armar_zip.py` exige `informe/T3_202602_G02_informe.pdf` e
+`informe/T3_202602_G02_presentacion.pdf` en el commit.
+
+## F. Hechos que la discusión física no puede omitir
+
+Son datos, sin interpretación; la interpretación es del equipo.
+
+| Hecho | Dónde está |
+|---|---|
+| **Parámetros en el borde del rango:** LP en 1.0 en las 9 calibraciones de HBV; β en 0.5 en las 7 de M2 (0.69 en M4a y M4b); PERC en 10 mm/d en M4a y M4b; FC cerca de 800 mm con las semillas 2027 y 2028 y en V4; S_c en 1000 mm en M1 | `resultados/tabla_final/parametros_metricas.csv`; marca † en la tabla de parámetros |
+| **ET simulada mayor que la de cierre:** M2 366 mm/año; ET de cierre 312; productos 279–330 | `resultados/tabla_final/et_largo_plazo.csv` |
+| **Nieve que pasa de un año a otro**, según el SWE de CAMELS-CL de 1984 a 2015: (1) en U5 el SWE simulado llega a 3988 mm en M2 y a 4664 mm en M4b; (2) mediana del mínimo anual de cuenca: 150 mm en M2 y 383 en M4b, frente a 2 mm en CAMELS-CL; (3) mediana del máximo anual: 834 y 1019 mm, frente a 417; (4) correlación diaria 0.86; (5) en el bloque B el SWE de cuenca baja 166 mm en M2 y 406 en M4b | `resultados/nieve/swe_vs_camels_*.csv` (nuevo, `codigo/experimentos/nieve_vs_camels.py`); filas «B completo» del balance por episodio |
+| **El tránsito de Nash colapsa:** k = 0.101 d (borde inferior), n = 1.03 y NSE idéntico al de M2; con eventos, n = 1.26 y k = 3.86 d | `resultados/nash/comparacion_con_sin_nash.csv` |
+| **NSE de M1:** −0.06 en A y en B | Tabla de calibraciones |
+| **Transferencia entre años secos y húmedos:** V3 (húmedos → secos), NSE de validación 0.37; V4 (secos → húmedos), 0.79 | Tabla de calibraciones |
+| **La semilla 2026** convergió a un NSE algo menor (0.819 frente a 0.821), con TT y CFMAX distintos (1.78 y 3.71 frente a 2.59 y 5.91) | Tabla de parámetros |
+
+## G. Archivos que cambió o creó la IA en esta revisión (sin commit)
+
+| Tipo | Archivos |
+|---|---|
+| Código | `codigo/experimentos/comun.py`, `analisis_profundo.py`, `comparaciones.py`, `transito_nash.py`, `equifinalidad.py`, `codigo/correr_todo.py` |
+| Código nuevo | `codigo/experimentos/nieve_vs_camels.py`, `codigo/pruebas/test_experimentos_comun.py`, `informe/generar_tablas_y_anexos.py` |
+| Resultados regenerados | `resultados/analisis_profundo/{balance_por_episodio,tiempos_de_vaciado}.csv`, `resultados/comparaciones/comparaciones.csv` y las `procedencia.json` |
+| Resultados nuevos | `resultados/equifinalidad/aceptables_segun_delta.csv`, `resultados/nieve/` |
+| Informe | `informe/informe.tex`, `informe/presentacion.tex`, `informe/tablas/`, `informe/anexos/` |
+| Documentos | este archivo, `PASO_A_PASO_T3.md`, `README.md`, `ia/registro_gomez.md` |
+
+No se tocaron:
+- `parametros/rangos.yaml`, `protocolo.yaml` ni `calibracion.yaml` (riesgo 8);
+- las soluciones;
+- las hipótesis;
+- la revisión del equipo en la auditoría.
+
+---
+
+# Estado del 12-dic por la tarde (histórico)
+
+## 0. Estado al 12-dic (tarde)
 
 **Remoto (consultado el 12-dic).** `origin/main` está en `08d4b7f`: la base de datos de Mateo, el PR #1
 de Tomás (persona C) y el reparto para 3 integrantes (`6ec6e23`, Mateo). La única otra rama,

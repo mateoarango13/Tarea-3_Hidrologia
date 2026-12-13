@@ -33,13 +33,16 @@ PASOS = [
     ("auditoria", ["auditoria/correr_auditoria.py"], "nueve riesgos de la auditoría (§3B.3)", "—"),
     ("tabla", ["codigo/experimentos/tabla_calibraciones.py"], "parámetros, métricas, firmas simuladas (§5, §6.1)", "C1"),
     ("sensibilidad", ["codigo/experimentos/sensibilidad.py"], "sensibilidad de M2 y M1 (§6.2)", "C2"),
-    ("equifinalidad", ["codigo/experimentos/equifinalidad.py"], "hipercubo latino y envolventes (§6.3)", "C2"),
+    # 50 000 conjuntos: con los 5000 de parametros/calibracion.yaml hubo 0 aceptables y §6.3 pide ampliar
+    # la muestra (commits 392d07e → 234c15a). Así correr_todo reproduce lo que está en resultados/.
+    ("equifinalidad", ["codigo/experimentos/equifinalidad.py", "--n", "50000"], "hipercubo latino y envolventes (§6.3)", "C2"),
     ("nash", ["codigo/experimentos/transito_nash.py"], "M2 con y sin tránsito de Nash (§4.1)", "A1"),
     ("M1_M2", ["codigo/experimentos/comparaciones.py", "--parte", "M1_M2"], "comparación M1–M2 (§6.4)", "A2"),
     ("tormentas", ["codigo/experimentos/tormentas_scs.py"], "tormentas SCS-CN (§4.2, módulo C)", "A3"),
     ("profundo_M2", ["codigo/experimentos/analisis_profundo.py", "--modelo", "M2"], "análisis profundo de M2 (§6.0)", "A4"),
     ("M2_M4", ["codigo/experimentos/comparaciones.py", "--parte", "M2_M4"], "comparación M2–M4a–M4b (§6.4)", "B1"),
     ("profundo_M4b", ["codigo/experimentos/analisis_profundo.py", "--modelo", "M4b"], "análisis profundo de M4b (§6.0)", "B2"),
+    ("nieve", ["codigo/experimentos/nieve_vs_camels.py"], "diagnóstico: SWE simulado frente a CAMELS-CL (§6.0)", "—"),
     ("act_suelos", ["codigo/experimentos/actividades_suelos.py"], "actividades 4 y 6 de §6.0A", "B3"),
 ]
 

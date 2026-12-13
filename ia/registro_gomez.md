@@ -12,8 +12,14 @@
 - **12-dic:** núcleo que faltaba en el remoto (lectura, modelos M1, M2, M2N, M4a y M4b, simulador, balance
   independiente, Nash, SCS-CN, suelos), auditoría de los nueve riesgos, scripts de todos los experimentos
   con su puerta de hipótesis, plantillas A1–A4 y B1–B3, README, ZIP y esqueletos del informe y la presentación.
+- **12-dic (noche):**
+  - asesoría sobre las cuatro decisiones previas a calibrar;
+  - ZIP de avance y partición en cuatro ZIP;
+  - **auditoría independiente** de los 13 commits del equipo;
+  - corrección de errores de código y de reproducibilidad;
+  - tablas, figuras y anexos del informe generados desde los CSV, sin texto de interpretación.
 
-**Periodo:** desde el 9 de diciembre de 2026. **Última actualización:** 2026-12-12 (calibraciones y auditoría verificadas; seguimiento HBV 90/90 y 99 pruebas aprobadas).
+**Periodo:** desde el 9 de diciembre de 2026. **Última actualización:** 2026-12-12, noche (auditoría independiente; 101 pruebas aprobadas). Las filas marcadas «12-dic (noche)» están pendientes de mi revisión.
 
 > **Registro revisado por Tomás Gómez Zuleta.** Las decisiones, calibraciones, auditoría (9/9 PASA) y verificación manual HBV (90/90) quedaron revisadas y contrastadas antes de cerrar la entrega.
 
@@ -116,6 +122,12 @@ Instrucción del 12-dic, en resumen:
 | 12-dic | Comprensión (§3A.5) | Tabla proceso–ecuación–código, esquemas de compartimentos, hoja y verificador del seguimiento manual | `auditoria/`, `codigo/esquemas.py` |
 | 12-dic | Entrega | `correr_todo.py`, `armar_zip.py`, README y esqueletos del informe y la presentación | `codigo/`, `README.md`, `informe/` |
 | 12-dic | Hipótesis | Plantillas A1–A4 (Mateo) y B1–B3 (Bryan) **sin predicciones** | `hipotesis/` |
+| 12-dic (noche) | Asesoría | Cuatro decisiones previas a calibrar (calentamiento, rangos, C1 y orden de los commits): opciones y justificación de cada una. Las decisiones fueron mías. | (conversación) |
+| 12-dic (noche) | ZIP | Un ZIP del avance; después, partir mi ZIP de 334 MB en cuatro de menos de 100 MB (el `.git`, reempaquetado en tres paquetes) | Escritorio, fuera del repositorio |
+| 12-dic (noche) | Auditoría independiente | Revisar todo lo nuevo del equipo, corregir lo que estuviera mal, decir qué falta por persona y dar un paso a paso | `REVISION_AVANCE_T3.md` (secciones A–G), `PASO_A_PASO_T3.md` |
+| 12-dic (noche) | Corrección de código | Fusión de resultados entre integrantes, reproducibilidad de la equifinalidad y de Nash, y tabla de aceptables según δ | `codigo/experimentos/comun.py`, `analisis_profundo.py`, `comparaciones.py`, `transito_nash.py`, `equifinalidad.py`, `codigo/correr_todo.py`, `codigo/pruebas/test_experimentos_comun.py` |
+| 12-dic (noche) | Diagnóstico de nieve | SWE simulado de M2 y M4b frente al SWE de CAMELS-CL (solo comparación, sin interpretación) | `codigo/experimentos/nieve_vs_camels.py`, `resultados/nieve/` |
+| 12-dic (noche) | Informe | Generador de tablas (desde los CSV) y anexos (desde los `.md`, con pandoc). Tablas y figuras puestas en el informe y la presentación. La interpretación, el contraste y las conclusiones quedan en recuadros para el equipo. | `informe/generar_tablas_y_anexos.py`, `informe/tablas/`, `informe/anexos/`, `informe/informe.tex`, `informe/presentacion.tex` |
 
 Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 - curva de duración y Q5, Q50 y Q95;
@@ -149,6 +161,10 @@ Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 | 12-dic · Auditoría | `auditoria/correr_auditoria.py` | 7 riesgos PASA; 2 PENDIENTE (dependen de las calibraciones reales) |
 | 12-dic · Seguimiento manual | El verificador se probó con una transcripción independiente de las ecuaciones | 90 de 90 valores coinciden |
 | 12-dic · ZIP | Armado en un clon desechable, descomprimido en otra carpeta y probado | `git status` limpio y 99 pruebas pasan desde cero |
+| 12-dic (noche) · Reproducibilidad | (1) `correr_todo.py` completo; (2) M1 · V1 y M2 · V1 (3 semillas) repetidas en un clon con las versiones de `requirements.txt`; (3) equifinalidad con 50 000 conjuntos desde cero | Idénticos a lo entregado, después de corregir los ítems 15 a 17 de la sección 6 |
+| 12-dic (noche) · Resultados regenerados | Filas de M2 y de M1–M2 frente a `git show 1d4dff4:<archivo>` | Idénticas |
+| 12-dic (noche) · Borrador del informe | Cada cifra del texto frente a su CSV; referencias cruzadas; compilación con `latexmk` | 24 páginas de cuerpo y 26 de anexos; sin referencias rotas |
+| 12-dic (noche) · Pruebas | `pytest` | 101 pasan (2 nuevas de regresión) |
 | Orden hipótesis → resultados | Corrí `correr_calibraciones.py` con la plantilla C1 en blanco y con `parametros/` sin commit; una prueba cubre además el caso sin hipótesis | Se niega a correr (código de salida 2) y dice qué falta |
 
 Cómo se verificaron máscaras y terciles:
@@ -176,6 +192,10 @@ Cómo se verificaron máscaras y terciles:
 | 12 | 12-dic: hidrograma triangular muestreado | Encerraba 0.988 mm por mm de lluvia efectiva cuando Tp no cae en la malla de Δt | Razón de volumen del ensayo de tormentas | Ordenadas reescaladas a 1 mm; el factor queda reportado (0.9999 en el laboratorio 8) |
 | 13 | 12-dic: curvas θ(ψ) y K(θ) generadas antes de la hipótesis B3 | §6.0A pide la hipótesis de dos texturas antes de contrastarla con las curvas | Relectura de §6.0A | Curvas borradas; la actividad 2 queda bloqueada hasta el commit de B3 |
 | 14 | 12-dic: transición seca–húmeda del análisis profundo | El respaldo buscaba la columna `P_mm`, que no existe (es `P_anual_mm`) | Revisión del código de `protocolo.py` | Corregido |
+| 15 | 12-dic (noche): `analisis_profundo.py` y `comparaciones.py` (escritos por la IA) | Cada corrida reescribía el CSV completo. La corrida de M4b y M2_M4 (`5153fa4`) borró los resultados de M2 y M1–M2 (`1d4dff4`), que son la evidencia de A4 y A2. | Comparación de los CSV entre los dos commits durante la auditoría independiente | `guardar_fusionando()`; resultados regenerados; 2 pruebas de regresión |
+| 16 | 12-dic (noche): `correr_todo.py` (IA) | Corría la equifinalidad con 5000 conjuntos, no con los 50 000 entregados | Corrida completa del pipeline: la salida no coincidía con el commit | Pasa `--n 50000` |
+| 17 | 12-dic (noche): `transito_nash.py` (IA) | Recalibraba y agregaba una fila al registro en cada corrida (ya había pasado en `4874361`) | La misma corrida completa | Reutiliza la solución guardada; `--recalibrar` para forzar |
+| 18 | 12-dic (noche): borrador del informe escrito por la IA | Tres frases inexactas: «β en el borde en las diez calibraciones» (en M4a y M4b vale 0.69), «cuatro calibraciones sin converger» (son tres) y una frase imprecisa sobre los criterios | Verificación de cada cifra contra `parametros_metricas.csv` antes de entregar el borrador | Corregidas |
 
 **Hallazgo del 12-dic que no es error y debo decidir:** con el calentamiento de 15 meses y sin ciclos
 previos, entre 24 % y 28 % de los conjuntos de HBV del hipercubo no terminan el calentamiento en

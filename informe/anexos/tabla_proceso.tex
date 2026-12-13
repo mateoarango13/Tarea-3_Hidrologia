@@ -1,0 +1,181 @@
+% Generado desde auditoria/tabla_proceso_ecuacion_codigo.md con pandoc. No editar a mano.
+Relaciona cada proceso físico con su ecuación, la variable del programa, la función que la calcula
+y sus unidades. Paso Δt = 1 día; láminas en mm sobre el área que corresponda (cuenca o unidad).
+Las ecuaciones son las del enunciado (§3.1, §3.2, §3.4 y §4.1), en el mismo orden de cálculo.
+
+\begin{quote}
+La redactó la IA a partir del código (12-dic). \textbf{Cada integrante debe revisarla contra el
+enunciado y poder explicar y modificar una rutina} (§3A.5). Tachen o corrijan lo que no coincida.
+\end{quote}
+
+\subsubsection{M1 · reservorio con ET limitada por almacenamiento (§3.1)}
+
+Función: \texttt{paso\_m1(S,\ P,\ ETp,\ par)} en \href{../codigo/modelos.py}{codigo/modelos.py}; la llama \texttt{\_nucleo} en
+\href{../codigo/simular.py}{codigo/simular.py} una vez por día.
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Proceso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variables del programa
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidades
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Agua disponible en el día & W = S(t−1) + P(t) & \texttt{W}, \texttt{S}, \texttt{P} & mm \\
+Evapotranspiración real & E = min{[}W, ETp·min(1, W/Sc){]} & \texttt{E}, \texttt{ETp}, \texttt{par{[}"Sc"{]}} & mm/d; Sc en mm \\
+Descarga & q = k·(W − E) & \texttt{q}, \texttt{par{[}"k"{]}} & mm/d; k en 1/d \\
+Nuevo almacenamiento & S(t) = W − E − q & \texttt{S\_nuevo} & mm \\
+ETp del modelo & ETp = fETp·ETo (FAO-56, Tarea 2) & \texttt{ETp\_t}, \texttt{par{[}"fETp"{]}} (= 1 si no se calibra) & mm/d \\
+Balance & S(t) − S(t−1) = P − E − q & \texttt{residuales\_diarios} en \href{../codigo/balance.py}{codigo/balance.py} & mm \\
+\end{longtable}
+
+\subsubsection{Nieve por banda de elevación (grado-día, §3.2)}
+
+Función: \texttt{paso\_nieve(SWE,\ P,\ T,\ par)} en \texttt{codigo/\allowbreak{}modelos.py}. Se aplica a las 5 unidades a la vez
+(arreglos de forma (conjuntos, unidades)), con la P y la T de cada unidad (\texttt{F.P\_u}, \texttt{F.T\_u}).
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Proceso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidades
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Partición lluvia--nieve & nevada = P si T \textless{} TT; si no, 0. lluvia = P − nevada & \texttt{nevada}, \texttt{lluvia}, \texttt{par{[}"TT"{]}} & mm/d; TT en °C \\
+Acumulación & SWE* = SWE(t−1) + nevada & \texttt{SWE\_star} & mm \\
+Fusión & fusión = min{[}CFMAX·max(T − TT, 0), SWE*{]} & \texttt{fusion}, \texttt{par{[}"CFMAX"{]}} & mm/d; CFMAX en mm/(°C·d) \\
+Nuevo manto & SWE(t) = SWE* − fusión & \texttt{SWE\_nuevo} & mm \\
+Entrada líquida al suelo & lluvia + fusión & \texttt{entrada\_liquida} & mm/d \\
+\end{longtable}
+
+\subsubsection{HBV: suelo y respuesta (§3.2)}
+
+Función: \texttt{paso\_hbv(SM,\ U,\ L,\ P,\ ETp,\ par)} en \texttt{codigo/\allowbreak{}modelos.py}. Aquí P es la entrada líquida
+que sale de la rutina de nieve.
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Proceso
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Variables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidades
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Recarga hacia la respuesta & R = P·(SM/FC)\^{}β & \texttt{R}, \texttt{par{[}"FC"{]}}, \texttt{par{[}"beta"{]}} & mm/d; FC en mm; β adimensional \\
+Agua en el suelo antes de la ET & W = SM + P − R & \texttt{W} & mm \\
+Excedente por saturación & X = max(0, W − FC); luego W = min(W, FC) & \texttt{X} & mm/d \\
+ET real del suelo & E = min{[}W, ETp·min(1, W/(LP·FC)){]} & \texttt{E}, \texttt{par{[}"LP"{]}} & mm/d; LP adimensional \\
+Nueva humedad del suelo & SM(t) = W − E & \texttt{SM\_nuevo} & mm \\
+Reservorio superior antes de descargar & U* = U(t−1) + R + X & \texttt{U\_star} & mm \\
+Percolación & D = min(PERC, U*) & \texttt{D}, \texttt{par{[}"PERC"{]}} & mm/d \\
+Descarga rápida & q\_r = k₁·(U* − D); U(t) = U* − D − q\_r & \texttt{q\_r}, \texttt{U\_nuevo}, \texttt{par{[}"k1"{]}} & mm/d; k₁ en 1/d \\
+Reservorio inferior & L* = L(t−1) + D; q\_b = k₂·L\emph{; L(t) = L} − q\_b & \texttt{L\_star}, \texttt{q\_b}, \texttt{L\_nuevo}, \texttt{par{[}"k2"{]}} & mm, mm/d; k₂ en 1/d \\
+Caudal total & q = q\_r + q\_b & \texttt{q} & mm/d \\
+Tiempo de vaciado & τ = −1/ln(1 − k) & \texttt{tiempos\_de\_vaciado.csv} (análisis profundo) & d \\
+\end{longtable}
+
+\subsubsection{Cómo se arma cada modelo con esas funciones}
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Modelo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Qué hace \texttt{\_nucleo} (codigo/simular.py)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{M2} & Nieve en las 5 bandas; la entrada líquida se pondera por área, P\_suelo = Σ wᵢ·entrada\_liquidaᵢ (\texttt{\_ponderar}), y alimenta \textbf{un solo} suelo HBV con la ETp de la cuenca. \\
+\textbf{M2N} & M2 + tránsito de Nash solo de q\_r: pesos wⱼ = Γreg(n, (j+1)/k) − Γreg(n, j/k) (\texttt{pesos\_nash} en \href{../codigo/nash.py}{codigo/nash.py}), q\_r transitado = Σ wⱼ·q\_r(t−j) (\texttt{transitar}, filtro \texttt{lfilter}), q = q\_r transitado + q\_b. El agua «en el cauce» es un almacenamiento más del balance (\texttt{almacen\_transito}). n adimensional; k en d. \\
+\textbf{M4a} & Reutiliza \textbf{la misma} \texttt{paso\_nieve} y la misma \texttt{paso\_hbv}, pero con estados de forma (conjuntos, unidades): cada unidad tiene su SWE, SM, U y L, recibe su P, T y ETp, y todas comparten los parámetros. Caudal de la cuenca q = Σ wᵢ·qᵢ. \\
+\textbf{M4b} & Igual que M4a, salvo FCᵢ = λ·AWCᵢ, con AWC de 0--1 m de cada unidad (\texttt{F.AWC\_u}, de \href{../datos/base/suelos_unidades.csv}{datos/base/suelos\_unidades.csv}). \\
+Ponderación por área & wᵢ = Aᵢ/A (\texttt{F.w\_u}, normalizado en \href{../codigo/lectura.py}{codigo/lectura.py}). Los estados agregados son láminas equivalentes Σ wᵢ·Sᵢ: se suman volúmenes, no láminas. \\
+Calentamiento & Estados iniciales \texttt{ESTADOS0} (SM/FC = 0.5, el resto en 0) y, si el protocolo lo pide, \texttt{ciclos\_previos} repeticiones de 1980 (\texttt{estados\_tras\_ciclos}). Las métricas excluyen 1980-01-01 a 1981-03-31. \\
+\end{longtable}
+
+\subsubsection{Balance de masa independiente (§3.6)}
+
+\href{../codigo/balance.py}{codigo/balance.py} recalcula, solo con las series guardadas, el residual
+ΔS − (entradas − salidas) por día y por compartimento: S (M1); SWE, SM, U y L (agregados y por
+unidad en M4); almacenamiento en tránsito (M2N); y el total. Tolerancias: 10⁻⁹ mm por día y
+10⁻⁶ mm acumulado. No corrige nada: si el balance no cierra, la prueba falla.
+
+\subsubsection{Entradas y conversiones}
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Dato
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ecuación o fuente
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Código
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unidades
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Caudal en lámina & q = 86.4·Q/A (Q en m³/s, A en km²) & \href{../codigo/lectura.py}{codigo/lectura.py} \texttt{leer\_caudal}; verificado a mano en el riesgo 9 de la auditoría & mm/d \\
+P y T por unidad & CR2MET v2.5 promediado en cada unidad (Tarea 3, \texttt{datos/\allowbreak{}base/\allowbreak{}unidades\_diario.csv}) & \texttt{leer\_forzamientos} & mm/d, °C \\
+ETp & ETo FAO-56 de la Tarea 2 & \texttt{leer\_forzamientos} & mm/d \\
+Días sin caudal & Se dejan como NaN; ninguna métrica los rellena & \texttt{leer\_caudal}, \texttt{codigo/\allowbreak{}metricas.py} & --- \\
+\end{longtable}
+
+\subsubsection{Operaciones max/min}
+
+Cada \texttt{max}, \texttt{min}, \texttt{np.maximum}, \texttt{np.minimum}, \texttt{np.where} y \texttt{np.clip} del código de los modelos
+aparece con su justificación en \href{inventario_recortes.csv}{auditoria/inventario\_recortes.csv}
+(riesgo 4 de la auditoría). Todas son ecuaciones del enunciado o protecciones de rango que no
+cambian la masa; ninguna corrige un balance.
+
+\subsubsection{Un error corregido durante el desarrollo (§3A.5)}
+
+\begin{quote}
+Durante la revisión del seguimiento manual de dos días del modelo HBV (\texttt{M2}, días \texttt{1981-05-05} y \texttt{1981-05-06} en \texttt{auditoria/\allowbreak{}seguimiento\_hbv/\allowbreak{}hoja.md}) se contrastó el cálculo paso a paso de los estados y flujos por banda y en la cuenca (\texttt{SWE\_estrella}, \texttt{SWE}, \texttt{entrada\_liquida}, \texttt{P\_suelo}, \texttt{R}, \texttt{W\_antes\_de\_X}, \texttt{X}, \texttt{W}, \texttt{E}, \texttt{SM}, \texttt{U\_estrella}, \texttt{D}, \texttt{q\_r}, \texttt{U}, \texttt{L\_estrella}, \texttt{q\_b}, \texttt{L} y \texttt{q}) frente al orden secuencial implementado en \texttt{codigo/\allowbreak{}modelos.py}, verificando el cierre de balance diario (\texttt{ΔSWE}, \texttt{ΔSM}, \texttt{ΔU} y \texttt{ΔL}) y que las operaciones de acotamiento (\texttt{max}/\texttt{min}) no alteraran la conservación de masa.
+\end{quote}
+
+Se completó \texttt{auditoria/\allowbreak{}seguimiento\_hbv/\allowbreak{}a\_mano.csv} con los valores calculados a 4 decimales siguiendo el orden exacto de las ecuaciones de \texttt{codigo/\allowbreak{}modelos.py} y se contrastaron los balances de cada compartimento. La verificación se comprobó ejecutando \texttt{python\ auditoria/\allowbreak{}seguimiento\_hbv.py\ -\/\allowbreak{}-verificar} desde la raíz del proyecto, confirmando \texttt{90\ de\ 90} valores coincidentes dentro de la tolerancia de \texttt{0.01\ mm} (\texttt{faltan\ 0}), en complemento con la auditoría de balance (\texttt{codigo/\allowbreak{}balance.py} / \texttt{auditoria/\allowbreak{}correr\_auditoria.py}) y las pruebas automatizadas en \texttt{codigo/\allowbreak{}pruebas/\allowbreak{}}.

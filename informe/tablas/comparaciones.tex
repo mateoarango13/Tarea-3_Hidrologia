@@ -1,0 +1,21 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/comparaciones/comparaciones.csv. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Comparación de configuraciones (§6.4): métricas en A (calibración) y B (validación), costo y balance.}\label{tab:comparaciones}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{6.2cm}lrrrrrrr}
+\toprule
+Configuración & Recal. & NSE A & NSE B & KGE B & PBIAS B & NSE$_{\log}$ B & s & Residual (mm) \\
+\midrule
+M1 recalibrado (V1) & sí & $-$0.061 & $-$0.064 & 0.073 & $-$25.2 & $-$0.173 & 2 & $<10^{-9}$ \\
+M2 recalibrado (V1) & sí & 0.819 & 0.797 & 0.838 & $-$6.0 & 0.644 & 52 & $<10^{-9}$ \\
+\midrule
+M2 recalibrado (V1) & sí & 0.819 & 0.797 & 0.838 & $-$6.0 & 0.644 & 52 & $<10^{-9}$ \\
+M4a recalibrado (V1) & sí & 0.828 & 0.790 & 0.867 & $-$0.0 & 0.675 & 62 & $<10^{-9}$ \\
+M4a con parámetros de M2, sin reajuste & no & 0.803 & 0.784 & 0.873 & $-$5.2 & 0.603 & --- & $<10^{-9}$ \\
+M4b recalibrado (V1): FC\_i = λ·AWC\_i & sí & 0.828 & 0.790 & 0.867 & $-$0.1 & 0.675 & 91 & $<10^{-9}$ \\
+M4a homogéneo con FC = Σ w\_i·λ·AWC\_i = 125.0 mm y parámetros de M4b & no & 0.828 & 0.790 & 0.867 & $-$0.1 & 0.675 & --- & $<10^{-9}$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize s: segundos de calibración. Residual: máximo residual diario del balance independiente. Fuente: \texttt{resultados/comparaciones/comparaciones.csv}.}
+\end{table}

@@ -84,20 +84,32 @@ python codigo/correr_todo.py             # corre todo lo que ya tiene su hipóte
 Orden: pruebas → protocolo → balance de largo plazo → firmas observadas → suelos → calibraciones
 (exige C1) → calentamiento → auditoría → tabla de calibraciones (C1) → sensibilidad y equifinalidad
 (C2) → Nash (A1) → M1–M2 (A2) → tormentas SCS-CN (A3) → análisis profundo de M2 (A4) → M2–M4 (B1)
-→ análisis profundo de M4b (B2) → actividades de suelos (B3). Un experimento sin hipótesis con
+→ análisis profundo de M4b (B2) → diagnóstico de nieve frente a CAMELS-CL → actividades de suelos (B3).
+Un experimento sin hipótesis con
 commit se detiene y queda PENDIENTE; los demás siguen. Las 8 calibraciones tardan unos 10 minutos.
 
 Cada script también corre solo, por ejemplo `python codigo/experimentos/sensibilidad.py`. Con
 `--prueba --salida <carpeta temporal>` corren con un caudal **sintético** y fuera de `resultados/`:
 sirven para revisar que el código funciona sin adelantar ningún resultado.
 
+Notas de reproducibilidad:
+- `transito_nash.py` reutiliza `parametros/soluciones/V1_M2N_s2026.json` si existe. Para recalibrar, use `--recalibrar`.
+- `equifinalidad.py --n 50000` es la corrida entregada. `correr_todo.py` ya pasa ese valor; el valor por defecto es 5000.
+- `equifinalidad.py --delta <δ>` hace un análisis complementario con otro umbral y lo escribe aparte, en `resultados/equifinalidad/delta_<δ>/`.
+- `aceptables_segun_delta.csv` dice cuántos conjuntos serían aceptables con cada δ, de 0.05 a 0.30.
+- Cuando dos integrantes escriben en el mismo CSV (`analisis_profundo.py` con M2 y M4b; `comparaciones.py` con M1_M2 y M2_M4), cada corrida reemplaza solo sus filas.
+
 | Semilla | Uso |
 |---|---|
-| 2026 | Todas las calibraciones de referencia, el hipercubo latino de equifinalidad (5000 conjuntos) y de calentamiento (500), el caudal sintético del modo prueba |
+| 2026 | Todas las calibraciones de referencia, el hipercubo latino de equifinalidad (50 000 conjuntos: con 5000 no hubo aceptables) y de calentamiento (500), el caudal sintético del modo prueba |
 | 2027, 2028 | Repeticiones de V1_M2 para la robustez de la calibración |
 
-Evolución diferencial de SciPy 1.17 (`best1bin`, población 15 × n parámetros, 150 generaciones,
-tol 10⁻⁴, sin pulido), evaluada por lotes (`vectorized=True`, `updating="deferred"`). Ver
+Evolución diferencial de SciPy (`best1bin`, población 15 × n parámetros, 150 generaciones,
+tol 10⁻⁴, sin pulido), evaluada por lotes (`vectorized=True`, `updating="deferred"`). Las soluciones
+entregadas se calcularon con SciPy 1.16.3, NumPy 2.3.5 y pandas 2.3.3 (Anaconda). Con las versiones de
+`requirements.txt` (SciPy 1.17.0, NumPy 2.4.2 y pandas 3.0.0), M1 · V1 y las tres semillas de M2 · V1
+dan los mismos parámetros y métricas. Las figuras cambian en bytes entre matplotlib 3.10.6 y 3.10.8,
+pero no en contenido. Ver
 [parametros/calibracion.yaml](parametros/calibracion.yaml) y [parametros/protocolo.yaml](parametros/protocolo.yaml).
 
 ## Pruebas, auditoría y entrega
@@ -107,6 +119,13 @@ python -m pytest -q codigo/pruebas        # pruebas físicas y de laboratorio
 python auditoria/correr_auditoria.py      # nueve riesgos de §3B.3 → auditoria/resultados_auditoria.md
 python auditoria/seguimiento_hbv.py       # hoja del seguimiento manual de dos días de HBV (§3A.5)
 python codigo/armar_zip.py                # ZIP desde el último commit, descomprimido y probado desde cero
+```
+
+Informe y presentación (las tablas salen de los CSV; los anexos se convierten desde los `.md` con pandoc):
+
+```powershell
+python informe/generar_tablas_y_anexos.py   # informe/tablas/*.tex e informe/anexos/*.tex; no editarlos a mano
+cd informe; latexmk -pdf informe.tex; latexmk -pdf presentacion.tex
 ```
 
 `armar_zip.py` exige el árbol de trabajo limpio y deja `T3_202602_G02_Arango_Gomez_Salazar.zip`

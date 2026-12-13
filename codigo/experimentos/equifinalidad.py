@@ -9,12 +9,17 @@ Qué hace
   2. Simula todos con el MISMO simulador de la calibración (camino por lotes) y calcula NSE en la
      máscara de calibración de V1 (bloque A) y, solo para describirlos, las métricas en B.
   3. Aceptables: NSE_A ≥ NSE óptimo de V1_M2 − δ (δ = 0.05), elegidos SOLO por calibración.
-     Si son menos de 20, lo dice y propone ampliar la muestra (--n).
+     Si son menos de 20, lo dice y propone ampliar la muestra (--n). Siempre escribe además
+     aceptables_segun_delta.csv: cuántos conjuntos pasarían con otros δ (solo para describir la
+     muestra; el δ del análisis es el de calibracion.yaml salvo que se pida otro con --delta).
+     Con --delta distinto del de calibracion.yaml, todo se guarda aparte, en
+     resultados/equifinalidad/delta_<δ>/, para no mezclarlo con el análisis principal.
   4. Distribuciones (gráficos de puntos NSE–parámetro), correlaciones de Spearman entre
      parámetros aceptables y envolventes mín–máx de q, ET y SM/FC en validación (bloque B).
      Las envolventes NO son intervalos probabilísticos calibrados.
 
-Uso: python codigo/experimentos/equifinalidad.py [--n 5000] [--prueba --soluciones DIR --salida DIR]
+Uso: python codigo/experimentos/equifinalidad.py [--n 50000] [--delta 0.05] [--prueba --soluciones DIR --salida DIR]
+(codigo/correr_todo.py usa --n 50000: con 5000 hubo 0 aceptables.)
 """
 from __future__ import annotations
 
@@ -124,12 +129,20 @@ def figura_envolventes(env: pd.DataFrame, q_obs_val: pd.Series, ruta: Path) -> N
 def main(argv=None) -> int:
     ap = argumentos(__doc__.splitlines()[0])
     ap.add_argument("--n", type=int, default=None, help="tamaño de la muestra (por defecto, calibracion.yaml)")
+    ap.add_argument("--delta", type=float, default=None,
+                    help="δ distinto del de calibracion.yaml; los resultados van a la subcarpeta delta_<δ>")
     args = ap.parse_args(argv)
     hip = exigir_hipotesis(["equifinalidad"], args.prueba)
     res, fig = carpetas("equifinalidad", args.salida, args.prueba)
     cfg = leer_configuracion()["equifinalidad"]
     n = args.n or int(cfg["n_conjuntos"])
     semilla, delta, minimo = int(cfg["semilla"]), float(cfg["delta_nse"]), int(cfg["minimo_aceptables"])
+    if args.delta is not None and abs(args.delta - delta) > 1e-12:
+        delta = float(args.delta)
+        res, fig = res / f"delta_{delta:.2f}", fig / f"delta_{delta:.2f}"
+        res.mkdir(parents=True, exist_ok=True)
+        fig.mkdir(parents=True, exist_ok=True)
+        print(f"δ = {delta} distinto del de calibracion.yaml: resultados en {res}")
     F = leer_forzamientos()
     cuenca, m, clasif, prot, eps, q_obs = observado(args.prueba, F)
     mcal, mval = mascaras_experimento(m, "V1")
@@ -143,6 +156,11 @@ def main(argv=None) -> int:
     umbral = nse_opt - delta
     t["aceptable"] = t["NSE_A"] >= umbral
     t.to_csv(res / "muestra_lhs_metricas.csv", index=False, float_format="%.5g")
+    deltas = sorted({0.05, 0.10, 0.15, 0.20, 0.25, 0.30, round(delta, 4)})
+    pd.DataFrame([{"delta_NSE": d, "umbral_NSE_A": nse_opt - d, "n_aceptables": int((t["NSE_A"] >= nse_opt - d).sum()),
+                   "fraccion_de_validos": float((t["NSE_A"] >= nse_opt - d).mean())} for d in deltas]
+                 ).assign(NSE_A_maximo_muestra=float(t["NSE_A"].max())).to_csv(
+        res / "aceptables_segun_delta.csv", index=False, float_format="%.6g")
     acept = t[t["aceptable"]]
     nombres = list(rangos)
     resumen = {"n_muestra": n, "semilla": semilla, "descartados_k2_mayor_k1": descartados, "n_validos": len(t),

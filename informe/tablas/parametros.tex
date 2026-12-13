@@ -1,0 +1,24 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/tabla_final/parametros_metricas.csv. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Parámetros calibrados por configuración.}\label{tab:parametros}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrrr}
+\toprule
+Config. & $S_c$ & $k$ & FC & $\beta$ & LP & PERC & $k_1$ & $k_2$ & TT & CFMAX & $\lambda$ & $n$ & $k_N$ \\
+\midrule
+M1 · V1 & 1000$^\dagger$ & 0.0025$^\dagger$ & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+M2 · V1 & --- & --- & 794 & 0.50$^\dagger$ & 1.000$^\dagger$ & 4.80 & 0.048 & 0.0204 & 1.78 & 3.71 & --- & --- & --- \\
+M2 · V1 s2027 & --- & --- & 798$^\dagger$ & 0.50$^\dagger$ & 1.000$^\dagger$ & 5.22 & 0.032 & 0.0184 & 2.59 & 5.91 & --- & --- & --- \\
+M2 · V1 s2028 & --- & --- & 799$^\dagger$ & 0.50$^\dagger$ & 1.000$^\dagger$ & 5.22 & 0.031 & 0.0184 & 2.60 & 5.92 & --- & --- & --- \\
+M2N · V1 (Nash) & --- & --- & 794 & 0.50$^\dagger$ & 1.000$^\dagger$ & 4.80 & 0.048 & 0.0204 & 1.78 & 3.71 & --- & 1.03$^\dagger$ & 0.101$^\dagger$ \\
+M4a · V1 & --- & --- & 122 & 0.69 & 1.000$^\dagger$ & 10.00$^\dagger$ & 0.138 & 0.0192 & 1.19 & 2.68 & --- & --- & --- \\
+M4b · V1 & --- & --- & --- & 0.69 & 1.000$^\dagger$ & 10.00$^\dagger$ & 0.137 & 0.0192 & 1.19 & 2.68 & 0.454 & --- & --- \\
+M2 · V2 & --- & --- & 319 & 0.50$^\dagger$ & 0.999$^\dagger$ & 1.58 & 0.022 & 0.0084 & 2.93 & 6.26 & --- & --- & --- \\
+M2 · V3 & --- & --- & 317 & 0.50$^\dagger$ & 1.000$^\dagger$ & 4.88 & 0.045 & 0.0221 & 1.59 & 3.38 & --- & --- & --- \\
+M2 · V4 & --- & --- & 800$^\dagger$ & 0.50$^\dagger$ & 1.000$^\dagger$ & 3.00 & 0.037 & 0.0148 & 2.64 & 4.20 & --- & --- & --- \\
+M2 · V1 (KGE) & --- & --- & 159 & 0.50$^\dagger$ & 1.000$^\dagger$ & 5.58 & 0.028 & 0.0171 & 2.60 & 5.92 & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize $^\dagger$: a menos del 0.5\,\% del ancho del rango de un borde de \texttt{parametros/rangos.yaml} (fijado antes de calibrar). Unidades: $S_c$, FC en mm; PERC en mm/d; $k$, $k_1$, $k_2$ en d$^{-1}$; TT en °C; CFMAX en mm/(°C·d); $k_N$ en d. En M2N el HBV es el de M2 · V1 y solo se calibran $n$ y $k_N$.}
+\end{table}

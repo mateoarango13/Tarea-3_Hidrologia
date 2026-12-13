@@ -1,0 +1,63 @@
+% Generado desde hipotesis/C2_sensibilidad_equifinalidad.md con pandoc. No editar a mano.
+\textbf{Escrita por:} Tomás Gómez \textbf{Fecha:} 12-dic-2026 \textbf{Parámetros de M2 usados (archivo):} \texttt{parametros/\allowbreak{}soluciones/\allowbreak{}V1\_M2\_s2026.json}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsubsection{Sensibilidad con M2 calibrado, sin recalibrar (§6.2)}
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Perturbación
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+q medio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Q5 (alto)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Q95 (bajo)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ET real
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Almacenamiento
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Por qué
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+FC −50 \% / −25 \% / +25 \% / +50 \% & Sube con −FC (+5 a +15 \%), baja con +FC (−3 a −10 \%) & Sube con −FC, baja con +FC & Cambia poco o sube ligeramente con −FC & Baja con −FC, sube con +FC & SM cambia primero y en forma proporcional a FC & Menor FC reduce la retención disponible para ET y aumenta \((SM/FC)^\beta\) y los excedentes \(X\), enviando más agua al río \\
+P −20 \% / −10 \% / +10 \% / +20 \% & Cambia en la misma dirección y más que proporcionalmente (±22 a ±28 \% para ±20 \%) & Cambio muy fuerte en la misma dirección & Cambio moderado en la misma dirección & Cambia en la misma dirección pero mucho menos que P (±3 a ±8 \%) & SWE y SM cambian primero, luego U y L & Al ser una cuenca limitada por agua en verano y con alta fracción de escorrentía (\(C \approx 0.70\)), el cambio de P se transfiere sobre todo al caudal (\(\varepsilon_P > 1\)) \\
+ETp −20 \% / −10 \% / +10 \% / +20 \% & Cambia en dirección opuesta, efecto moderado (∓4 a ∓8 \% para ±20 \%) & Cambio pequeño (∓2 a ∓5 \%) & Cambio moderado (∓5 a ∓10 \%) & Cambia en la misma dirección pero menos que ETp (±8 a ±14 \%) & SM cambia primero en primavera--verano, luego L & Como ET real ya está limitada por humedad disponible en verano (\(ET/ETo \approx 0.35\)), cambios en ETp no se traducen 1:1 en ET ni en caudal \\
+PERC ±50 \% & Sin cambio (\textasciitilde0 \%) & Baja con +PERC, sube con −PERC & Sube con +PERC, baja con −PERC & Sin cambio (\textasciitilde0 \%) & U y L cambian en direcciones opuestas (SM no cambia) & PERC actúa aguas abajo del suelo: solo reparte la recarga entre la ruta rápida (\(U\)) y la lenta (\(L\)) sin alterar el balance total \\
+k₁ ±50 \% (manteniendo k₂ \textless{} k₁) & Sin cambio (\textasciitilde0 \%) & Sube con +k₁, baja con −k₁ & Sin cambio (\textasciitilde0 \%) & Sin cambio (\textasciitilde0 \%) & U cambia primero (menor volumen medio con +k₁) & k₁ controla únicamente la rapidez de vaciado del reservorio rápido \(U\), afectando los picos pero no el volumen ni el flujo base \\
+k₂ ±50 \% (manteniendo k₂ \textless{} k₁) & Sin cambio (\textasciitilde0 \%) & Cambio mínimo & Baja ligeramente con +k₂ en estiajes prolongados (vacía L antes) y sube en recesiones iniciales & Sin cambio (\textasciitilde0 \%) & L cambia primero (volumen inversamente proporcional a k₂) & k₂ fija la constante de tiempo \(\tau_2\) del flujo base; mayor k₂ vacía más rápido el almacenamiento lento y agudiza mínimos de estiaje \\
+SM inicial = 10 / 50 / 90 \% de FC (un mismo evento) & Aumenta de forma marcadamente no lineal de 10 \% a 90 \% & Crece fuertemente hacia 90 \% (hasta 2×--5× frente a 10 \%) & Casi sin cambio inmediato (sube ligeramente después vía D) & Mayor en 90 \% (sin restricción de LP) que en 10 \% & SM absorbe casi toda la lluvia en 10 \%; en 90 \% la deriva a U vía \(R\) y \(X\) & La recarga escala con \((SM/FC)^\beta\): a 10 \% casi toda la lluvia se queda en el suelo; a 90 \% se genera recarga alta y excedente por saturación \(X\) \\
+\end{longtable}
+
+\textbf{Mis predicciones (resumen):}
+- \textbf{Elasticidad a la precipitación \((\Delta q/q)/(\Delta P/P)\):} Será \textbf{mayor que 1}, probablemente entre \textbf{1.15 y 1.35} (en línea con Budyko--Fu de la Tarea 2: 1.06--1.28, y superior a 0.80 de CAMELS-CL). En HBV, un aumento de \(P\) eleva \(SM/FC\) y hace crecer \(R\) más que proporcionalmente mientras la ET está acotada por \(\text{ET}_p\); además, el modelo no incluye glaciares (que en la realidad amortiguan la caída del caudal en años secos y explican por qué la elasticidad empírica de CAMELS-CL puede parecer \textless{} 1).
+- \textbf{Sensibilidad a P frente a ETp:} El caudal será \textbf{mucho más sensible a P que a ETp} (del orden de 3 a 5 veces más sensible en porcentaje). En la cuenca, \(P\) cae como nieve en invierno cuando la demanda evaporativa es mínima y se funde en pulsos concentrados en primavera--verano, mientras que el agua líquida disponible en el suelo limita la ET real en los meses cálidos (\(ET/P \approx 0.30\)).
+- \textbf{Estacionalidad:} Las perturbaciones de \textbf{P} y \textbf{k₁} dominarán en la temporada de \textbf{deshielo (noviembre--enero)} y lluvias invernales; las de \textbf{ETp} y \textbf{FC} pesarán más en \textbf{primavera--verano} cuando la demanda evaporativa compite por el agua del suelo; y \textbf{k₂} junto con \textbf{PERC} dominarán la \textbf{recesión de otoño--invierno (abril--septiembre)}.
+
+\subsubsection{Equifinalidad (§6.3)}
+
+\textbf{Mis predicciones:}
+1. \textbf{Cantidad de conjuntos aceptables (NSE en A \(\ge\) NSE óptimo − 0.05 en 5000 muestras LHS):} Esperamos \textbf{decenas a pocos cientos} de conjuntos aceptables (probablemente entre 30 y 250). En un espacio de 8 dimensiones (6 de HBV + 2 de nieve), la fracción del hipervolumen que acierta simultáneamente el ciclo nival (TT, CFMAX) y el balance/recesión es reducida (alrededor de 1--5 \% de los \textasciitilde4300 conjuntos válidos con \(k_2 < k_1\)).
+2. \textbf{Identificabilidad de parámetros:} Quedarán \textbf{mejor restringidos} los parámetros que controlan el calendario nival (\textbf{TT} y \textbf{CFMAX}) y la escala del flujo base (\textbf{k₂}), porque cualquier desvío desplaza el pico estival o la recesión invernal y derrumba el NSE. En cambio, ocuparán buena parte de su rango \textbf{FC}, \textbf{LP}, \textbf{\(\beta\)}, \textbf{PERC} y \textbf{k₁}.
+3. \textbf{Correlaciones entre parámetros aceptables:}
+- \textbf{Correlación negativa entre \texttt{FC} y \texttt{LP}} (o positiva según el régimen): para mantener constante el umbral absoluto de evapotranspiración \(LP \cdot FC\) (y por tanto la ET media anual que cierra el balance \(P - q \approx 312\text{ mm/año}\)), un mayor \texttt{FC} se compensa con menor \texttt{LP} (y/o mayor \texttt{beta} para no disparar la recarga).
+- \textbf{Correlación positiva entre \texttt{TT} y \texttt{CFMAX}:} un umbral de fusión más alto (\texttt{TT} mayor) retrasa el inicio del deshielo y se compensa con un factor grado-día más alto (\texttt{CFMAX}) para evacuar el mismo manto nival durante el verano.
+- \textbf{Compensación entre \texttt{PERC}, \texttt{k1} y \texttt{k2}:} una mayor percolación hacia \(L\) puede compensarse con un \(k_2\) ligeramente mayor para mantener picos y recesiones similares.
+4. \textbf{Anchura de las envolventes en validación:} Las envolventes serán \textbf{relativamente estrechas para el caudal \(q\)} (la variable con la que se filtran los aceptables), \textbf{intermedias para la ET real} y \textbf{muy anchas para la humedad del suelo \(SM\)} (y para el reparto interno entre \(U\) y \(L\)). Para estrecharlas sin sobreajustar el caudal se necesitarían observaciones independientes de \textbf{humedad del suelo} (estaciones in situ o satélites SMAP/ERA5), \textbf{evapotranspiración real} (torres de covarianza o productos remotos como GLEAM/MOD16) y \textbf{área/equivalente en agua de nieve} (MODIS nieve / SWE) para restringir \texttt{TT} y \texttt{CFMAX} de forma independiente.
+
+\subsubsection{Por qué}
+
+El caudal a la salida de una cuenca de 4839 km² es una señal integrada que restringe bien el volumen total y la fase dominante del deshielo, pero no determina de manera única cómo se reparte el agua entre los almacenamientos internos. Dos combinaciones distintas de \((FC, LP, \beta)\) o de \((PERC, k_1, k_2)\) pueden generar hidrogramas casi indistinguibles en NSE manteniendo estados internos muy diferentes (Beven y Freer, 2001).

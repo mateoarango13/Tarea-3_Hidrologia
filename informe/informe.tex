@@ -1,29 +1,50 @@
 % Informe de la Tarea 3 · Hidrología 202602 · G02 · máximo 35 páginas sin anexos (§7.1)
-% ESQUELETO (12-dic): la IA escribió solo las partes factuales (datos, modelos, protocolo, pruebas).
-% Los recuadros «PENDIENTE» son del equipo: resultados, contraste con las hipótesis, interpretación
-% física y conclusiones (§3B.1). Compilar desde informe/:  latexmk -pdf informe.tex
-% Al terminar, copie informe.pdf como T3_202602_G02_informe.pdf.
+% BORRADOR (12-dic). Qué escribió la IA y qué falta (§3B.1):
+%   - La IA dejó las partes factuales: datos, modelos, protocolo, pruebas, y TODAS las tablas y figuras
+%     de resultados, con la fuente de cada cifra. Las tablas salen de informe/tablas/*.tex, generadas por
+%     informe/generar_tablas_y_anexos.py a partir de resultados/ (no se editan a mano).
+%   - Los recuadros naranjas «PENDIENTE (equipo)» son del equipo: interpretación física, contraste de
+%     cada predicción con su resultado, conclusiones, uso de IA y un error corregido (§3A.5).
+%   - Los recuadros azules «Para el contraste» solo dicen dónde está la predicción registrada y qué
+%     cifra la contrasta; no la evalúan.
+% Compilar desde informe/:  latexmk -pdf informe.tex
+% Al terminar, copie informe.pdf como T3_202602_G02_informe.pdf (lo exige codigo/armar_zip.py).
 \documentclass[11pt,letterpaper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-nodecimaldot,es-tabla]{babel}
 \usepackage{lmodern,microtype}
-\usepackage[margin=2.3cm]{geometry}
+\usepackage[margin=2.2cm]{geometry}
 \usepackage{amsmath,amssymb}
-\usepackage{graphicx,booktabs,tabularx,xcolor,float,caption}
+\usepackage{graphicx,booktabs,tabularx,xcolor,float,caption,longtable,array,calc}
+\usepackage{newunicodechar}
 \usepackage[hidelinks]{hyperref}
 \graphicspath{{../figuras/}}
 \captionsetup{font=small,labelfont=bf}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% Caracteres de los anexos (convertidos desde Markdown) que pdfLaTeX no trae por defecto.
+\newunicodechar{Γ}{\ensuremath{\Gamma}}\newunicodechar{Δ}{\ensuremath{\Delta}}\newunicodechar{Σ}{\ensuremath{\Sigma}}
+\newunicodechar{β}{\ensuremath{\beta}}\newunicodechar{λ}{\ensuremath{\lambda}}\newunicodechar{τ}{\ensuremath{\tau}}
+\newunicodechar{θ}{\ensuremath{\theta}}\newunicodechar{ψ}{\ensuremath{\psi}}\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{ε}{\ensuremath{\varepsilon}}\newunicodechar{ω}{\ensuremath{\omega}}\newunicodechar{δ}{\ensuremath{\delta}}
+\newunicodechar{ᵢ}{\ensuremath{_i}}\newunicodechar{ⱼ}{\ensuremath{_j}}\newunicodechar{₁}{\ensuremath{_1}}\newunicodechar{₂}{\ensuremath{_2}}
+\newunicodechar{⁶}{\ensuremath{^6}}\newunicodechar{⁹}{\ensuremath{^9}}\newunicodechar{⁻}{\ensuremath{^-}}
+\newunicodechar{→}{\ensuremath{\to}}\newunicodechar{−}{\ensuremath{-}}\newunicodechar{∓}{\ensuremath{\mp}}
+\newunicodechar{∩}{\ensuremath{\cap}}\newunicodechar{∪}{\ensuremath{\cup}}\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}\newunicodechar{≈}{\ensuremath{\approx}}
 
 \newcommand{\pendiente}[1]{\par\noindent\fcolorbox{orange!70!black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{PENDIENTE (equipo).} #1}}\par\medskip}
+\newcommand{\contraste}[1]{\par\noindent\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\small\textbf{Para el contraste.} #1}}\par\medskip}
 % Figura que todavía puede no existir: si falta, deja un recuadro con la ruta.
 \newcommand{\figura}[4][\linewidth]{\begin{figure}[H]\centering
   \IfFileExists{../figuras/#2}{\includegraphics[width=#1]{#2}}{\fbox{\parbox{0.9\linewidth}{\centering\vspace{1.2cm}\texttt{figuras/\detokenize{#2}}\\(se genera al correr el experimento)\vspace{1.2cm}}}}
   \caption{#3}\label{#4}\end{figure}}
+\newcommand{\tabla}[1]{\IfFileExists{tablas/#1.tex}{\input{tablas/#1.tex}}{\fbox{\texttt{informe/tablas/#1.tex}: corra python informe/generar\_tablas\_y\_anexos.py}}}
+\newcommand{\anexo}[1]{\IfFileExists{anexos/#1.tex}{\input{anexos/#1.tex}}{\fbox{\texttt{informe/anexos/#1.tex}: corra python informe/generar\_tablas\_y\_anexos.py (requiere pandoc)}}}
 
 \title{Tarea 3 · Modelación hidrológica conceptual de la cuenca del río Maipo en El Manzano}
 \author{Mateo Arango \and Tomás Gómez \and Bryan Salazar\\[2pt]
-\small Hidrología 202602 · Grupo G02 · Universidad Nacional de Colombia, sede Medellín}
+\small Hidrología 202602 · Grupo G02 · Universidad Nacional de Colombia, Facultad de Minas}
 \date{13 de diciembre de 2026}
 
 \begin{document}
@@ -39,8 +60,12 @@ como nieve es 0.71, el 7.2\,\% del área está cubierta por glaciares y el cauda
 ocurre en verano, cuando casi no llueve. El embalse El Yeso regula parte del caudal (índice de
 alteración IAI\(_Q\) de 19.9\,\%). El índice de flujo base de CAMELS-CL es 0.81.
 
-\pendiente{Preguntas del trabajo e hipótesis principales (resumen de \texttt{hipotesis/}), y por qué
-eligieron los módulos B (suelos y flujo subsuperficial) y C (eventos de diseño).}
+El equipo tiene tres integrantes, así que además del núcleo hizo dos módulos de profundización:
+B (suelos y flujo subsuperficial: actividades 2, 3 y 6 de §6.0A) y C (eventos de diseño: SCS-CN e
+hidrograma unitario triangular, §4.2).
+
+\pendiente{Preguntas del trabajo e hipótesis principales (resumen de \texttt{hipotesis/}, Anexo~\ref{an:hipotesis}),
+y por qué eligieron los módulos B y C.}
 
 %======================================================================
 \section{Datos y métodos}
@@ -49,10 +74,10 @@ El caudal diario viene de CAMELS-CL (Alvarez-Garreton et al., 2018), convertido 
 \(q = 86.4\,Q/A\) (\(Q\) en \(\mathrm{m^3/s}\), \(A\) en \(\mathrm{km^2}\), \(q\) en mm/d). Los 644
 días sin caudal del período 1980--2020 se dejan sin dato: ninguna métrica los rellena. La
 precipitación y la temperatura son de CR2MET v2.5 (0.05°, Zenodo 10.5281/zenodo.7529682),
-promediadas en cada unidad de elevación. La ETp es la ETo FAO-56 de la Tarea 2. Los suelos vienen
-de HiHydroSoil v2.0 (Simons et al., 2020) y OpenLandMap (Hengl, 2018) en seis capas de 0 a 200 cm.
+promediadas en cada unidad de elevación. La ETp es la ETo FAO-56 de la Tarea 2 (896 mm/año). Los
+suelos vienen de HiHydroSoil v2.0 (Simons et al., 2020) y OpenLandMap (Hengl, 2018) en seis capas de 0 a 200 cm.
 Las fuentes, licencias y verificaciones están en \texttt{datos/METADATOS.md}; la auditoría
-comprueba los hashes de los 123 archivos de datos (riesgo 7).
+comprueba los hashes de los 123 archivos de datos (riesgo 7) y que no hay caudales rellenos.
 
 \subsection{Unidades de elevación}
 Cinco unidades (U1 \(<2000\) m, U2 2000--3000 m, U3 3000--3500 m, U4 3500--4000 m y U5 \(>4000\) m)
@@ -63,8 +88,7 @@ con pesos de área \(w_i = A_i/A\) de 0.107, 0.291, 0.237, 0.199 y 0.166.
 \subsection{Modelos}
 Todos los modelos avanzan un día con una función de paso que no recibe el caudal observado; el
 mismo simulador (\texttt{simular.simulador\_para}) se usa en calibración, validación y
-experimentos. La tabla proceso--ecuación--código está en el anexo y en
-\texttt{auditoria/tabla\_proceso\_ecuacion\_codigo.md}.
+experimentos. La tabla proceso--ecuación--código está en el Anexo~\ref{an:tabla}.
 \figura{esquemas/esquemas_modelos.png}{Compartimentos y flujos de M1, M2 (con tránsito de Nash
 opcional) y M4.}{fig:esquemas}
 
@@ -83,33 +107,47 @@ D &= \min(PERC, U^*), & q_r &= k_1(U^* - D), & q_b &= k_2 L^*, \quad q = q_r + q
 \(w_j = \Gamma_{\mathrm{reg}}(n,(j+1)/k) - \Gamma_{\mathrm{reg}}(n, j/k)\), truncados a \(10^{-6}\) y
 normalizados; el agua en tránsito es un almacenamiento más del balance.
 
-\paragraph{M4a y M4b.} El mismo paso diario por unidad, con su P, T y ETp; \(q = \sum_i w_i q_i\).
-En M4b, \(FC_i = \lambda\,AWC_i\).
+\paragraph{M4a y M4b.} El mismo paso diario por unidad, con su P, T y ETp; \(q = \sum_i w_i q_i\) y los
+estados agregados son \(\sum_i w_i S_i\) (se suman volúmenes, no láminas). En M4b, \(FC_i = \lambda\,AWC_i\).
 
 \paragraph{SCS-CN (módulo C).} \(S = 25400/CN - 254\), \(I_a = 0.2S\), \(P_e\) sobre la lluvia
 acumulada, tormentas de bloques alternos con la IDF de la Tarea 2 e hidrograma unitario
-triangular (\(T_b = 2.67\,T_p\), \(Q_p = 2A/(3.6\,T_b)\) por mm). El código reproduce los
-laboratorios 7 y 8.
+triangular (\(T_p = \Delta t/2 + 0.6\,t_c\), \(T_b = 2.67\,T_p\), \(Q_p = 2A/(3.6\,T_b)\) por mm), con
+las ordenadas normalizadas para que el hidrograma unitario tenga exactamente 1 mm. El código
+reproduce los laboratorios 7 y 8. Microcuenca urbana de la Tarea 2 en San Juan (Puerto Rico):
+\(A = 2.06\ \mathrm{km^2}\), \(CN(II) = 80.4\), \(t_c = 47.8\) min.
 
 \subsection{Protocolo de calibración y validación}
-Calentamiento del 1 de enero de 1980 al 31 de marzo de 1981, excluido de las métricas. Bloque A:
-abril de 1981 a marzo de 2000 (19 años hidrológicos); bloque B: abril de 2000 a marzo de 2020 (20 años).
-Los años se clasifican en terciles de P anual (seco \(\le 813\) mm, húmedo \(> 1173\) mm).
-Experimentos: V1 (A\(\to\)B), V2 (B\(\to\)A), V3 (húmedos\(\to\)secos) y V4 (secos\(\to\)húmedos).
-Evolución diferencial de SciPy 1.17 (\texttt{best1bin}, población \(15\times\) número de parámetros,
-150 generaciones, tol \(10^{-4}\), sin pulido), semilla 2026; V1 de M2 se repite con 2027 y 2028.
-Criterio NSE en las ocho calibraciones de referencia y KGE en una más de M2. Los rangos y el
-protocolo quedaron en un commit anterior a la primera calibración (\texttt{parametros/}).
+Calentamiento del 1 de enero de 1980 al 31 de marzo de 1981, precedido por tres repeticiones del
+año 1980 (\texttt{ciclos\_previos: 3}), excluido de las métricas. Bloque A: abril de 1981 a marzo de
+2000 (19 años hidrológicos, P = 1134 mm/año); bloque B: abril de 2000 a marzo de 2020 (20 años,
+P = 950 mm/año). Los años se clasifican en terciles de P anual (seco \(\le 813\) mm, húmedo
+\(> 1173\) mm; 13 años por clase). Experimentos: V1 (A\(\to\)B), V2 (B\(\to\)A), V3
+(húmedos\(\to\)secos) y V4 (secos\(\to\)húmedos). Evolución diferencial de SciPy (\texttt{best1bin},
+población \(15\times\) número de parámetros, 150 generaciones, tol \(10^{-4}\), sin pulido), semilla
+2026; V1 de M2 se repite con 2027 y 2028. Criterio NSE en todas las calibraciones salvo una repetición de
+M2 · V1 con KGE (11 soluciones, Tabla~\ref{tab:calibraciones}); M2N calibra solo \(n\) y \(k\) con el HBV de M2 · V1 fijo.
+Los rangos, el protocolo y el presupuesto quedaron en el commit \texttt{ae3e30c},
+anterior a la primera calibración (\texttt{13ade25}). Las calibraciones se corrieron con SciPy 1.16.3;
+con las versiones de \texttt{requirements.txt} (SciPy 1.17.0) se repitieron M1 · V1 y las tres semillas de M2 · V1,
+y dieron los mismos parámetros y métricas.
 \figura[0.85\linewidth]{protocolo/anios_bloques_terciles.png}{Años hidrológicos, bloques A y B y clases por terciles de P.}{fig:protocolo}
 
-\subsection{Pruebas y auditoría}
-Las pruebas automáticas (\texttt{codigo/pruebas}, \texttt{pytest}) reproducen los laboratorios 1, 2, 4,
-6, 7, 8, 10 y 11, y comprueban que no aparece ni desaparece agua, que no hay estados negativos con
-ETp extrema y que el balance independiente cierra por día y por compartimento con tolerancia
-\(10^{-9}\) mm (\(10^{-6}\) mm acumulado). La auditoría del agente (§3B.3) prueba los nueve riesgos;
-sus resultados están en el anexo.
-\pendiente{Seguimiento manual de dos días de HBV (\texttt{auditoria/seguimiento\_hbv/hoja.md}) y su
-comparación con el código; un error que el equipo corrigió y cómo lo verificó (§3A.5).}
+\tabla{calentamiento_lhs}
+\tabla{calentamiento_calibrados}
+
+\subsection{Pruebas, auditoría y seguimiento manual}
+Las pruebas automáticas (\texttt{codigo/pruebas}, \texttt{pytest}, 101 pruebas) reproducen los
+laboratorios 1, 2, 4, 6, 7, 8, 10 y 11, y comprueban que no aparece ni desaparece agua, que no hay
+estados negativos con ETp extrema y que el balance independiente cierra por día y por compartimento
+con tolerancia \(10^{-9}\) mm (\(10^{-6}\) mm acumulado). La auditoría del agente (§3B.3) prueba los
+nueve riesgos (Tabla~\ref{tab:auditoria}; detalle y revisión cruzada en el Anexo~\ref{an:auditoria}).
+El seguimiento manual de dos días de HBV (1981-05-05, con lluvia, y 1981-05-06, casi sin lluvia; parámetros de
+M2 · V1) coincide con el código en 90 de 90 valores con tolerancia de 0.01 mm (Anexo~\ref{an:seguimiento}).
+\tabla{auditoria}
+\pendiente{Un error o una hipótesis que el equipo corrigió durante el desarrollo, cómo lo detectó y cómo
+verificó la corrección (§3A.5). El texto actual de \texttt{auditoria/tabla\_proceso\_ecuacion\_codigo.md}
+describe el seguimiento manual, que coincidió sin errores: no cumple este punto.}
 
 %======================================================================
 \section{Resultados y discusión física}
@@ -122,56 +160,146 @@ P \(-\) q con CR2MET v2.5 & 1025.5 & 713.2 & 312.3 & 1.35 \\
 P \(-\) q con CR2MET v2.0 (Tarea 2) & 805.1 & 713.2 & 91.9 & 1.09 \\
 ERA5-Land / GLEAM / TerraClimate / MOD16 & --- & --- & 279 / 310 / 325 / 330 & --- \\ \bottomrule
 \end{tabular}\end{table}
-\figura[0.9\linewidth]{balance_largo_plazo/budyko_fu.png}{Posición de la cuenca en el espacio de Budyko.}{fig:budyko}
+\figura[0.85\linewidth]{balance_largo_plazo/budyko_fu.png}{Posición de la cuenca en el espacio de Budyko.}{fig:budyko}
 \pendiente{Interpretación: coeficiente de escorrentía 0.70, ET de cierre frente a los productos,
 efecto de los derechos consuntivos (\(\approx 141\) mm/año como cota) y de la regulación.}
 
 \subsection{Calibración y validación V1--V4}
-\pendiente{Tabla de parámetros y métricas por configuración y período
-(\texttt{resultados/tabla\_calibraciones/parametros\_metricas.csv}) y figura
-\texttt{tabla\_calibraciones/nse\_calibracion\_validacion.png}; contraste con la hipótesis C1;
-suficiencia del calentamiento con las soluciones (\texttt{calentamiento/calentamiento.png}).}
+\tabla{calibraciones}
+\tabla{parametros}
+\figura[0.7\linewidth]{tabla_final/nse_calibracion_validacion.png}{NSE de calibración y validación por configuración.}{fig:nse}
+\tabla{et_largo_plazo}
+\contraste{Hipótesis C1 (Tomás Gómez, commit \texttt{ae3e30c}, Anexo~\ref{an:hipotesis}). V1: NSE en B frente a A y
+PBIAS en B (Tabla~\ref{tab:calibraciones}); mejor modelo en validación y M4a frente a M2; parámetros peor restringidos
+(semillas 2026--2028 en la Tabla~\ref{tab:parametros}). V2: simetría y dirección del cambio de FC, LP, \(\beta\) y nieve.
+V3 y V4: signo del PBIAS y cuál transferencia es más difícil. KGE frente a NSE: \(\alpha\), \(\beta_{\mathrm{KGE}}\) y FC.}
+\pendiente{Contraste de cada predicción de C1 con su resultado e interpretación física. Puntos que la discusión no puede
+omitir: (i) varios parámetros quedaron en el borde de su rango (\(^\dagger\) en la Tabla~\ref{tab:parametros}): LP en 1.0
+en las nueve calibraciones de HBV; \(\beta\) en 0.5 en las siete de M2 (en M4a y M4b, 0.69); PERC en 10 mm/d en M4a y M4b;
+FC cerca de 800 mm con las semillas 2027 y 2028 y en V4; \(S_c\) en 1000 mm en M1. ¿Qué dice eso del modelo, de la ETp o
+de los rangos?; (ii) la ET simulada de M2 (366 mm/año) frente a la ET de cierre (312 mm/año, Tabla~\ref{tab:et});
+(iii) la semilla 2026 de V1 terminó en un NSE algo menor (0.819) que 2027 y 2028 (0.821), con TT y CFMAX distintos;
+(iv) tres calibraciones (M4b · V1, M2 · V2 y M2 · V1 con KGE) llegaron a 150 generaciones sin cumplir la tolerancia (*).}
 
 \subsection{Análisis profundo de los almacenamientos de M2 y M4b}
-\pendiente{Series sincronizadas de B y de los tres episodios (\texttt{analisis\_profundo/}),
-balances por compartimento y por episodio, tiempos de vaciado; contraste con A4 y B2.}
+\figura{analisis_profundo/M2_bloque_B.png}{M2 calibrado (V1): series sincronizadas del bloque B.}{fig:m2_B}
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{analisis_profundo/M2_creciente.png}\hfill
+\includegraphics[width=0.49\linewidth]{analisis_profundo/M2_recesion.png}\\[4pt]
+\includegraphics[width=0.49\linewidth]{analisis_profundo/M2_transicion.png}
+\caption{M2: creciente (izquierda) y recesión prolongada (derecha) arriba; transición seca--húmeda abajo.}\label{fig:m2_ep}
+\end{figure}
+\tabla{episodios_M2}
+\figura{analisis_profundo/M4b_unidades_bloque_B.png}{M4b: nieve y humedad del suelo por unidad de elevación en el bloque B.}{fig:m4b_u}
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{analisis_profundo/M4b_creciente.png}\hfill
+\includegraphics[width=0.49\linewidth]{analisis_profundo/M4b_recesion.png}\\[4pt]
+\includegraphics[width=0.49\linewidth]{analisis_profundo/M4b_transicion.png}
+\caption{M4b: los mismos tres episodios.}\label{fig:m4b_ep}
+\end{figure}
+\tabla{episodios_M4b}
+\tabla{tiempos_vaciado}
+\contraste{Hipótesis A4 (Mateo Arango, \texttt{c2be6ff}) para M2 y B2 (Bryan Salazar, \texttt{20915f3}) para M4b:
+qué almacenamiento cambia primero en cada episodio, \(\tau_L\) esperado (30--80 d en A4), orden de recuperación en la
+transición y señales de compensación (por ejemplo, nieve que se acumula de un año a otro en U5).}
+\pendiente{Respuestas a las preguntas de §6.0 con estas series y balances; distinguir resultados simulados, inferencias
+físicas y evidencia observacional.}
 
 \subsection{Firmas hidrológicas}
-\figura[0.8\linewidth]{firmas/ciclo_mensual_observado.png}{Ciclo mensual observado.}{fig:ciclo}
-\pendiente{Firmas simuladas frente a observadas (\texttt{tabla\_calibraciones/firmas\_V1.csv}),
-curvas de duración y ciclo mensual de B, BFI frente a \(q_b/q\).}
+\tabla{firmas}
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{tabla_final/cdc_y_ciclo_mensual_B.png}\hfill
+\includegraphics[width=0.49\linewidth]{tabla_final/hidrograma_anio_mediano_B.png}
+\caption{Bloque B: curva de duración y ciclo mensual (izquierda) e hidrograma del año mediano (derecha), observados y simulados.}\label{fig:firmas_sim}
+\end{figure}
+\pendiente{Firmas simuladas frente a observadas: ciclo mensual, Q5/Q95, día de la mitad del caudal, recesiones, y el BFI
+observado frente a \(q_b/q\) simulado (que no es una observación del flujo subterráneo).}
 
-\subsection{Sensibilidad y equifinalidad}
-\pendiente{Figuras de \texttt{sensibilidad/} y \texttt{equifinalidad/}; contraste con C2.}
+\subsection{Sensibilidad}
+\tabla{sensibilidad}
+\figura{sensibilidad/sensibilidad_M2.png}{Sensibilidad de M2 (V1) a FC, ETp, P, PERC, \(k_1\) y \(k_2\).}{fig:sens_m2}
+\tabla{humedad_antecedente}
+\contraste{Hipótesis C2 (Tomás Gómez, \texttt{20915f3}): dirección y tamaño del cambio por factor (tabla de C2),
+elasticidad a P entre 1.15 y 1.35, sensibilidad a P de 3 a 5 veces la de ETp, estacionalidad.}
+\pendiente{Contraste con C2; estacionalidad (\texttt{resultados/sensibilidad/ciclo\_mensual\_q\_M2.csv}) y no linealidad;
+comparación con M1 (Figura en \texttt{figuras/sensibilidad/sensibilidad\_M1.png}).}
 
-\subsection{Hidrogramas unitarios y tormentas de diseño}
-\pendiente{M2 con y sin Nash (\texttt{nash/}, A1) y tormentas SCS-CN (\texttt{tormentas\_scs/}, A3).}
+\subsection{Equifinalidad}
+\tabla{equifinalidad}
+\figura{equifinalidad/puntos_nse_parametros.png}{NSE en A de cada conjunto de la muestra LHS frente a cada parámetro de M2; la línea marca el umbral del protocolo.}{fig:equi}
+\contraste{Hipótesis C2: entre 30 y 250 conjuntos aceptables con \(\delta = 0.05\); TT, CFMAX y \(k_2\) mejor restringidos;
+correlaciones FC--LP y TT--CFMAX.}
+\pendiente{Con \(\delta = 0.05\) no hubo conjuntos aceptables ni con 5000 ni con 50\,000 muestras, así que no hay
+distribuciones, correlaciones ni envolventes de los aceptables. §6.3 pide ampliar el muestreo o explicar la limitación.
+Decidir y justificar: (a) explicar la limitación (el óptimo está en una esquina del espacio, con \(\beta\) y LP en sus
+bordes); y/o (b) un análisis complementario con un \(\delta\) mayor, declarado como elegido después de ver la muestra
+(\texttt{python codigo/experimentos/equifinalidad.py --n 50000 --delta 0.20} escribe en
+\texttt{resultados/equifinalidad/delta\_0.20/}).}
+
+\subsection{Hidrogramas unitarios: Nash y tormentas de diseño}
+\tabla{nash}
+\figura[0.75\linewidth]{nash/creciente_B.png}{Creciente del bloque B con y sin tránsito de Nash.}{fig:nash}
+\contraste{Hipótesis A1 (Mateo Arango, \texttt{c2be6ff}): \(t_p\) de 0.5 a 1.5 d y \(t_m\) de 1.5 a 3 d; cambio de NSE
+entre \(-0.01\) y \(+0.02\); \((n, k)\) de eventos frente a calibrados; redundancia con \(U\).}
+\pendiente{Contraste con A1 y discusión de la redundancia entre el reservorio \(U\) y el tránsito (el \(k\) calibrado
+quedó en el borde inferior del rango, 0.1 d).}
+\tabla{tormentas}
+\begin{figure}[H]\centering
+\includegraphics[width=0.49\linewidth]{tormentas_scs/tormenta_T10_d1h_centrado.png}\hfill
+\includegraphics[width=0.49\linewidth]{tormentas_scs/tormenta_T10_d6h_adelantado.png}
+\caption{Hietogramas, precipitación efectiva e hidrogramas de dos tormentas de diseño (la de 100 años está en \texttt{figuras/tormentas\_scs/}).}\label{fig:tormentas}
+\end{figure}
+\contraste{Hipótesis A3 (Mateo Arango, \texttt{c2be6ff}): \(Q_p\) de II a III (+25 a +45\,\%) y de II a I
+(\(-45\) a \(-65\)\,\%); T10 frente a T100; 6 h adelantada frente a 1 h centrada; \(Q_p\) con \(t_c = 104\) min
+(\(-35\) a \(-45\)\,\%).}
+\pendiente{Contraste con A3; justificación de CN por grupo hidrológico y cobertura; límites de \(I_a = 0.2S\); por qué
+no se aplica a la cuenca completa del Maipo.}
 
 \subsection{Comparación de modelos}
-\pendiente{M1--M2 (A2) y M2--M4a--M4b (B1), con \texttt{comparaciones/}.}
+\tabla{comparaciones}
+\figura{comparaciones/M1_vs_M2.png}{M1 frente a M2 en el bloque B.}{fig:m1m2}
+\tabla{aporte_unidades}
+\contraste{Hipótesis A2 (Mateo Arango, \texttt{c2be6ff}) para M1--M2 y B1 (Bryan Salazar, \texttt{20915f3}) para
+M2--M4a--M4b. Nota de transparencia: B1 se subió nueve minutos después de las calibraciones V1 de M4a y M4b
+(Tabla~\ref{tab:orden_hipotesis}); el informe debe decir si su autor las había visto.}
+\pendiente{Respuestas a las preguntas de §6.4: qué aportan la complejidad de procesos, la heterogeneidad del forzamiento,
+la información de suelos y el tránsito; incluir el costo computacional y el balance.}
 
 \subsection{Módulo B: suelos y flujo subsuperficial}
+\tabla{suelos_unidades}
 \figura[0.9\linewidth]{suelos/perfiles_suelo.png}{Perfiles de textura y propiedades hidráulicas por unidad.}{fig:perfiles}
-\pendiente{Curvas \(\theta(\psi)\) y \(K(\theta)\), ejemplo de Darcy y acuífero libre
-(\texttt{resultados/suelos/}), actividades 4 y 6 (\texttt{actividades\_suelos/}); contraste con B3.}
+\figura[0.9\linewidth]{suelos/curvas_retencion_conductividad.png}{Actividad 2: curvas \(\theta(\psi)\) y \(K(\theta)\) del suelo local y de las dos texturas de referencia.}{fig:curvas}
+\tabla{darcy}
+\tabla{parametrizaciones}
+\figura[0.85\linewidth]{actividades_suelos/parametrizaciones_medias_anuales.png}{Actividad 4: medias anuales de flujos y almacenamientos con P1, P2 y las perturbaciones individuales.}{fig:param}
+\tabla{excesos}
+\contraste{Hipótesis B3 (Bryan Salazar, \texttt{20915f3}): almacenamiento frente a agua disponible, comparación a igual
+succión y a igual \(S_e\), cambios de P1 a P2, efecto separado de FC y PERC, mecanismos de escorrentía y descarga sin lluvia
+(\texttt{resultados/actividades\_suelos/descarga\_en\_rachas\_secas.csv}).}
+\pendiente{Contraste con B3 e interpretación. Recordar que PERC no es \(K_s\) y \(k_2\) no es una conductividad.}
 
 %======================================================================
 \section{Conclusiones}
 \pendiente{Respuestas a las preguntas de la introducción, sin resultados nuevos.}
 
 \section{Uso de IA}
-\pendiente{Resumen de la declaración de §3B.4 (\texttt{ia/}) y los dos ejemplos de razonamiento socrático de §3A.6.}
+\pendiente{Resumen de la declaración de §3B.4 (\texttt{ia/}: herramientas y versiones, instrucciones principales, qué se
+delegó, qué se verificó y cómo, propuestas rechazadas o corregidas y la contribución de cada integrante) y los dos
+ejemplos de razonamiento socrático de §3A.6 (hipótesis inicial, evidencia que la cuestionó y conclusión).}
 
 \section*{Referencias}
 \begin{small}\begin{itemize}\setlength\itemsep{1pt}
 \item Alvarez-Garreton, C. et al. (2018). The CAMELS-CL dataset. \emph{Hydrol. Earth Syst. Sci.}, 22, 5817--5846.
 \item Bergström, S. (1995). The HBV model. En V. P. Singh (ed.), \emph{Computer Models of Watershed Hydrology}, 443--476.
+\item Beven, K. y Freer, J. (2001). Equifinality, data assimilation, and uncertainty estimation in mechanistic modelling of complex environmental systems using the GLUE methodology. \emph{J. Hydrol.}, 249, 11--29.
 \item Boisier, J. P. et al. (2018). CR2MET: a high-resolution precipitation and temperature dataset for Chile. EGU General Assembly.
 \item Carsel, R. F. y Parrish, R. S. (1988). Developing joint probability distributions of soil water retention characteristics. \emph{Water Resour. Res.}, 24(5), 755--769.
 \item Chow, V. T., Maidment, D. R. y Mays, L. W. (1988). \emph{Applied Hydrology}. McGraw-Hill.
 \item Fu, B. P. (1981). On the calculation of the evaporation from land surface. \emph{Sci. Atmos. Sin.}, 5, 23--31.
 \item Gupta, H. V. et al. (2009). Decomposition of the mean squared error and NSE performance criteria. \emph{J. Hydrol.}, 377, 80--91.
+\item Hengl, T. (2018). Soil texture classes (USDA system) for 6 soil depths at 250 m. OpenLandMap, Zenodo.
 \item Klemeš, V. (1986). Operational testing of hydrological simulation models. \emph{Hydrol. Sci. J.}, 31(1), 13--24.
+\item Ladson, A. R. et al. (2013). A standard approach to baseflow separation using the Lyne and Hollick filter. \emph{Aust. J. Water Resour.}, 17(1), 25--34.
 \item Nash, J. E. (1957). The form of the instantaneous unit hydrograph. \emph{IAHS Publ.}, 45, 114--121.
 \item Seibert, J. y Vis, M. J. P. (2012). Teaching hydrological modeling with a user-friendly catchment-runoff-model software package. \emph{Hydrol. Earth Syst. Sci.}, 16, 3315--3325.
 \item Simons, G. et al. (2020). \emph{HiHydroSoil v2.0}. FutureWater Report 213.
@@ -179,13 +307,37 @@ curvas de duración y ciclo mensual de B, BFI frente a \(q_b/q\).}
 \item van Genuchten, M. Th. (1980). A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. \emph{Soil Sci. Soc. Am. J.}, 44, 892--898.
 \end{itemize}\end{small}
 
+%======================================================================
 \appendix
-\section{Hipótesis registradas (§3B.2)}
-\pendiente{Incluir las hipótesis de \texttt{hipotesis/} con el hash del commit de cada una.}
-\section{Cuaderno de predicciones}
-\pendiente{Exportado desde la página de la tarea.}
-\section{Auditoría del agente (§3B.3)}
-\pendiente{\texttt{auditoria/resultados\_auditoria.md} con la revisión cruzada del equipo.}
-\section{Tablas proceso--ecuación--código (§3A.5)}
-\pendiente{\texttt{auditoria/tabla\_proceso\_ecuacion\_codigo.md}, revisada por el equipo.}
+\clearpage
+\section{Hipótesis registradas (§3B.2)}\label{an:hipotesis}
+Texto literal de \texttt{hipotesis/}, tal como quedó en el commit indicado (Tabla~\ref{tab:orden_hipotesis}).
+\tabla{orden_hipotesis}
+\subsection{C1 · Calibraciones V1--V4 y KGE}\anexo{hipotesis_C1}
+\subsection{C2 · Sensibilidad y equifinalidad}\anexo{hipotesis_C2}
+\subsection{A1 · Tránsito de Nash}\anexo{hipotesis_A1}
+\subsection{A2 · Comparación M1--M2}\anexo{hipotesis_A2}
+\subsection{A3 · Tormentas de diseño y SCS-CN}\anexo{hipotesis_A3}
+\subsection{A4 · Análisis profundo de M2}\anexo{hipotesis_A4}
+\subsection{B1 · Comparación M2--M4a--M4b}\anexo{hipotesis_B1}
+\subsection{B2 · Análisis profundo de M4b}\anexo{hipotesis_B2}
+\subsection{B3 · Actividades de suelos}\anexo{hipotesis_B3}
+
+\clearpage
+\section{Cuaderno de predicciones}\label{an:cuaderno}
+\pendiente{Cada integrante exporta su cuaderno de predicciones desde la página de la tarea (botón de la esquina inferior
+derecha) y lo guarda en \texttt{informe/anexos/}; aquí se incluye o se resume (§3B.2).}
+
+\clearpage
+\section{Auditoría del agente (§3B.3)}\label{an:auditoria}
+\anexo{auditoria}
+
+\clearpage
+\section{Tabla proceso--ecuación--código (§3A.5)}\label{an:tabla}
+\anexo{tabla_proceso}
+
+\clearpage
+\section{Seguimiento manual de dos días de HBV (§3A.5)}\label{an:seguimiento}
+\anexo{seguimiento_hbv}
+\anexo{seguimiento_comparacion}
 \end{document}

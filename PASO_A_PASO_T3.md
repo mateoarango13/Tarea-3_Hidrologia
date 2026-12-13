@@ -1,199 +1,275 @@
-# Paso a paso de lo que falta · Tarea 3 · G02 (12 y 13 de diciembre)
+# Paso a paso de lo que falta · Tarea 3 · G02 · desde el sábado 12-dic en la noche
 
-Entrega: **domingo 13-dic, 11:59 p. m.**, en Google Classroom. Plan del equipo: congelar el
-domingo a las **4 p. m.** y subir antes de las **8 p. m.**
+Entrega: **domingo 13-dic-2026, 11:59 p. m.**, en Classroom. Plan del equipo: congelar a las **4 p. m.**
+y subir antes de las **8 p. m.**
 
-Todo lo que la IA podía hacer sin reemplazar al equipo ya está en la rama `completar-nucleo-t3`
-(ver `REVISION_AVANCE_T3.md`, sección 0). Lo que sigue lo hace el equipo, porque el enunciado
-(§3B.1 y §3B.2) no permite delegarlo: decisiones, hipótesis, seguimiento manual, interpretación y
-conclusiones.
+**Dónde estamos.**
+- Todo lo numérico está hecho y verificado. La auditoría independiente está en
+  [REVISION_AVANCE_T3.md](REVISION_AVANCE_T3.md), secciones A a G.
+- El informe ya tiene todas las tablas, figuras y anexos, y usa 24 de las 35 páginas.
+- Falta lo que solo puede hacer el equipo (§3B.1): contrastar cada hipótesis, interpretar, concluir y
+  declarar el uso de IA. Además faltan cinco requisitos formales.
+- La versión anterior de este archivo (12-dic por la tarde) está en el historial de Git.
 
-> **Regla de oro (§3B.2):** cada hipótesis va en un commit **antes** de correr su experimento. Los
-> scripts lo comprueban: si la hipótesis falta, sigue llamándose `*_PLANTILLA.md` o tiene cambios
-> sin commit, el script se detiene y no produce nada.
+**Cómo leerlo.** Cada paso dice quién, qué, dónde y con qué comando. **(equipo)** marca el texto que la
+IA no debe escribir. Los comandos se corren desde la raíz del repositorio, con el entorno activado:
+- macOS: `source .venv/bin/activate`;
+- Windows: `.venv\Scripts\activate`.
 
-Los comandos se corren desde la raíz del repositorio con el entorno activado. En Windows sirven
-igual con `python`; en macOS, `.venv/bin/python` o `python3`.
-
----
-
-## Paso 0 · Todos: traer la rama y comprobar el entorno (sábado, lo antes posible)
-
-1. Tomás sube la rama y la fusiona a `main` (o abre el PR y los tres lo revisan).
-2. Mateo y Bryan, **antes** de traerla: si tienen código de modelos sin subir, avisen. La rama ya
-   trae `modelos.py`, `simular.py`, `balance.py`, etc. Comparen con lo suyo antes de fusionar, para
-   no pisarse.
-3. Cada uno:
-   ```
-   git checkout main
-   git pull
-   pip install -r requirements.txt
-   python -m pytest -q codigo/pruebas        # deben pasar las 99 pruebas
-   ```
-4. Cada uno lee [auditoria/tabla_proceso_ecuacion_codigo.md](auditoria/tabla_proceso_ecuacion_codigo.md) y
-   el código de `codigo/modelos.py` (107 líneas). En la sustentación cada uno debe poder explicar y
-   modificar una rutina (§3A.5).
+Para regenerar los anexos del informe hace falta pandoc; en el Mac de Tomás viene con Anaconda
+(`/opt/anaconda3/bin/pandoc`).
 
 ---
 
-## Paso 1 · Tomás: decisiones previas a calibrar (bloquean a todos)
+## Paso 0 · Tomás: revisar y subir las correcciones de esta noche (15 min)
 
-### 1a. Calentamiento (§5.1)
+1. Lea las secciones A a E de [REVISION_AVANCE_T3.md](REVISION_AVANCE_T3.md).
+2. Compruebe que todo pasa:
+   ```bash
+   python -m pytest -q codigo/pruebas
+   ```
+   Deben pasar 101 pruebas.
+3. Haga commit con un mensaje que diga qué contiene (ver F2 en la revisión) y súbalo:
+   ```bash
+   git add -A
+   git commit -m "Auditoría independiente: corrige resultados sobrescritos (A4, A2), reproducibilidad de equifinalidad y Nash; informe con tablas y anexos generados"
+   git push
+   ```
+   Después, PR a `main` y fusión.
+4. Mateo y Bryan: `git checkout main`, `git pull` y `python -m pytest -q codigo/pruebas`.
 
-Lea [resultados/calentamiento/calentamiento_resumen.csv](resultados/calentamiento/calentamiento_resumen.csv)
-y [figuras/calentamiento/calentamiento.png](figuras/calentamiento/calentamiento.png). Lo que muestran:
+## Paso 1 · Decisiones de Tomás (bloquean secciones del informe)
 
-| Ciclos previos de 1980 | M1 suficiente | M2 / M4a / M4b suficientes | Conjunto «lento» (k₂ = 0.001) |
+### 1a. Equifinalidad: qué hacer con 0 conjuntos aceptables (§6.3)
+
+**Datos** (`resultados/equifinalidad/aceptables_segun_delta.csv`):
+- Con δ = 0.05 no hubo aceptables entre 42 804 conjuntos válidos de 50 000.
+- El mejor NSE en A de la muestra fue 0.760; el umbral era 0.769.
+- §6.3 dice: «Si no logran 20, amplíen el muestreo o expliquen la limitación».
+- §7.1 pide «envolventes de equifinalidad», que sin aceptables no existen.
+
+| Opción | Qué implica |
+|---|---|
+| (a) Solo explicar la limitación | Sin envolventes ni correlaciones. El texto explica por qué el óptimo es casi único dentro de los rangos y qué significa para la incertidumbre. |
+| (b) Explicar la limitación y añadir un análisis complementario con δ = 0.20 | δ = 0.20 es el menor valor de la tabla con al menos 20 conjuntos (37, umbral NSE_A ≥ 0.619). Se declara que se eligió **después** de ver la muestra. El análisis principal no cambia. |
+
+Mi recomendación es la **(b)**. Da las envolventes y las correlaciones que pide §7.1 y cumple §6.3 si se
+declara con honestidad. La decisión y su justificación son suyas (§3B.1).
+
+Si elige (b), corra:
+```bash
+python codigo/experimentos/equifinalidad.py --n 50000 --delta 0.20
+```
+Tarda unos 2 minutos. Escribe:
+- en `resultados/equifinalidad/delta_0.20/`: `distribucion_parametros_aceptables.csv`, `correlaciones_spearman_aceptables.csv`, `envolventes_validacion.csv` y `resumen.csv`;
+- en `figuras/equifinalidad/delta_0.20/`: `envolventes_validacion.png` y `puntos_nse_parametros.png`.
+
+Luego añada la figura en la sección 3.6 de `informe/informe.tex`, antes del recuadro naranja:
+```latex
+\figura{equifinalidad/delta_0.20/envolventes_validacion.png}{Envolventes mín--máx de q, ET y SM/FC en el bloque B con los 37 conjuntos de NSE en A \(\ge 0.619\) (\(\delta = 0.20\), elegido después de ver la muestra; no son intervalos de probabilidad).}{fig:envolventes}
+```
+Por último, haga commit de los resultados nuevos.
+
+### 1b. «Un error o hipótesis que corregimos» (§3A.5) (equipo)
+
+Lo que hay ahora en `auditoria/tabla_proceso_ecuacion_codigo.md` cuenta el seguimiento manual, que
+coincidió. **No es un error corregido.** Elija un caso real que entienda bien y escríbalo en esa sección
+y en el recuadro de la sección 2.5 del informe. El texto responde cuatro preguntas:
+1. qué estaba mal o qué se creía;
+2. cómo se detectó;
+3. cómo se corrigió;
+4. cómo se verificó la corrección.
+
+Casos documentados:
+
+| Caso | Evidencia |
+|---|---|
+| El calentamiento insuficiente se atribuyó primero a k₂ bajo; la medición mostró que lo explica FC (Spearman 0.81). Subir k₂ solo llevaba la suficiencia de 73 % a 78 %; con 3 ciclos previos llegó a 99.3 %. | `ia/registro_gomez.md` (hallazgo del 12-dic), `resultados/calentamiento/calentamiento_resumen.csv` |
+| Dos scripts borraban los resultados de otro integrante (E1). | `REVISION_AVANCE_T3.md` E1; `git show 1d4dff4` frente a `5153fa4` |
+| El hidrograma triangular encerraba 0.988 mm por mm de lluvia efectiva; se reescaló a 1.000. | `ia/registro_gomez.md` (fila 12), `codigo/scs_cn.py` |
+
+## Paso 2 · Requisitos formales por persona (domingo antes de las 12 m)
+
+### Mateo Arango
+
+1. **Declaración de IA (§3B.4)** (equipo), en `ia/registro_arango.md`. Puede seguir las secciones de
+   `ia/registro_gomez.md`:
+   1. herramientas y versiones;
+   2. instrucciones principales que dio;
+   3. qué delegó y qué no;
+   4. qué verificó y cómo;
+   5. propuestas de la IA que rechazó o corrigió;
+   6. su contribución (A1–A4, M1, M2, Nash, módulo C).
+2. **Cuaderno de predicciones.** Exportarlo desde la página de la tarea (botón de la esquina inferior
+   derecha) y guardarlo en `informe/anexos/cuaderno_arango.<ext>`.
+3. **Firmar la revisión cruzada de la auditoría.** En `auditoria/resultados_auditoria.md`, cambiar
+   «Integrante A» por «Mateo Arango (A)».
+4. Si le toca, uno de los dos ejemplos socráticos (Paso 2, «Los tres»).
+
+### Bryan Salazar
+
+1. **Declaración de IA**, en `ia/registro_salazar.md`, con las mismas seis partes. Su contribución:
+   B1–B3, M4a, M4b, módulo B y la coordinación de la auditoría.
+2. **Cuaderno de predicciones**, en `informe/anexos/cuaderno_salazar.<ext>`.
+3. **Firmar la revisión cruzada.** Cambiar «Integrante B» por «Bryan Salazar (B)».
+4. **Declarar el orden de B1 (F5)** (equipo). B1 se subió a las 22:07, 9 minutos después de las
+   calibraciones V1 de M4a y M4b (21:58). En el contraste de la sección 3.8, una frase: si las había
+   visto o no al escribir B1.
+
+### Tomás Gómez
+
+1. Cuaderno de predicciones, en `informe/anexos/cuaderno_gomez.<ext>`.
+2. Firmar «Integrante C» como «Tomás Gómez (C)».
+3. **Declarar F6** (equipo): C2 dice 5000 muestras y el resultado usa 50 000, porque con 5000 no hubo
+   aceptables. No edite la hipótesis; dígalo en la sección 3.6 del informe.
+4. Marcar la casilla pendiente de la sección 7 de `ia/registro_gomez.md` cuando termine la
+   coordinación.
+
+### Los tres
+
+1. **Quién hizo cada commit (§3B.4).** Todos los commits salen como `togomezz1` y varios mensajes no
+   dicen nada. No reescriban el historial. Completen la columna «Quién» de esta tabla y péguenla en
+   `ia/registro_gomez.md` y en la sección 5 del informe:
+
+   | Commit | Hora | Mensaje | Qué contiene (según `git show --stat`) | Quién |
+   |---|---|---|---|---|
+   | `8604111` | 18:47 | Tomas Contribution | Núcleo del 12-dic hecho con la IA: código, auditoría, plantillas, informe | Tomás, con la IA |
+   | `c91a107` | 18:58 | Hipotesis | Ajustes a la plantilla C1, al paso a paso y al registro de IA | |
+   | `ae3e30c` | 21:00 | git add | Hipótesis C1 y `parametros/` aprobados | |
+   | `c2be6ff` | 21:06 | changes hipotesis | Hipótesis A1–A4 | |
+   | `13ade25` | 21:58 | Calibraciones V1-V4… | 11 calibraciones, auditoría 9/9, tabla final | |
+   | `1d4dff4` | 21:59 | Resultados experimentos A1-A4… | Nash, M1–M2, SCS-CN, análisis profundo de M2 | |
+   | `20915f3` | 22:07 | das | Hipótesis B1–B3 y C2; `parametrizaciones_hbv.yaml` | |
+   | `5153fa4` | 22:14 | Resultados Persona B… | Suelos, actividades 2, 4 y 6, M2–M4a–M4b, análisis profundo de M4b | |
+   | `392d07e` | 22:19 | Resultados C2… | Sensibilidad y equifinalidad con 5000 conjuntos | |
+   | `234c15a` | 22:23 | Resultados C2… LHS 50000 | Equifinalidad con 50 000 conjuntos | |
+   | `4874361` | 22:24 | sdfsd | Auditoría repetida; Nash recalibrado (fila repetida en el registro) | |
+   | `8a68799` | 22:30 | asda | Primera verificación del seguimiento manual (hoja vacía: 90 falsos) | |
+   | `fb4de1e` | 22:42 | csdcsdcsdcsdcsdc | Hoja `a_mano.csv` llena | |
+   | `1719b5f` | 23:04 | dsada | Verificación 90/90; revisión de la auditoría; tabla proceso–ecuación–código; `ia/` de Tomás | |
+
+   Desde ahora, mensajes de commit que digan qué contienen.
+2. **Dos ejemplos de diálogo socrático (§3A.6)** (equipo). Cada uno tiene tres partes: la hipótesis
+   inicial, la evidencia que la cuestionó y la conclusión. Tienen que ser diálogos reales con un LLM y
+   van a la sección 5 del informe. Ideas que salieron de los resultados:
+   - por qué β y LP terminan en el borde del rango;
+   - por qué el tránsito de Nash no mejora nada;
+   - de dónde sale la nieve que queda de un año a otro en U5.
+
+## Paso 3 · Redacción del informe (equipo; domingo hasta las 3 p. m.)
+
+Archivo: `informe/informe.tex`. Cada recuadro **naranja** se reemplaza por texto del equipo. Los
+recuadros **azules** solo dicen dónde están la predicción y la cifra que la contrasta: se borran al
+escribir el contraste. Quedan unas 11 páginas libres antes del límite de 35.
+
+| Sección del informe | Dueño | Qué escribir | Hipótesis |
 |---|---|---|---|
-| 0 (solo los 15 meses de calentamiento) | 99.4 % | 73 % / 76 % / 72 % | no llega (Δq ≈ 0.29 mm/d) |
-| 3 | 100 % | 99.3 % en los tres | no llega (Δq ≈ 0.09 mm/d) |
+| 1 Introducción | Tomás | Preguntas, hipótesis principales y por qué los módulos B y C | — |
+| 2.5 Un error corregido | Tomás | Paso 1b | — |
+| 3.1 Balance de largo plazo | Mateo | C = 0.70; ET de cierre frente a productos; derechos de agua; El Yeso | — |
+| 3.2 Calibración V1–V4 | Tomás | Contraste con C1 y los cuatro puntos del recuadro (bordes, ET, semillas, convergencia) | C1 |
+| 3.3 Análisis profundo | Mateo (M2) y Bryan (M4b) | Preguntas de §6.0 por episodio; separar lo simulado, lo inferido y lo observado | A4, B2 |
+| 3.4 Firmas | Tomás | Firmas simuladas frente a observadas; BFI frente a q_b/q | — |
+| 3.5 Sensibilidad | Tomás | Contraste con C2; estacionalidad; comparación con M1 | C2 |
+| 3.6 Equifinalidad | Tomás | Según la decisión del Paso 1a; declarar F6 | C2 |
+| 3.7 Nash y tormentas | Mateo | Contraste con A1 y A3; redundancia de U y Nash; límites de SCS-CN | A1, A3 |
+| 3.8 Comparación de modelos | Mateo (M1–M2) y Bryan (M2–M4) | Preguntas de §6.4, con costo y balance; declarar F5 | A2, B1 |
+| 3.9 Módulo B | Bryan | Contraste con B3 | B3 |
+| 4 Conclusiones | Los tres; integra Tomás | Respuestas a las preguntas de la introducción, sin resultados nuevos | — |
+| 5 Uso de IA | Tomás integra | Resumen de los tres registros, tabla de commits y los dos ejemplos socráticos | — |
+| Anexo B Cuaderno | Los tres | Los tres cuadernos (si son PDF: `\usepackage{pdfpages}` y `\includepdf[pages=-]{anexos/cuaderno_arango.pdf}`) | — |
 
-Criterio: |Δq| < 0.01 mm/d al 31-mar-1981 entre un arranque seco y uno húmedo. Tres ciclos alargan
-cada simulación ≈ 7 %. Lo que más explica la insuficiencia es **FC** (correlación de Spearman 0.81
-con Δq); k₂ casi no influye (con k₂ ≥ 0.02 sin ciclos solo se llega al 78 %), y acotar FC a la AWC de
-0–2 m (≤ 575 mm) solo llega al 89 %. Decida `ciclos_previos` en
-[parametros/protocolo.yaml](parametros/protocolo.yaml) (0, 3 u otro valor) y escriba la razón en el
-comentario del archivo.
+Formato sugerido para cada contraste:
+> **Predicción** (hipótesis y punto): cita corta del archivo de `hipotesis/`.
+> **Resultado:** la cifra y su tabla o figura.
+> **¿Se cumplió?** Sí, en parte o no.
+> **Por qué:** el mecanismo físico y la evidencia que lo apoya o lo descarta.
 
-### 1b. Rangos, protocolo y presupuesto
+Una predicción equivocada y bien analizada vale más que una que acierta sin explicación (§3B.2).
 
-En `parametros/rangos.yaml`, `protocolo.yaml` y `calibracion.yaml`:
-1. Justifique físicamente cada rango en el comentario de su línea (§3B.1).
-2. Cambie la línea `ESTADO: PROPUESTA…` por `ESTADO: APROBADO por Tomás Gómez, 12-dic-2026`.
+Los datos que la discusión física no puede omitir están en la sección F de `REVISION_AVANCE_T3.md`:
+- parámetros en los bordes;
+- ET simulada mayor que la de cierre;
+- nieve que pasa de un año a otro, frente al SWE de CAMELS-CL;
+- el colapso del tránsito de Nash;
+- M1 con NSE negativo;
+- la diferencia entre V3 y V4.
 
-### 1c. Hipótesis C1
-
-1. Llene [hipotesis/C1_calibracion_V1-V4_PLANTILLA.md](hipotesis/C1_calibracion_V1-V4_PLANTILLA.md) **con sus palabras**.
-2. Renómbrela:
-   ```
-   git mv hipotesis/C1_calibracion_V1-V4_PLANTILLA.md hipotesis/C1_calibracion_V1-V4.md
-   ```
-
-### 1d. Commit y calibraciones
-
-```
-git add parametros hipotesis
-git commit -m "Aprobar protocolo, rangos y presupuesto; hipótesis C1 antes de calibrar"
-git push
-python codigo/correr_calibraciones.py              # ≈ 10 minutos: 8 calibraciones + 2 semillas
-python auditoria/correr_auditoria.py               # los riesgos 2 y 8 deben pasar a PASA
-python codigo/calentamiento.py                     # repite la prueba con las soluciones calibradas
-python codigo/experimentos/tabla_calibraciones.py  # tabla final, firmas simuladas, ET simulada
-git add parametros/soluciones resultados figuras auditoria
-git commit -m "Calibraciones V1–V4 de referencia, auditoría y tabla de calibraciones"
-git push
+Si un resultado cambia, regenere las tablas. No edite `informe/tablas/` a mano:
+```bash
+python informe/generar_tablas_y_anexos.py
 ```
 
-Avise en el grupo: «soluciones subidas». Desde ese momento Mateo y Bryan pueden correr lo suyo.
+## Paso 4 · Presentación (Mateo lidera; domingo)
 
----
+- Archivo: `informe/presentacion.tex`, con 16 diapositivas y sus figuras ya puestas.
+- La sustentación dura 15 minutos: 10 de exposición y 5 de preguntas (§3B.5). Con unas 12 diapositivas basta.
+- Cada recuadro «PENDIENTE» se cambia por el mensaje físico de la figura, en una o dos líneas (equipo).
 
-## Paso 2 · Mateo (persona A)
+## Paso 5 · Cierre (Tomás; domingo a las 4 p. m.)
 
-Las hipótesis se pueden escribir y subir desde ya. Los experimentos se corren después del aviso de Tomás.
-
-1. Revise [parametros/tormentas_scs.yaml](parametros/tormentas_scs.yaml). La IA propuso la microcuenca de
-   la Tarea 2, en San Juan, la misma ciudad de la IDF. La alternativa es la cuenca del laboratorio 8.
-   Confirme o cambie el sitio, las tres tormentas y Δt, y cambie `ESTADO: PROPUESTA` por `APROBADO`.
-2. Llene A1, A2, A3 y A4 en `hipotesis/` y quite `_PLANTILLA` con `git mv`.
-3. Haga commit y push de esas hipótesis y del yaml:
+1. Commit de todo el texto: `git add -A`, `git commit -m "Informe: contrastes, conclusiones y uso de IA"`.
+2. Repita la auditoría sobre ese commit, compruebe 9 de 9 PASA y haga commit del resultado. La revisión firmada del equipo se conserva.
+   ```bash
+   python auditoria/correr_auditoria.py
+   git add auditoria
+   git commit -m "Auditoría sobre el commit final"
    ```
-   git add hipotesis parametros/tormentas_scs.yaml
-   git commit -m "Hipótesis A1–A4 y configuración de tormentas"
-   git push
+3. Regenere tablas y anexos, porque la tabla de la auditoría cambia:
+   ```bash
+   python informe/generar_tablas_y_anexos.py
    ```
-4. Corra los experimentos y haga commit de cada resultado:
-   ```
-   python codigo/experimentos/transito_nash.py              # A1 · Nash (guarda V1_M2N)
-   python codigo/experimentos/comparaciones.py --parte M1_M2  # A2
-   python codigo/experimentos/tormentas_scs.py              # A3 · módulo C
-   python codigo/experimentos/analisis_profundo.py --modelo M2  # A4 · §6.0
-   ```
-5. Contraste cada resultado con su hipótesis y escríbalo en el informe.
-6. Revise el README (es suyo) y arme el ZIP al final (paso 6).
-
-## Paso 3 · Bryan (persona B)
-
-1. Revise [parametros/parametrizaciones_hbv.yaml](parametros/parametrizaciones_hbv.yaml): P1 es el franco
-   arenoso local; P2, una arcilla hipotética. Confirme o cambie FC y PERC, y cambie `ESTADO` a `APROBADO`.
-2. Llene B1, B2 y B3 en `hipotesis/` y quite `_PLANTILLA` con `git mv`. La parte de la actividad 2 de
-   B3 va **antes** de ver las curvas θ(ψ) y K(θ).
-3. Haga commit y push:
-   ```
-   git add hipotesis parametros/parametrizaciones_hbv.yaml
-   git commit -m "Hipótesis B1–B3 y parametrizaciones de la actividad 4"
-   git push
-   ```
-4. Corra:
-   ```
-   python codigo/suelos.py                                   # ahora incluye las curvas (actividad 2)
-   python codigo/experimentos/actividades_suelos.py          # actividades 4 y 6
-   python codigo/experimentos/comparaciones.py --parte M2_M4   # B1
-   python codigo/experimentos/analisis_profundo.py --modelo M4b  # B2
-   ```
-5. Coordine la revisión cruzada de la auditoría: en `auditoria/resultados_auditoria.md` cada uno
-   revisa riesgos que **no** programó y firma la sección «Revisión del equipo (la escriben las personas, §3B.1)».
-   Cuando ya no quede ningún «______», el script conserva esa sección aunque se vuelva a correr.
-
-## Paso 4 · Tomás: sensibilidad y equifinalidad
-
-1. Llene C2, quite `_PLANTILLA`, y haga commit y push.
-2. Corra:
-   ```
-   python codigo/experimentos/sensibilidad.py     # ≈ 10 s
-   python codigo/experimentos/equifinalidad.py    # 5000 conjuntos, ≈ 1 minuto
-   ```
-3. Haga commit de los resultados.
-4. Cuando Mateo haya corrido Nash (crea `V1_M2N`), vuelva a correr
-   `python codigo/experimentos/tabla_calibraciones.py` para que la tabla final incluya M2N.
-
-Para revisar que todo corrió: `python codigo/correr_todo.py` corre lo que ya tiene hipótesis y
-muestra un resumen con OK, PENDIENTE o ERROR por paso.
-
----
-
-## Paso 5 · Todos: lo que es manual por definición
-
-| Tarea (§) | Quién | Cómo |
-|---|---|---|
-| Seguimiento manual de dos días de HBV (§3A.5) | Los tres, repartido | Después de calibrar: `python auditoria/seguimiento_hbv.py` regenera la hoja con V1_M2. Llenen a mano (calculadora) `auditoria/seguimiento_hbv/a_mano.csv` y comprueben con `python auditoria/seguimiento_hbv.py --verificar`. Con los parámetros ilustrativos la regla eligió el 5 y el 6 de mayo de 1981 (nevada en U4–U5, fusión en U3 y luego un día seco); con V1_M2 los días pueden cambiar. |
-| Revisar la tabla proceso–ecuación–código y escribir «un error que corregimos» (§3A.5) | Los tres | Al final de `auditoria/tabla_proceso_ecuacion_codigo.md` |
-| Dos ejemplos de diálogo socrático con un LLM (§3A.6) | Uno por persona como mínimo | Preguntas sucesivas que cuestionen una hipótesis propia; se resumen en la sección 5 del informe |
-| Cuaderno de predicciones (anexo) | Cada uno el suyo | Exportarlo desde la página de la tarea y guardarlo en `informe/` |
-| Registro de IA (§3B.4) | Mateo y Bryan | `ia/registro_arango.md` e `ia/registro_salazar.md`, con el mismo formato que `ia/registro_gomez.md` |
-| Confirmar el registro de IA de Tomás | Tomás | Casillas de la sección 7 de `ia/registro_gomez.md` |
-| Aviso al profesor del cambio a 3 integrantes y de los módulos B y C | Quien coordine | Correo, si no se ha hecho |
-
-## Paso 6 · Informe, presentación y ZIP (domingo)
-
-1. Informe: [informe/informe.tex](informe/informe.tex) ya trae datos, modelos, protocolo, pruebas y la tabla
-   de balance. Reemplacen cada recuadro «PENDIENTE (equipo)» por sus resultados, el contraste con
-   cada hipótesis y la interpretación. Máximo 35 páginas sin anexos. Para compilar, desde `informe/`:
-   ```
+4. Compile y copie los PDF con el nombre de entrega. Revise que el anexo A empiece en la página 36 o antes.
+   ```bash
+   cd informe
    latexmk -pdf informe.tex
    latexmk -pdf presentacion.tex
+   cp informe.pdf T3_202602_G02_informe.pdf
+   cp presentacion.pdf T3_202602_G02_presentacion.pdf
+   cd ..
    ```
-   También se puede subir la carpeta a Overleaf con `figuras/` al lado.
-2. Copien los PDF con el nombre de entrega:
-   ```
-   cp informe/informe.pdf informe/T3_202602_G02_informe.pdf
-   cp informe/presentacion.pdf informe/T3_202602_G02_presentacion.pdf
-   ```
-3. **4 p. m., congelado:** commit y push de todo. Luego:
-   ```
+5. Commit de los PDF finales, push y fusión a `main`.
+6. Arme el ZIP:
+   ```bash
    python codigo/armar_zip.py
    ```
-   Exige el árbol limpio, arma `T3_202602_G02_Arango_Gomez_Salazar.zip` en la carpeta de arriba del
-   repositorio (con `.git` completo), lo descomprime en otra carpeta y corre las pruebas allí.
-4. Suban el ZIP a Classroom antes de las 8 p. m.
+   El script exige el árbol limpio. Deja `T3_202602_G02_Arango_Gomez_Salazar.zip` en la carpeta de
+   arriba del repositorio, con `.git` completo. Luego lo descomprime en otra carpeta y corre las pruebas allí.
+7. Suba el ZIP a Classroom antes de las 8 p. m.
 
-## Cronograma sugerido
+## Paso 6 · Preparar la sustentación (los tres, sin IA)
+
+La sustentación es una sesión cerrada y sin IA (§3B.5). Cada uno debe poder:
+- explicar y **modificar** una rutina de `codigo/modelos.py` (§3A.5), por ejemplo cambiar un parámetro de una solución y volver a simular con `simular.simulador_para`;
+- rastrear cualquier cifra del informe hasta su CSV y el script que lo produce. La fuente está al pie de cada tabla y cada carpeta de `resultados/` trae su `procedencia.json`;
+- explicar cualquier registro de su cuaderno de predicciones;
+- explicar los nueve riesgos de la auditoría y el seguimiento manual de dos días.
+
+## Cronograma
 
 | Cuándo | Tomás | Mateo | Bryan |
 |---|---|---|---|
-| Sáb mañana | Paso 0; decisiones 1a–1c | Paso 0; leer el código; hipótesis A1–A4 | Paso 0; leer el código; hipótesis B1–B3 |
-| Sáb mediodía | 1d: calibraciones, auditoría y tabla (≈ 30 min) | Commit de A1–A4 y del yaml de tormentas | Commit de B1–B3 y del yaml de parametrizaciones |
-| Sáb tarde | C2, sensibilidad y equifinalidad | Experimentos A1–A4 | Experimentos B1–B3 y suelos |
-| Sáb noche | Seguimiento manual (día 1) | Seguimiento manual (día 2) | Revisión cruzada de la auditoría |
-| Dom hasta 4 p. m. | Integrar el informe; sus secciones | Sus secciones; README | Sus secciones; registro de IA |
-| Dom 4–8 p. m. | Congelar, ZIP, prueba desde cero y subir | Presentación | Revisión final |
+| Sáb noche | Paso 0; decisión 1a (y la corrida con δ = 0.20 si elige b) | `git pull`; empezar su registro de IA | `git pull`; empezar su registro de IA |
+| Dom 8 a. m.–12 m | 1b; secciones 3.2 y 3.4–3.6; cuaderno | Registro; cuaderno; secciones 3.1, 3.3 (M2), 3.7 y 3.8 (M1–M2) | Registro; cuaderno; secciones 3.3 (M4b), 3.8 (M4) y 3.9; F5 |
+| Dom 12 m–3 p. m. | Introducción, conclusiones, uso de IA e integración | Presentación | Lectura cruzada del informe completo |
+| Dom 3–4 p. m. | Ejemplos socráticos y firmas de la auditoría (los tres) | | |
+| Dom 4 p. m. | Paso 5: congelar, auditoría, PDF y ZIP | Ensayar | Ensayar |
+| Dom antes de 8 p. m. | Subir el ZIP | | |
+
+## Lista de verificación oficial (§7, 13 componentes)
+
+| # | Componente | Estado al 12-dic (noche) |
+|---|---|---|
+| 1 | Datos de las Tareas 1 y 2 y unidades verificados | Hecho (riesgos 7 y 9) |
+| 2 | Módulos de profundización elegidos y declarados | Hecho: B y C (README, informe §1) |
+| 3 | Modelos del núcleo y de los módulos | Hecho |
+| 4 | Balance de masa independiente por compartimento | Hecho |
+| 5 | Hipótesis registradas antes de cada experimento | Hecho; declarar F5 y F6 |
+| 6 | Auditoría del agente completa | 9/9; firmar y repetir sobre el commit final |
+| 7 | Calibraciones V1–V4 y validación | Hecho |
+| 8 | Hidrogramas unitarios y eventos | Hecho |
+| 9 | Firmas, sensibilidad y equifinalidad | Hecho; equifinalidad según el Paso 1a |
+| 10 | Análisis profundo de M2 y de otra configuración (tres episodios) | Hecho (M2 y M4b) |
+| 11 | Declaración de IA e historial de Git | **Faltan Mateo y Bryan y la tabla de commits** |
+| 12 | Cuaderno de predicciones exportado y anexado | **Falta (los tres)** |
+| 13 | Informe, presentación y código reproducibles | Código: hecho. Informe y presentación: falta el texto del equipo y los PDF finales. |

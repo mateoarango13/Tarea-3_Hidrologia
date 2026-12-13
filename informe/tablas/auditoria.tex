@@ -1,0 +1,21 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de auditoria/resultados_auditoria.json. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Auditoría del agente (§3B.3): nueve riesgos y su prueba (commit 5153fa4).}\label{tab:auditoria}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rp{4.6cm}p{7.2cm}l}
+\toprule
+\# & Riesgo & Prueba & Resultado \\
+\midrule
+1 & El simulador usa caudales observados & Simular con q reemplazado por NaN o permutado & \textbf{PASA} \\
+2 & Calibración y validación usan simuladores distintos & Recalcular la métrica de calibración desde la validación & \textbf{PASA} \\
+3 & Datos de validación al calibrar & Máscaras de calibración, validación y calentamiento sin superposición & \textbf{PASA} \\
+4 & Recortes silenciosos de estados & Inventario de max/min/clip con justificación + balance & \textbf{PASA} \\
+5 & Balance de masa tautológico & Balance independiente con las series guardadas & \textbf{PASA} \\
+6 & Ecuaciones modificadas & Laboratorio 4 y transcripción literal del enunciado & \textbf{PASA} \\
+7 & Datos sintéticos o rellenados & Hashes, fuentes y faltantes contra la Tarea 1 & \textbf{PASA} \\
+8 & Rangos o semillas a conveniencia & Commit de rangos anterior a la calibración y todas las semillas & \textbf{PASA} \\
+9 & Errores de unidades & q = 86.4·Q/A a mano y ETp frente a la Tarea 2 & \textbf{PASA} \\
+\bottomrule
+\end{tabular}
+\end{table}

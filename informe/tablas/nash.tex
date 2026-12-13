@@ -1,0 +1,16 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/nash/. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{M2 con y sin tránsito de Nash de $q_r$ (HBV fijo en M2 · V1).}\label{tab:nash}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Configuración & $n$ & $k$ (d) & $t_p$ (d) & $t_m$ (d) & NSE A & NSE B & KGE B & NSE$_{\log}$ B & PBIAS B & $\tilde t_p$ B & $\tilde t_m$ B \\
+\midrule
+M2 sin tránsito & --- & --- & --- & --- & 0.819 & 0.797 & 0.838 & 0.644 & $-$6.00 & 0.0 & 4.96 \\
+M2 + Nash (calibrado en A) & 1.03 & 0.101 & 0.00 & 0.10 & 0.819 & 0.797 & 0.838 & 0.644 & $-$6.00 & 0.0 & 4.96 \\
+M2 + Nash (eventos de A) & 1.26 & 3.864 & 1.00 & 4.86 & 0.807 & 0.785 & 0.835 & 0.637 & $-$5.99 & 1.0 & 5.01 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize $t_p = (n-1)k$ y $t_m = nk$ del hidrograma de Nash. $\tilde t_p$ y $\tilde t_m$: medianas (d) en las crecientes aisladas de lluvia del bloque B simuladas con cada configuración; en las 13 observadas son 1.0 y 5.55 d. Fuente: \texttt{resultados/nash/}.}
+\end{table}

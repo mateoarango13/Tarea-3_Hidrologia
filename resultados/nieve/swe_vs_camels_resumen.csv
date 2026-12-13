@@ -1,0 +1,3 @@
+modelo,periodo_comun,dias,r_diario,mediana_max_anual_sim_mm,mediana_max_anual_CAMELS_mm,mediana_min_anual_sim_mm,mediana_min_anual_CAMELS_mm,SWE_U5_max_mm,fecha_SWE_U5_max,dSWE_cuenca_bloque_B_mm
+M2,1984-04-01 a 2015-03-30,11284,0.858,833.680,417.429,150.253,2.016,3988.020,1987-11-07,-166.309
+M4b,1984-04-01 a 2015-03-30,11284,0.859,1018.526,417.429,382.865,2.016,4664.049,1987-11-07,-406.404

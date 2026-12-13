@@ -1,0 +1,86 @@
+% Generado desde auditoria/resultados_auditoria.md con pandoc. No editar a mano.
+Generado por \texttt{python\ auditoria/\allowbreak{}correr\_auditoria.py} el 2026-12-12 22:16, commit \texttt{5153fa4}.
+
+PENDIENTE = depende de las calibraciones; vuelva a correr el script después de calibrar.
+
+\begin{longtable}[l]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Riesgo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Prueba
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resultado
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & El simulador usa caudales observados & Simular con q reemplazado por NaN o permutado & \textbf{PASA} \\
+2 & Calibración y validación usan simuladores distintos & Recalcular la métrica de calibración desde la validación & \textbf{PASA} \\
+3 & Datos de validación al calibrar & Máscaras de calibración, validación y calentamiento sin superposición & \textbf{PASA} \\
+4 & Recortes silenciosos de estados & Inventario de max/min/clip con justificación + balance & \textbf{PASA} \\
+5 & Balance de masa tautológico & Balance independiente con las series guardadas & \textbf{PASA} \\
+6 & Ecuaciones modificadas & Laboratorio 4 y transcripción literal del enunciado & \textbf{PASA} \\
+7 & Datos sintéticos o rellenados & Hashes, fuentes y faltantes contra la Tarea 1 & \textbf{PASA} \\
+8 & Rangos o semillas a conveniencia & Commit de rangos anterior a la calibración y todas las semillas & \textbf{PASA} \\
+9 & Errores de unidades & q = 86.4·Q/A a mano y ETp frente a la Tarea 2 & \textbf{PASA} \\
+\end{longtable}
+
+\subsubsection{Detalle}
+
+\paragraph{1. El simulador usa caudales observados --- PASA}
+
+Simulación con q original, con q = NaN y con q permutado (semilla 2026): M1: idéntica; M2: idéntica; M2N: idéntica; M4a: idéntica; M4b: idéntica. Menciones a columnas de caudal en los archivos del modelo: {[}`codigo/lectura.py:7', `codigo/lectura.py:110', `codigo/lectura.py:114', `codigo/lectura.py:115'{]} (solo se permiten en lectura.leer\_caudal, que no usa el simulador).
+
+\paragraph{2. Calibración y validación usan simuladores distintos --- PASA}
+
+V1\_M1\_s2026.json: NSE DE = -0.060876436150, recalculado = -0.060876436150 (igual); V1\_M2N\_s2026.json: NSE DE = 0.819182296455, recalculado = 0.819182296455 (igual); V1\_M2\_KGE\_s2026.json: KGE DE = 0.904199665441, recalculado = 0.904199665441 (igual); V1\_M2\_s2026.json: NSE DE = 0.819182383648, recalculado = 0.819182383648 (igual); V1\_M2\_s2027.json: NSE DE = 0.820825492264, recalculado = 0.820825492264 (igual); V1\_M2\_s2028.json: NSE DE = 0.820837393309, recalculado = 0.820837393309 (igual); V1\_M4a\_s2026.json: NSE DE = 0.828108708496, recalculado = 0.828108708496 (igual); V1\_M4b\_s2026.json: NSE DE = 0.827962801709, recalculado = 0.827962801709 (igual); V2\_M2\_s2026.json: NSE DE = 0.822810954106, recalculado = 0.822810954106 (igual); V3\_M2\_s2026.json: NSE DE = 0.822127755006, recalculado = 0.822127755006 (igual); V4\_M2\_s2026.json: NSE DE = 0.596505222268, recalculado = 0.596505222268 (igual)
+
+\paragraph{3. Datos de validación al calibrar --- PASA}
+
+V1: cal∩val = 0 d, cal∩calentamiento = 0 d, val∩calentamiento = 0 d (cal 6595 d, val 7012 d); V2: cal∩val = 0 d, cal∩calentamiento = 0 d, val∩calentamiento = 0 d (cal 7012 d, val 6595 d); V3: cal∩val = 0 d, cal∩calentamiento = 0 d, val∩calentamiento = 0 d (cal 4490 d, val 4633 d); V4: cal∩val = 0 d, cal∩calentamiento = 0 d, val∩calentamiento = 0 d (cal 4633 d, val 4490 d). Verificaciones del protocolo: 25/25 pasan. calibrar.py evalúa el objetivo solo con la máscara de calibración: True.
+
+\paragraph{4. Recortes silenciosos de estados --- PASA}
+
+17 operaciones max/min/where/clip en codigo/modelos.py, codigo/simular.py, codigo/nash.py, codigo/scs\_cn.py; sin justificar: 0. No hay np.clip ni recortes de estados: todas son parte de las ecuaciones. El balance independiente cierra (riesgo 5): True. Inventario: auditoria/inventario\_recortes.csv
+
+\paragraph{5. Balance de masa tautológico --- PASA}
+
+ΔS = Σentradas − Σsalidas por compartimento y total, con las series guardadas (codigo/balance.py, sin usar W, U\emph{, L} del paso). Tolerancia: 1e-09 mm/día y 1e-06 mm acumulado. Peor residual diario: 1.43e-12 mm en 74 filas (16 corridas). Tabla: auditoria/balance\_independiente.csv
+
+\paragraph{6. Ecuaciones modificadas --- PASA}
+
+Laboratorio 4 con paso\_m1: E = 2.8, q = 13.44, S = 53.76 (esperado 2.8, 13.44, 53.76). Laboratorio 2: R = 20.00 (esperado 20.00). Nash n = 3, k = 1: t\_p = 2.00 d, media = 3.00 d.~Paso de M1 y de HBV frente a una transcripción literal del enunciado en 2000 casos aleatorios: máxima diferencia 0.0e+00 (M1) y 0.0e+00 mm (HBV). Tabla proceso--ecuación--código: auditoria/tabla\_proceso\_ecuacion\_codigo.md (la revisa el equipo contra el enunciado).
+
+\paragraph{7. Datos sintéticos o rellenados --- PASA}
+
+SHA-256 de 123 archivos en auditoria/hashes\_datos.csv. Insumos copiados de T1/T2 contra el md5 del manifiesto: 11 idénticos, 48 idénticos tras normalizar el fin de línea (CRLF/LF de Git), 0 distintos. Días sin caudal: T3 = 644, Tarea 1 = 644; días con q\_valido = 0 y caudal relleno: 0. Faltantes en P, T y ETp de la cuenca: 0.
+
+\paragraph{8. Rangos o semillas a conveniencia --- PASA}
+
+Último commit de rangos/protocolo/calibración: ae3e30c 2026-12-12T21:00:29-05:00; primer commit con soluciones: 13ade25 2026-12-12T21:58:05-05:00. Rangos en un ancestro del commit de cada calibración: True. Calibraciones sin cambios pendientes en código/parámetros/datos: True. Semillas registradas por calibración: \{`V1\_M1': {[}2026{]}, `V1\_M2': {[}2026, 2027, 2028{]}, `V1\_M2N': {[}2026{]}, `V1\_M2\_KGE': {[}2026{]}, `V1\_M4a': {[}2026{]}, `V1\_M4b': {[}2026{]}, `V2\_M2': {[}2026{]}, `V3\_M2': {[}2026{]}, `V4\_M2': {[}2026{]}\}. Registro completo: parametros/soluciones/registro\_corridas.csv
+
+\paragraph{9. Errores de unidades --- PASA}
+
+q = 86.4·Q/A (A = 4839.047 km², CAMELS-CL): 1985-07-15: Q = 57.300 m³/s → 86.4 × 57.300 / 4839.047 = 1.0231 mm/d (archivo: 1.0231); 1999-12-01: Q = 154.000 m³/s → 86.4 × 154.000 / 4839.047 = 2.7496 mm/d (archivo: 2.7496); 2010-10-20: Q = 92.200 m³/s → 86.4 × 92.200 / 4839.047 = 1.6462 mm/d (archivo: 1.6462); serie completa: máxima \textbar86.4·Q/A − q\_mm\textbar{} = 5.0e-06 mm/d en 14087 días (redondeo a 5 decimales del archivo). ETp del modelo = ETo FAO-56 de la Tarea 2: máxima diferencia diaria 0.0e+00 mm/d en 14731 días; media 896 mm/año (Tarea 2: 894 mm/año en 1980--2020, años hidrológicos).
+
+\subsubsection{Revisión del equipo (la escriben las personas, §3B.1)}
+
+Cruce acordado: B revisa el motor de A (riesgos 1, 4, 5, 6); A revisa a C (riesgos 2, 3, 8); C revisa a B y los datos (riesgos 5 en M4, 7, 9).
+
+\begin{itemize}
+\tightlist
+\item
+  Riesgos 1, 4, 5, 6 · revisó: Integrante B (revisión cruzada del motor) · ¿qué miró y qué encontró?: Revisó que el simulador no dependiera de caudales observados (riesgo 1: simulaciones idénticas con \texttt{q} original, \texttt{NaN} o permutado), que las 17 operaciones \texttt{max}/\texttt{min}/\texttt{where} en \texttt{codigo/\allowbreak{}modelos.py}, \texttt{codigo/\allowbreak{}simular.py}, \texttt{codigo/\allowbreak{}nash.py} y \texttt{codigo/\allowbreak{}scs\_cn.py} correspondieran a ecuaciones o protecciones válidas sin recortes ocultos (riesgo 4), el cierre de balance independiente en \texttt{auditoria/\allowbreak{}balance\_independiente.csv} con tolerancias cumplidas y peor residual diario de \texttt{1.43e-12\ mm} (riesgo 5) y la concordancia de ecuaciones y laboratorios en \texttt{codigo/\allowbreak{}modelos.py} y \texttt{auditoria/\allowbreak{}tabla\_proceso\_ecuacion\_codigo.md} (riesgo 6); todo en \textbf{PASA}.
+\item
+  Riesgos 2, 3, 8 · revisó: Integrante A (revisión cruzada de calibración y protocolo) · ¿qué miró y qué encontró?: Verificó que las métricas de calibración recalculadas coincidieran exactamente con las reportadas por DE en las 11 soluciones calibradas (riesgo 2), que las máscaras de calibración, validación y calentamiento no tuvieran superposición en \texttt{V1}--\texttt{V4} con 25/25 verificaciones del protocolo aprobadas (riesgo 3) y que los rangos/protocolo quedaran fijados antes de la calibración con trazabilidad completa en \texttt{parametros/\allowbreak{}soluciones/\allowbreak{}registro\_corridas.csv} (riesgo 8); todo en \textbf{PASA}.
+\item
+  Riesgos 7, 9 y M4 · revisó: Integrante C (revisión cruzada de datos, unidades y M4) · ¿qué miró y qué encontró?: Contrastó los hashes SHA-256 de 123 archivos y los insumos de Tareas 1 y 2 (\texttt{0} distintos, \texttt{644} días sin caudal sin relleno artificial y \texttt{0} faltantes en \texttt{P}, \texttt{T} y \texttt{ETp} de cuenca en riesgo 7), comprobó la conversión \texttt{q\ =\ 86.4·Q/\allowbreak{}A} con \texttt{A\ =\ 4839.047\ km²} y \texttt{ETp} frente a ETo FAO-56 (\texttt{14731} días con diferencia \texttt{0.0e+00\ mm/\allowbreak{}d} en riesgo 9) y revisó el comportamiento y cierre de balance de \texttt{M4} (\texttt{M4a} y \texttt{M4b}) junto con el seguimiento manual HBV (\texttt{90\ de\ 90} valores dentro de \texttt{0.01\ mm}); todo en \textbf{PASA}.
+\end{itemize}
