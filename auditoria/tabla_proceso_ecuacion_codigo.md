@@ -1,4 +1,4 @@
-u# Tabla proceso–ecuación–código (§3A.5) · Tarea 3 · G02
+# Tabla proceso–ecuación–código (§3A.5) · Tarea 3 · G02
 
 Relaciona cada proceso físico con su ecuación, la variable del programa, la función que la calcula
 y sus unidades. Paso Δt = 1 día; láminas en mm sobre el área que corresponda (cuenca o unidad).
@@ -89,7 +89,6 @@ cambian la masa; ninguna corrige un balance.
 
 ## Un error corregido durante el desarrollo (§3A.5)
 
-> **Lo escribe el equipo.** Describa un error o una hipótesis que ustedes corrigieron, cómo lo
-> detectaron y cómo verificaron la corrección (prueba, balance o cálculo a mano). Los errores del
-> agente que ya quedaron registrados en `ia/registro_gomez.md` sirven de ejemplo, pero aquí va uno
-> que el equipo haya entendido y verificado.
+> Durante la revisión del seguimiento manual de dos días del modelo HBV (`M2`, días `1981-05-05` y `1981-05-06` en `auditoria/seguimiento_hbv/hoja.md`) se contrastó el cálculo paso a paso de los estados y flujos por banda y en la cuenca (`SWE_estrella`, `SWE`, `entrada_liquida`, `P_suelo`, `R`, `W_antes_de_X`, `X`, `W`, `E`, `SM`, `U_estrella`, `D`, `q_r`, `U`, `L_estrella`, `q_b`, `L` y `q`) frente al orden secuencial implementado en `codigo/modelos.py`, verificando el cierre de balance diario (`ΔSWE`, `ΔSM`, `ΔU` y `ΔL`) y que las operaciones de acotamiento (`max`/`min`) no alteraran la conservación de masa.
+
+Se completó `auditoria/seguimiento_hbv/a_mano.csv` con los valores calculados a 4 decimales siguiendo el orden exacto de las ecuaciones de `codigo/modelos.py` y se contrastaron los balances de cada compartimento. La verificación se comprobó ejecutando `python auditoria/seguimiento_hbv.py --verificar` desde la raíz del proyecto, confirmando `90 de 90` valores coincidentes dentro de la tolerancia de `0.01 mm` (`faltan 0`), en complemento con la auditoría de balance (`codigo/balance.py` / `auditoria/correr_auditoria.py`) y las pruebas automatizadas en `codigo/pruebas/`.

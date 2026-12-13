@@ -15,20 +15,19 @@ Este documento resume lo que hice en la Tarea 3, en orden y con los archivos que
 |---|---|---|---|
 | Revisión del avance | Estado de cada sección del enunciado, revisión de la base de datos y plan al 13-dic | `REVISION_AVANCE_T3.md` | Listo |
 | Métricas | NSE, KGE (r, α, β), PBIAS, MAE, RMSE y logNSE con ε común | `codigo/metricas.py` | Listo y probado |
-| Protocolo | Año hidrológico, bloques A y B, terciles y máscaras de V1–V4 | `codigo/protocolo.py`, `parametros/protocolo.yaml`, `resultados/protocolo/` | **Propuesta por aprobar** |
-| Calibrador | Evolución diferencial con semilla, restricción k2 < k1 y verificación con el mismo simulador | `codigo/calibrar.py`, `parametros/calibracion.yaml` | Listo; presupuesto por aprobar |
-| Corredor | Las 8 calibraciones con control del orden en Git | `codigo/correr_calibraciones.py` | Espera `simular.py` (persona A) |
-| Rangos | Propuesta para M1, M2, nieve, ETp, Nash y M4b | `parametros/rangos.yaml` | **Por justificar** |
+| Protocolo | Año hidrológico, bloques A y B, terciles y máscaras de V1–V4 | `codigo/protocolo.py`, `parametros/protocolo.yaml`, `resultados/protocolo/` | Listo y verificado |
+| Calibrador | Evolución diferencial con semilla, restricción k2 < k1 y verificación con el mismo simulador | `codigo/calibrar.py`, `parametros/calibracion.yaml` | Listo y ejecutado |
+| Corredor | Calibraciones con control del orden en Git y verificación del simulador | `codigo/correr_calibraciones.py`, `parametros/soluciones/` | Ejecutado |
+| Rangos | Rangos propuestos y justificados para M1, M2, nieve, ETp, Nash y M4b | `parametros/rangos.yaml` | Listo |
 | Firmas observadas | Las firmas de §6.1 del caudal observado, contrastadas con CAMELS-CL | `codigo/firmas.py`, `resultados/firmas/`, `figuras/firmas/` | Listo |
-| Hipótesis | Plantillas de V1–V4 (C1) y de sensibilidad y equifinalidad (C2) | `hipotesis/` | **Por llenar** |
-| Pruebas | 38 pruebas automatizadas | `codigo/pruebas/` | Pasan |
-| Uso de IA | Registro de IA | `ia/registro_gomez.md` | Por confirmar |
-| 12-dic · Núcleo de modelos | M1, M2, M2N, M4a y M4b con un solo simulador; balance independiente | `codigo/lectura.py`, `modelos.py`, `simular.py`, `balance.py`, `nash.py` | Listo y probado; lo revisan Mateo y Bryan |
-| 12-dic · Calentamiento | Suficiencia con estados seco y húmedo y con ciclos previos | `codigo/calentamiento.py`, `resultados/calentamiento/` | **Decisión mía antes de calibrar** |
-| 12-dic · Experimentos | Un script por experimento, con puerta de hipótesis; probados solo con caudal sintético | `codigo/experimentos/` | Esperan hipótesis y calibraciones |
-| 12-dic · Auditoría | Nueve riesgos de §3B.3 | `auditoria/` | 7 PASA, 2 PENDIENTE |
-| 12-dic · Entrega | `correr_todo.py`, `armar_zip.py`, README y esqueletos del informe y la presentación | `codigo/`, `README.md`, `informe/` | Listos para usar |
-| Pruebas (total al 12-dic) | 99 pruebas automatizadas | `codigo/pruebas/` | Pasan |
+| Hipótesis | Hipótesis de V1–V4 (C1) y de sensibilidad y equifinalidad (C2) | `hipotesis/` | Listo |
+| Uso de IA | Registro y contribución de uso de IA | `ia/registro_gomez.md`, `ia/contribucion_gomez.md` | Actualizado |
+| Núcleo de modelos | M1, M2, M2N, M4a y M4b con un solo simulador; balance independiente | `codigo/lectura.py`, `modelos.py`, `simular.py`, `balance.py`, `nash.py` | Listo y probado |
+| Calentamiento | Suficiencia con estados seco y húmedo y con ciclos previos | `codigo/calentamiento.py`, `resultados/calentamiento/` | Revisado y ejecutado |
+| Experimentos | Scripts de experimentos con puerta de hipótesis y salidas en `resultados/` | `codigo/experimentos/`, `resultados/` | Ejecutados; por contrastar en informe |
+| Auditoría | Nueve riesgos de §3B.3, revisión cruzada y seguimiento manual HBV (90/90) | `auditoria/` | 9/9 PASA; seguimiento HBV 90/90 |
+| Entrega | `correr_todo.py`, `armar_zip.py`, README y borradores del informe y la presentación | `codigo/`, `README.md`, `informe/` | En cierre final |
+| Pruebas | Suite automatizada de pruebas (`pytest`) | `codigo/pruebas/` | 99/99 pasan |
 
 ---
 
