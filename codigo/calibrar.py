@@ -8,6 +8,12 @@ Contrato con los modelos (personas A y B)
   El simulador se arma con los forzamientos y los estados iniciales y NO recibe caudales
   observados (§3A.1; auditoría §3B.3). Por construcción, el observado solo lo ven `calibrar` y
   `evaluar`, y solo para calcular métricas.
+  Simulador vectorizado (opcional; lo ofrece codigo/simular.py): si el objeto tiene
+  `vectorizado = True` y un método `lote(par)` que recibe arreglos (S,) por parámetro y devuelve
+  q de forma (S, T), la evolución diferencial evalúa la población entera en una llamada
+  (vectorized=True, que en SciPy implica updating='deferred'). `lote` y la llamada normal usan
+  el mismo núcleo de simulación; al final, evaluar() recalcula el criterio con la llamada
+  normal y se exige que coincida (verificación «mismo simulador»).
 
 Qué hace
   - calibrar(): corre scipy.optimize.differential_evolution con:
@@ -148,7 +154,9 @@ def _estado_git() -> dict:
     try:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=RAIZ, capture_output=True,
                                 text=True, check=True).stdout.strip()
-        sucio = subprocess.run(["git", "status", "--porcelain", "--", "codigo", "parametros", "datos"],
+        # Las soluciones que va escribiendo la propia corrida no cuentan como «cambios sin commit».
+        sucio = subprocess.run(["git", "status", "--porcelain", "--", "codigo", "parametros", "datos",
+                                ":(exclude)parametros/soluciones"],
                                cwd=RAIZ, capture_output=True, text=True, check=True).stdout.strip()
         return {"commit": commit, "cambios_sin_commit_en_codigo_parametros_datos": bool(sucio)}
     except (OSError, subprocess.CalledProcessError):
@@ -215,33 +223,54 @@ def calibrar(simulador: Simulador, q_obs, mascara_cal, rangos: Mapping[str, tupl
         par.update(fijos)
         return par
 
-    def f(x) -> float:
-        contador["evaluaciones"] += 1
-        q = caudal(simulador(armar(x)))
+    def objetivo_contado(q) -> float:
         try:
             return objetivo(obs, q, mcal, criterio)
         except MetricaNoDefinida:
             contador["no_definidas"] += 1
             return PENALIZACION
 
+    def f(x) -> float:
+        contador["evaluaciones"] += 1
+        return objetivo_contado(caudal(simulador(armar(x))))
+
+    def f_lote(X) -> np.ndarray:
+        """X: (n_parámetros, S), como lo entrega SciPy con vectorized=True. Devuelve (S,)."""
+        X = np.asarray(X, dtype=float).reshape(len(nombres), -1)
+        par = {n: X[i] for i, n in enumerate(nombres)}
+        par.update(fijos)
+        Q = np.asarray(simulador.lote(par), dtype=float)
+        if Q.shape != (X.shape[1], obs.size):
+            raise ValueError(f"lote() devolvió {Q.shape}; se esperaba {(X.shape[1], obs.size)}")
+        contador["evaluaciones"] += Q.shape[0]
+        return np.array([objetivo_contado(q) for q in Q])
+
+    vectorizado = bool(getattr(simulador, "vectorizado", False)) and callable(getattr(simulador, "lote", None))
+
     def avance(intermediate_result):
         historia.append(float(intermediate_result.fun))
         if mostrar:
             print(f"  generación {len(historia):4d}: 1 − {criterio} = {intermediate_result.fun:.6f}", flush=True)
 
+    opciones = dict(strategy=presupuesto.estrategia, maxiter=presupuesto.maxiter,
+                    popsize=presupuesto.popsize, tol=presupuesto.tol, atol=presupuesto.atol,
+                    mutation=presupuesto.mutacion, recombination=presupuesto.recombinacion, seed=semilla,
+                    init=presupuesto.init, polish=presupuesto.polish,
+                    constraints=restricciones_lineales(nombres, restricciones), callback=avance)
+    actualizacion = "deferred" if vectorizado else "immediate"
     t0 = time.perf_counter()
-    r = differential_evolution(
-        f, limites, strategy=presupuesto.estrategia, maxiter=presupuesto.maxiter,
-        popsize=presupuesto.popsize, tol=presupuesto.tol, atol=presupuesto.atol,
-        mutation=presupuesto.mutacion, recombination=presupuesto.recombinacion, seed=semilla,
-        init=presupuesto.init, polish=presupuesto.polish,
-        constraints=restricciones_lineales(nombres, restricciones), callback=avance)
+    if vectorizado:
+        r = differential_evolution(f_lote, limites, vectorized=True, updating=actualizacion, **opciones)
+    else:
+        r = differential_evolution(f, limites, updating=actualizacion, **opciones)
     segundos = time.perf_counter() - t0
 
     par_opt = armar(r.x)
     mascaras = {"calibracion": mcal, **dict(mascaras_eval or {})}
     met = evaluar(simulador, par_opt, obs, mascaras, eps)
     recalculado = met["calibracion"]["NSE" if criterio == "NSE" else "KGE"]
+    # Tolerancia 1e-12: el camino por lotes y la corrida individual pueden diferir en el último
+    # dígito de punto flotante (≈1e-15 mm/d, por las instrucciones vectoriales del procesador).
     mismo = bool(np.isclose(recalculado, 1.0 - float(r.fun), rtol=0.0, atol=1e-12))
 
     return {
@@ -256,8 +285,12 @@ def calibrar(simulador: Simulador, q_obs, mascara_cal, rangos: Mapping[str, tupl
         "semilla": semilla,
         "presupuesto": asdict(presupuesto),
         "max_evaluaciones_teorico": presupuesto.max_evaluaciones(len(nombres)),
+        # Ojo: con vectorized=True, r.nfev de SciPy cuenta LLAMADAS (lotes), no simulaciones;
+        # el número de simulaciones es evaluaciones_contadas.
         "de": {"nit": int(r.nit), "nfev": int(r.nfev), "success": bool(r.success), "message": str(r.message),
                "constr_violation": float(getattr(r, "constr_violation", 0.0) or 0.0)},
+        "evaluacion_vectorizada": vectorizado,
+        "actualizacion_de": actualizacion,
         "evaluaciones_contadas": contador["evaluaciones"],
         "evaluaciones_no_definidas_penalizadas": contador["no_definidas"],
         "historia_mejor_objetivo": historia,
@@ -291,7 +324,8 @@ def guardar_solucion(resultado: dict, id_calibracion: str, modelo: str, experime
     fila = {
         "fecha_hora": meta["fecha_hora"], "id": id_calibracion, "modelo": modelo, "experimento": experimento,
         "criterio": resultado["criterio"], "semilla": resultado["semilla"],
-        "n_parametros": len(resultado["parametros_calibrados"]), "nfev": resultado["de"]["nfev"],
+        "n_parametros": len(resultado["parametros_calibrados"]),
+        "simulaciones": resultado["evaluaciones_contadas"],     # con vectorized=True, nfev de SciPy cuenta lotes
         "nit": resultado["de"]["nit"], "convergio": resultado["de"]["success"],
         "objetivo": resultado["objetivo_1_menos_criterio"],
         **{f"{m}_{per}": met.get(per, {}).get(m) for per in ("calibracion", "validacion")

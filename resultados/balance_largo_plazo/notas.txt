@@ -1,0 +1,17 @@
+anios_bloques_A_B: 39
+anios_con_q_completo: 33
+anios_excluidos_por_q_incompleto: [1986, 1987, 1988, 1990, 1993, 2015]
+umbral_dias_validos: 0.95
+P_v25_mm: 1025.5057787878789
+P_v20_mm: 805.0915536363636
+q_mm: 713.2165130354991
+ETo_mm: 895.9941842424242
+derechos_consuntivos_superficiales_l_s_media_1981_2019: 21577.618890054186
+derechos_consuntivos_mm_anio_si_se_usaran_todo_el_anio: 140.71734907405818
+IAI_Q_camels_pct: 19.86006
+dam_index_camels: 1.0
+fraccion_glaciar_camels_pct: 7.182593
+BFI_camels_1979_2010: 0.8133871
+frac_nieve_cr2met_camels: 0.7091864
+omega_T2_balance: 1.0871
+omega_T2_productos: 1.3919

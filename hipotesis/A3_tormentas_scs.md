@@ -1,0 +1,22 @@
+# Hipótesis antes de las tormentas de diseño y SCS-CN (§4.2, módulo C) · Persona A (Mateo Arango)
+
+**Escrita por:** Mateo Arango **Fecha:** 12-dic-2026 **Sitio elegido:** tarea2
+
+---
+
+## Contexto (datos, no resultados)
+- IDF de la Tarea 2 (San Juan, Puerto Rico) y microcuenca urbana de la Tarea 2 en el mismo sitio: $A = 2.0607\text{ km}^2$, $CN(II) = 80.42$ (grupo C supuesto, 51 % construido), $t_c = 47.8\text{ min}$ (Kirpich; rango de fórmulas: 36.5 a 104.0 min).
+- Configuración aprobada: $\Delta t = 10\text{ min}$; $T_p = \Delta t/2 + 0.6\,t_c \approx 33.7\text{ min}$; tres tormentas: `T10_d1h_centrado`, `T100_d1h_centrado` y `T10_d6h_adelantado`, cada una en condiciones antecedentes I, II y III.
+
+## Predicciones
+1. **Efecto de la condición antecedente (II → III y II → I) y asimetría:**
+   - Al pasar de **II a III** ($CN$ sube de 80.42 a $\approx 90.4$, reduciendo $S$ de ~62 mm a ~27 mm y $I_a$ de ~12.4 mm a ~5.4 mm), $Q_p$ crecerá moderadamente, del orden de **+25 % a +45 %** (más marcado en la tormenta de menor lluvia `T10_d1h` y menor en `T100_d1h` donde $P$ ya supera ampliamente a $S$).
+   - Al pasar de **II a I** ($CN$ cae a $\approx 63.3$, elevando $S$ a ~147 mm y $I_a$ a ~29.5 mm), $Q_p$ disminuirá en una fracción mayor en valor relativo, del orden de **−45 % a −65 %** en la tormenta de 1 h y $T=10$ años.
+   - **Por qué no es simétrico:** La relación $S(CN) = 25400/CN - 254$ y las fórmulas de Chow et al. (1988) son fuertemente no lineales y acotadas superiormente en $CN = 100$. Partiendo de un $CN(II)$ alto (80.42), el salto de almacenamiento potencial hacia condición seca ($\Delta S \approx +85\text{ mm}$) es más del doble que la reducción hacia condición húmeda ($\Delta S \approx -35\text{ mm}$), y además el aumento de $I_a$ a ~29.5 mm absorbe una fracción crítica de los primeros bloques de lluvia.
+2. **De T10 a T100 (1 h centrada):** $Q_p$ crecerá **en mayor proporción que la precipitación total $P$**. Al aumentar $P$, la abstracción inicial $I_a$ ya queda satisfecha más temprano y la razón $P_e/P$ aumenta de forma no lineal con $(P - I_a)/(P - I_a + S)$; como además los bloques centrales son más intensos, la escorrentía efectiva se concentra con mayor eficiencia y eleva $Q_p$ más rápido que $P$.
+3. **Tormenta de 6 h adelantada frente a 1 h centrada (ambas $T=10$):** La tormenta de **6 h adelantada** generará un **volumen total ($P_e \cdot A$) claramente mayor** (porque la lámina acumulada de 6 h en la IDF supera holgadamente la de 1 h y amortiza mejor $I_a$), pero un **$Q_p$ similar o ligeramente menor** que la de 1 h centrada. Al estar el bloque máximo adelantado al 25 % de la duración (hora 1.5), parte de la lluvia intensa todavía se consume satisfaciendo $I_a$ y llenando $S$ antes de que la cuenca alcance su máxima tasa de conversión $dP_e/dP$, mientras que el resto de la lluvia se distribuye sobre un tiempo mayor que el tiempo base del hidrograma unitario ($T_b \approx 1.5\text{ h}$).
+4. **Sensibilidad a $t_c$ (104 min frente a 47.8 min):** Si $t_c$ sube de 47.8 a 104.0 min, $T_p$ se duplica (de 33.7 a 67.4 min). Para un pulso aislado $Q_p$ caería 50 % ($Q_p \propto 1/T_b$); al convolucionar una tormenta de 1 h (duración comparable a $T_p$), esperamos una reducción de $Q_p$ de aproximadamente **35 % a 45 %**, conservando exactamente el mismo volumen.
+5. **Por qué no se aplica a la cuenca completa del Maipo (4839 km²):** Porque SCS-CN e hidrograma triangular asumen lluvia líquida uniforme en toda la cuenca, ausencia de almacenamiento nival, respuesta lineal estacionaria y ausencia de tránsito hidráulico distribuido en red de drenaje. En los 4839 km² del Maipo las tormentas son fuertemente heterogéneas por orografía, 71 % cae como nieve, el flujo base y el deshielo dominan sobre el exceso superficial y el tránsito a lo largo de decenas de kilómetros de cauces andinos más el embalse El Yeso invalidan un hidrograma triangular de un solo parámetro $T_p$.
+
+## Por qué
+El método SCS-CN concentra todas las pérdidas en un umbral fijo $I_a = 0.2S$ y una retención acumulada asintótica $S$, lo que amplifica el efecto relativo de la humedad antecedente y del orden de los bloques de lluvia cuando $P$ no es mucho mayor que $S$. A su vez, el hidrograma unitario triangular escala la altura del pico inversamente con $T_p$, haciendo del tiempo de concentración la mayor fuente de incertidumbre en $Q_p$ para microcuencas urbanas.

@@ -1,43 +1,31 @@
 # Protocolo común de calibración y validación (§5.1) · Tarea 3 · G02
 #
-# ESTADO: PROPUESTA de la Persona C (Tomás Gómez), 2026-12-09. Falta que el equipo la confirme.
-#   Según §3B.1, el calentamiento, los bloques A y B y la clasificación de años los decide y
-#   justifica el equipo. Esta versión debe quedar en un commit ANTERIOR a la primera
-#   calibración con caudal observado.
+# ESTADO: APROBADO por Tomás Gómez, 12-dic-2026 (revisado por Mateo Arango y Bryan Salazar).
+#   Confirmado y registrado en commit ANTERIOR a la primera calibración con caudal observado (§3B.1, §3B.3).
 #
 # Evidencia (resultados/protocolo/anios_hidrologicos.csv y verificaciones_protocolo.txt):
 #   - P, T y ETo están completas del 1980-01-01 al 2020-04-30.
 #   - El caudal tiene 644 días faltantes, que no se rellenan. Los vacíos largos son:
 #       1987-11-04 a 1988-05-26 (205 d), dentro de A;
 #       2015-03-23 a 2015-12-12 (265 d), dentro de B.
-#   - Régimen nival: la P cae en mayo–agosto y el caudal máximo llega en diciembre–enero
-#     (deshielo).
+#   - Régimen nival: la P cae en mayo–agosto y el caudal máximo llega en diciembre–enero (deshielo).
 #
-# Decisiones propuestas
-#   1. Año hidrológico de abril a marzo. Es el de la DGA y el que usaron las Tareas 1 y 2 (tablas
-#      3.6 de la T1 y balance_anual de la T2). Junta la lluvia y la nieve del invierno con el
-#      deshielo que producen.
-#   2. Calentamiento del 1980-01-01 al 1981-03-31 (456 días ≥ 365). Arranca en verano, cuando el
-#      manto estacional es mínimo. Hay que probar que basta con estados iniciales contrastantes
-#      apenas exista M2. Si no basta, se usa la alternativa de abajo.
-#   3. Bloques:
-#        A = 1981/82–1999/00 (19 años);
-#        B = 2000/01–2019/20 (20 años).
-#      Tienen duración comparable y no se superponen. B contiene la megasequía (2010–), así que
-#      V1 prueba la transferencia de un periodo más húmedo a uno más seco (Klemeš, 1986) y V2 la
-#      inversa.
-#   4. Años húmedos y secos: terciles de la P anual (CR2MET v2.5) de los 39 años de A ∪ B, con 13
-#      años por tercil. El tercil medio se excluye de las métricas de V3 y V4, no de la
-#      simulación.
-#   5. ε del NSE logarítmico = q̄_obs/100 (días válidos de A ∪ B), común a todos los modelos y
-#      periodos, como en el laboratorio 9.
-#
-# Alternativa si 456 días de calentamiento no bastan (por ejemplo, si el reservorio lento
-# tiene τ de años):
-#   calentamiento 1980-01-01 a 1982-03-31;
-#   A = 1982/83–2000/01 (19 años);
-#   B = 2001/02–2019/20 (19 años);
-#   clasificación de años 1982–2019 (38 años, 12 + 14 + 12).
+# Decisiones aprobadas
+#   1. Año hidrológico de abril a marzo (convención DGA y Tareas 1 y 2): agrupa la acumulación
+#      nival invernal con el deshielo de primavera–verano que genera.
+#   2. Calentamiento del 1980-01-01 al 1981-03-31 (456 días ≥ 365) precedido por 3 ciclos de 1980
+#      (ciclos_previos: 3). Con 0 ciclos, resultados/calentamiento/calentamiento_resumen.csv muestra
+#      que M2, M4a y M4b fallan el criterio |Δq| < 0.01 mm/d en 24–28 % del espacio de parámetros
+#      (p95 de Δq = 0.11–0.15 mm/d), dominado por FC (Spearman 0.81 con Δq). Con 3 ciclos previos,
+#      M1 alcanza 100 % y M2/M4a/M4b alcanzan 99.3 % (p95 < 1e-4 mm/d) con solo ~7 % más de tiempo
+#      de cómputo; solo el extremo k2 = 0.001 (τ ≈ 1000 d) conserva memoria remanente (~0.09 mm/d),
+#      por lo que además se re-verifica la convergencia sobre las soluciones calibradas.
+#   3. Bloques: A = 1981/82–1999/00 (19 años, más húmedo: P = 1134 mm/año) y
+#      B = 2000/01–2019/20 (20 años, incluye la megasequía desde 2010: P = 950 mm/año).
+#      Duración comparable, sin superposición y exigente prueba de transferencia climática (Klemeš, 1986).
+#   4. Años húmedos y secos: terciles de P anual CR2MET v2.5 en los 39 años de A ∪ B (13 por tercil);
+#      el tercil medio se excluye de las métricas de V3 y V4, no de la simulación continua.
+#   5. ε del NSE logarítmico = 0.01 · q̄_obs de A ∪ B (0.01970 mm/d), común a modelos y periodos.
 
 anio_hidrologico:
   mes_inicio: 4                 # abril: el año 1981 va del 1981-04-01 al 1982-03-31
@@ -45,6 +33,9 @@ anio_hidrologico:
 calentamiento:
   inicio: "1980-01-01"
   fin: "1981-03-31"
+  # APROBADO (12-dic-2026): 3 ciclos previos de 1980 llevan la suficiencia de 72–76 % a 99.3 %
+  # en M2/M4a/M4b y 100 % en M1 con ~7 % de costo adicional, reduciendo la memoria inicial de SM.
+  ciclos_previos: 3
 
 bloques:
   A: {inicio: "1981-04-01", fin: "2000-03-31"}
