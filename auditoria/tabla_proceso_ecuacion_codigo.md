@@ -1,4 +1,4 @@
-# Tabla proceso–ecuación–código (§3A.5) · Tarea 3 · G02
+u# Tabla proceso–ecuación–código (§3A.5) · Tarea 3 · G02
 
 Relaciona cada proceso físico con su ecuación, la variable del programa, la función que la calcula
 y sus unidades. Paso Δt = 1 día; láminas en mm sobre el área que corresponda (cuenca o unidad).
