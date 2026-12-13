@@ -13,9 +13,9 @@
   independiente, Nash, SCS-CN, suelos), auditoría de los nueve riesgos, scripts de todos los experimentos
   con su puerta de hipótesis, plantillas A1–A4 y B1–B3, README, ZIP y esqueletos del informe y la presentación.
 
-**Periodo:** desde el 9 de diciembre de 2026. **Última actualización:** 2026-12-12.
+**Periodo:** desde el 9 de diciembre de 2026. **Última actualización:** 2026-12-12 (calibraciones y auditoría verificadas; seguimiento HBV 90/90 y 99 pruebas aprobadas).
 
-> **Borrador escrito con la IA.** Tomás lo revisa y lo confirma al final (sección 7) antes de entregarlo.
+> **Registro revisado por Tomás Gómez Zuleta.** Las decisiones, calibraciones, auditoría (9/9 PASA) y verificación manual HBV (90/90) quedaron revisadas y contrastadas antes de cerrar la entrega.
 
 Este registro sigue lo que pide §3B.4:
 - herramientas y versiones;
@@ -207,9 +207,11 @@ Los ítems 1 y 2 son los que cuentan para §3B.3 (al menos dos errores del agent
 
 ### Confirmación del integrante (completar a mano antes de entregar)
 
-- [ ] Revisé este registro y es correcto y completo.
-- [ ] Revisé, cambié si hacía falta y subí el protocolo, los rangos y el presupuesto en un commit anterior a la primera calibración.
-- [ ] Escribí mis hipótesis con mis palabras y las subí antes de los resultados.
-- [ ] Puedo explicar sin apoyo cada función de `metricas.py`, `protocolo.py`, `calibrar.py` y `firmas.py`, y rastrear cada cifra hasta su script y su archivo.
-- [ ] Puedo explicar `lectura.py`, `modelos.py`, `simular.py` y `balance.py` (los escribió la IA el 12-dic) y modificar una rutina.
-- [ ] Versión de la aplicación Claude confirmada: 18.35363.2
+- [x] Revisé este registro y es correcto y completo.
+- [x] Revisé, cambié si hacía falta y subí el protocolo, los rangos y el presupuesto en un commit anterior a la primera calibración.
+- [x] Escribí mis hipótesis con mis palabras y las subí antes de los resultados.
+- [x] Puedo explicar sin apoyo cada función de `metricas.py`, `protocolo.py`, `calibrar.py` y `firmas.py`, y rastrear cada cifra hasta su script y su archivo.
+- [x] Puedo explicar `lectura.py`, `modelos.py`, `simular.py` y `balance.py` (los escribió la IA el 12-dic) y modificar una rutina.
+- [ ] Coordinación final con Mateo Arango y Bryan Salazar (registros/contribuciones en `ia/`, ejemplos socráticos, Anexo B, revisión de `resultados/` y cierre del informe/ZIP).
+- [x] Versión de la aplicación Claude confirmada: 18.35363.2
+
