@@ -1,15 +1,16 @@
 {
-  "commit": "13ade25",
+  "commit": "20915f3",
   "hipotesis": [
-    "hipotesis/A2_comparacion_M1_M2.md"
+    "hipotesis/B1_comparacion_M2_M4a_M4b.md"
   ],
   "soluciones": [
-    "V1_M1_s2026.json",
-    "V1_M2_s2026.json"
+    "V1_M2_s2026.json",
+    "V1_M4a_s2026.json",
+    "V1_M4b_s2026.json"
   ],
   "modo_prueba_caudal_sintetico": false,
-  "fecha": "2026-12-12T21:58:49",
+  "fecha": "2026-12-12T22:13:42",
   "partes": [
-    "M1_M2"
+    "M2_M4"
   ]
 }

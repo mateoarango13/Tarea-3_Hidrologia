@@ -1,13 +1,13 @@
 {
-  "commit": "13ade25",
+  "commit": "20915f3",
   "hipotesis": [
-    "hipotesis/A4_analisis_profundo_M2.md"
+    "hipotesis/B2_analisis_profundo_M4b.md"
   ],
   "soluciones": [
-    "V1_M2_s2026.json"
+    "V1_M4b_s2026.json"
   ],
   "modo_prueba_caudal_sintetico": false,
-  "fecha": "2026-12-12T21:58:59",
+  "fecha": "2026-12-12T22:13:52",
   "episodios": {
     "creciente": [
       "2005-12-07",
