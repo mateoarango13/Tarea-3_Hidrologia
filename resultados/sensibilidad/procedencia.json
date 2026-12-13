@@ -1,0 +1,18 @@
+{
+  "commit": "5153fa4",
+  "hipotesis": [
+    "hipotesis/C2_sensibilidad_equifinalidad.md"
+  ],
+  "soluciones": [
+    "V1_M2_s2026.json",
+    "V1_M1_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-12T22:16:23",
+  "fecha_evento": "2016-04-16",
+  "ventana": [
+    "2016-04-06",
+    "2016-05-26"
+  ],
+  "entrada_liquida_dia_evento_mm": 43.12700453963838
+}

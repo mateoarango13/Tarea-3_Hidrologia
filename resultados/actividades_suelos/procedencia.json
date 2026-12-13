@@ -1,5 +1,5 @@
 {
-  "commit": "20915f3",
+  "commit": "5153fa4",
   "hipotesis": [
     "hipotesis/B3_actividades_suelos.md"
   ],
@@ -7,7 +7,7 @@
     "V1_M2_s2026.json"
   ],
   "modo_prueba_caudal_sintetico": false,
-  "fecha": "2026-12-12T22:13:39",
+  "fecha": "2026-12-12T22:17:19",
   "parametros_comunes": {
     "beta": 0.5000236347374867,
     "LP": 0.9999541953283377,

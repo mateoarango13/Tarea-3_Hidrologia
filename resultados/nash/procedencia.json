@@ -1,5 +1,5 @@
 {
-  "commit": "13ade25",
+  "commit": "5153fa4",
   "hipotesis": [
     "hipotesis/A1_transito_nash.md"
   ],
@@ -7,7 +7,7 @@
     "V1_M2_s2026.json"
   ],
   "modo_prueba_caudal_sintetico": false,
-  "fecha": "2026-12-12T21:58:47",
+  "fecha": "2026-12-12T22:16:46",
   "estimacion_eventos": {
     "tp_d": 1.0,
     "tm_d": 4.863856851076474,

@@ -1,5 +1,6 @@
 modelo,ET_simulada_mm_anio,P_modelo_mm_anio,q_simulado_mm_anio,ET[P − q con CR2MET v2.5 (oficial T3)],ET[P − q con CR2MET v2.0 (P de la Tarea 2)],"ET[ERA5-Land (ET real, Tarea 2)]","ET[GLEAM v4.3a (ET real, Tarea 2)]","ET[TerraClimate (ET real, Tarea 2)]","ET[MOD16A2GF (ET real, Tarea 2)]"
 M1,498.88,1039.61,550.08,312.29,91.88,279.03,310.49,325.38,330.42
+M2N,366.05,1039.71,690.13,312.29,91.88,279.03,310.49,325.38,330.42
 M2,366.05,1039.71,690.13,312.29,91.88,279.03,310.49,325.38,330.42
 M4a,330.71,1039.71,721.73,312.29,91.88,279.03,310.49,325.38,330.42
 M4b,331.26,1039.71,721.22,312.29,91.88,279.03,310.49,325.38,330.42

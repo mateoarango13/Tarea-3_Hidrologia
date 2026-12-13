@@ -2,11 +2,11 @@
 
 > La llena el EQUIPO a mano (§3A.5). Después: `python auditoria/seguimiento_hbv.py --verificar`.
 
-Parámetros (conjunto ilustrativo (todavía no existe V1_M2)):
+Parámetros (V1_M2_s2026.json):
 
 | FC | beta | LP | PERC | k1 | k2 | TT | CFMAX |
 |---|---|---|---|---|---|---|---|
-| 250 | 2 | 0.7 | 2 | 0.2 | 0.02 | 0 | 4 |
+| 794.06 | 0.500024 | 0.999954 | 4.79879 | 0.0484776 | 0.0204502 | 1.77772 | 3.70877 |
 
 ETp del modelo = fETp·ETo con fETp = 1.0. Pesos de área wᵢ = U1 0.10714, U2 0.29105, U3 0.23734, U4 0.19895, U5 0.16552.
 
@@ -14,7 +14,7 @@ ETp del modelo = fETp·ETo con fETp = 1.0. Pesos de área wᵢ = U1 0.10714, U2 
 
 | SWE_U1 | SWE_U2 | SWE_U3 | SWE_U4 | SWE_U5 | SM | U | L |
 |---|---|---|---|---|---|---|---|
-| 0.0000 | 0.0000 | 87.8314 | 101.4892 | 106.6465 | 121.0926 | 0.4231 | 23.8064 |
+| 0.0000 | 74.1534 | 114.2769 | 124.9854 | 1982.3627 | 339.3399 | 0.0000 | 82.7133 |
 
 ## Forzantes
 

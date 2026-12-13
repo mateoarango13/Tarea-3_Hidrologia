@@ -1,5 +1,5 @@
 {
-  "commit": "20915f3",
+  "commit": "5153fa4",
   "hipotesis": [
     "hipotesis/B1_comparacion_M2_M4a_M4b.md"
   ],
@@ -9,7 +9,7 @@
     "V1_M4b_s2026.json"
   ],
   "modo_prueba_caudal_sintetico": false,
-  "fecha": "2026-12-12T22:13:42",
+  "fecha": "2026-12-12T22:17:04",
   "partes": [
     "M2_M4"
   ]
