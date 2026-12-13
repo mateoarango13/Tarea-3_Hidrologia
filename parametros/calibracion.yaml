@@ -1,8 +1,11 @@
 # Presupuesto, semillas y lista de calibraciones (§5) y muestreo de equifinalidad (§6.3) · Tarea 3 · G02
 #
-# ESTADO: PROPUESTA de la Persona C (Tomás Gómez), 2026-12-09. Igual que rangos.yaml, debe quedar
-# en un commit ANTERIOR a la primera calibración con caudal observado (§3B.3).
-# Lo lee codigo/calibrar.py (leer_configuracion).
+# ESTADO: APROBADO por Tomás Gómez, 12-dic-2026 (confirmado con Mateo Arango y Bryan Salazar).
+#   Registrado en commit ANTERIOR a la primera calibración con caudal observado (§3B.3).
+#   Presupuesto verificado: evolución diferencial best1bin con popsize=15 y maxiter=150 (≤ 18 120
+#   evaluaciones para 8 parámetros), vectorizada por lotes en codigo/simular.py (~10 min para
+#   las 8 calibraciones + 2 semillas de robustez). Se fija polish=false para que la solución
+#   reproducible corresponda estrictamente a DE y se reportan todas las semillas corridas.
 
 evolucion_diferencial:          # scipy.optimize.differential_evolution (SciPy 1.17.0)
   estrategia: best1bin
@@ -19,7 +22,7 @@ semillas:
   principal: 2026               # todas las calibraciones de referencia
   robustez_V1_M2: [2027, 2028]  # V1 de M2 se repite con otras dos semillas; se reportan las tres
 
-bloques_parametros:             # qué bloques de rangos.yaml calibra cada modelo · POR CONFIRMAR con A y B
+bloques_parametros:             # confirmados contra codigo/modelos.py y codigo/simular.py
   M1: [M1]                      # reservorio lineal sin nieve (decisión D2: nieve solo en HBV)
   M2: [M2, nieve]
   M4a: [M2, nieve]              # los mismos parámetros que M2, compartidos por las 5 unidades

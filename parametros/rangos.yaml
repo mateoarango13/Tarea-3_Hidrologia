@@ -1,49 +1,43 @@
 # Rangos de parámetros para calibración, sensibilidad y equifinalidad · Tarea 3 · G02
 #
-# ESTADO: PROPUESTA de la Persona C (Tomás Gómez), 2026-12-09, para discutir con el equipo.
-#   - La auditoría (§3B.3, «rangos o semillas elegidos a conveniencia») exige fijar estos rangos
-#     en un commit ANTERIOR a la primera calibración con caudal observado. Después no se tocan
-#     sin dejar registro en el historial.
-#   - La justificación física de cada rango le toca al equipo (§3B.1). Aquí están los rangos que
-#     sugiere el enunciado (§3.1 y §3.2) y lo que falta definir.
-#   - Los nombres deben ser los mismos que use codigo/modelos.py (persona A). Los bloques
-#     marcados «POR CONFIRMAR» dependen de cómo A y B implementen la nieve, Nash y M4b.
+# ESTADO: APROBADO por Tomás Gómez, 12-dic-2026 (confirmado con Mateo Arango y Bryan Salazar).
+#   Fijados en un commit ANTERIOR a la primera calibración con caudal observado (§3B.1, §3B.3).
+#   Nombres verificados contra codigo/modelos.py, codigo/nash.py y codigo/simular.py.
 #
-# Formato: parametro: [mínimo, máximo]   # unidad · fuente del rango
+# Formato: parametro: [mínimo, máximo]   # unidad · justificación física y fuente
 # Restricciones: [menor, mayor] significa menor < mayor.
 
 M1:
   parametros:
-    Sc: [10.0, 1000.0]     # mm · §3.1, umbral de almacenamiento para ET potencial
-    k: [0.001, 0.99]       # 1/d · §3.1, fracción diaria de descarga
+    Sc: [10.0, 1000.0]     # mm · §3.1; abarca desde suelos someros de alta montaña hasta una lámina equivalente a la P anual media (1026 mm/año) que controla el inicio de restricción de ET
+    k: [0.001, 0.99]       # 1/d · §3.1; cubre tiempos de vaciado τ = -1/ln(1-k) de 0.2 d a ~1000 d, englobando la recesión invernal observada (τ ≈ 56 d, k ≈ 0.018 1/d)
 
 M2:
   parametros:
-    FC: [20.0, 800.0]      # mm · §3.2, capacidad conceptual del suelo
-    beta: [0.5, 6.0]       # – · §3.2, no linealidad de la recarga
-    LP: [0.1, 1.0]         # – · §3.2, umbral relativo de ET
-    PERC: [0.0, 10.0]      # mm/d · §3.2, percolación máxima
-    k1: [0.01, 0.99]       # 1/d · §3.2, descarga rápida
-    k2: [0.001, 0.3]       # 1/d · §3.2, descarga lenta
+    FC: [20.0, 800.0]      # mm · §3.2; engloba la AWC física de HiHydroSoil (166–181 mm en 0–1 m a pF 2.5; 266–288 mm a pF 2.0; 535–575 mm en 0–2 m) con margen conceptual para zonas rocosas o almacenamiento radicular/subsuperficial efectivo
+    beta: [0.5, 6.0]       # – · §3.2; desde partición sublineal (respuesta rápida incluso en suelos secos) hasta fuerte no linealidad donde la recarga se concentra cerca de la saturación
+    LP: [0.1, 1.0]         # – · §3.2; umbral relativo de SM/FC para alcanzar ETp; ≤ 1 por definición física y ≥ 0.1 para evitar ET potencial con el suelo casi agotado
+    PERC: [0.0, 10.0]      # mm/d · §3.2; tasa conceptual máxima U→L; contiene el flujo base medio observado (~1.55 mm/d con BFI ≈ 0.78) y picos de recarga durante deshielo primaveral sin equipararse a Ks
+    k1: [0.01, 0.99]       # 1/d · §3.2; descarga rápida (τ1 entre 0.2 d y 100 d), abarca tormentas invernales y descensos de deshielo (τ ≈ 28 d en oct–mar)
+    k2: [0.001, 0.3]       # 1/d · §3.2; descarga lenta (τ2 entre 2.8 d y 1000 d), centrada alrededor de la recesión invernal observada (τ ≈ 56 d, k2 ≈ 0.018 1/d)
   restricciones:
-    - [k2, k1]             # k2 < k1 (§3.2)
+    - [k2, k1]             # k2 < k1 (§3.2): garantiza separación de escalas entre respuesta rápida y flujo base
 
-nieve:                     # POR CONFIRMAR con A: grado-día por unidad de elevación (decisión D2)
+nieve:                     # Rutina grado-día por bandas de elevación implementada en codigo/modelos.py (decisión D2)
   parametros:
-    TT: [-2.0, 3.0]        # °C · umbral lluvia/nieve y de fusión (rango habitual de HBV; Seibert y Vis, 2012)
-    CFMAX: [1.0, 10.0]     # mm/(°C·d) · factor grado-día
-  # Opcional, a discutir: SFCF [0.5, 1.5], corrección de nevadas. Ojo: puede «inventar» la P de
-  # alta montaña que CR2MET no ve (C = 0.70 con v2.5 y 0.90 con v2.0).
+    TT: [-2.0, 3.0]        # °C · Seibert y Vis (2012); umbral lluvia/nieve y fusión centrado en 0 °C con margen para ciclo diurno de T y gradientes dentro de cada banda altitudinal
+    CFMAX: [1.0, 10.0]     # mm/(°C·d) · Seibert y Vis (2012); rango típico de nieve andina desde invierno sombreado hasta alta radiación en primavera–verano
+  # SFCF se excluye intencionalmente para no compensar artificialmente sesgos de P en alta cordillera (balance CR2MET v2.5 ya cierra con C = 0.70 y P - q = 312 mm/año).
 
-ETp:                       # multiplicador calibrable opcional de la ETp (§2); cuenta como un parámetro más
+ETp:                       # multiplicador calibrable opcional de la ETp (§2); NO calibrado en la configuración de referencia (fETp = 1.0)
   parametros:
-    fETp: [0.5, 1.5]       # – · ETp del modelo = fETp · ETo FAO-56 (Tarea 2)
+    fETp: [0.5, 1.5]       # – · ETp del modelo = fETp · ETo FAO-56 (Tarea 2); reservado solo para diagnóstico, se fija en 1 para contener equifinalidad
 
-Nash:                      # POR CONFIRMAR con A (§4.1): se estiman aparte, con HBV fijo
-  parametros:              # nombres con sufijo _nash para no confundirlos con k de M1 (12-dic)
-    n_nash: [1.0, 10.0]    # número de reservorios
-    k_nash: [0.1, 10.0]    # d · constante de cada reservorio
+Nash:                      # Tránsito gamma de q_r (§4.1), calibrado en bloque A con HBV fijo
+  parametros:              # nombres con sufijo _nash para no confundirlos con k de M1
+    n_nash: [1.0, 10.0]    # – · número de reservorios en cascada (desde un único reservorio exponencial hasta traslación pronunciada en 4839 km²)
+    k_nash: [0.1, 10.0]    # d · tiempo de residencia de cada reservorio a paso diario (cubre tiempos de viaje desde horas hasta varios días)
 
-M4b:                       # POR CONFIRMAR con B: FC_i = λ·AWC_i (§3.4)
+M4b:                       # HBV semidistribuido heterogéneo (§3.4): FC_i = λ·AWC_i (AWC 0–1 m a pF 2.0 entre 266 y 288 mm)
   parametros:
-    lambda: [0.1, 3.0]     # – · factor global (λ absorbe profundidad efectiva y escala)
+    lambda: [0.1, 3.0]     # – · factor conceptual global; produce FC_i entre ~27 y ~864 mm (coherente con el rango de FC en M2) absorbiendo profundidad efectiva y cambio de escala
