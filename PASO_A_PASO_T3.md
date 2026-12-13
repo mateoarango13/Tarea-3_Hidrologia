@@ -40,7 +40,7 @@ Para regenerar los anexos del informe hace falta pandoc; en el Mac de Tomás vie
 
 ## Paso 1 · Decisiones de Tomás (bloquean secciones del informe)
 
-### 1a. Equifinalidad: qué hacer con 0 conjuntos aceptables (§6.3) · actualizado el 13-dic
+### 1a. Equifinalidad: qué hacer con 0 conjuntos aceptables (§6.3) · **decidido el 13-dic: opción (b)**
 
 **Datos** (`resultados/equifinalidad/aceptables_segun_delta.csv`):
 - Con δ = 0.05 no hubo aceptables entre 42 804 conjuntos válidos de 50 000.
@@ -53,9 +53,10 @@ Para regenerar los anexos del informe hace falta pandoc; en el Mac de Tomás vie
 | (a) Solo explicar la limitación | Sin envolventes ni correlaciones. El texto explica por qué el óptimo es casi único dentro de los rangos y qué significa para la incertidumbre. |
 | (b) Explicar la limitación y añadir un análisis complementario con δ = 0.20 | δ = 0.20 es el menor valor de la tabla con al menos 20 conjuntos (37, umbral NSE_A ≥ 0.619). Se declara que se eligió **después** de ver la muestra. El análisis principal no cambia. |
 
-Recomendación: **(b), que incluye la (a)**. La decisión y su justificación son de Tomás (§3B.1).
+**Decisión de Tomás (13-dic, 8 a. m.): opción (b)**, que incluye la (a). La IA la había recomendado; la
+decisión y su justificación son de Tomás (§3B.1), y la justificación va con sus palabras en el recuadro de la 3.6.
 
-**Ya está hecho (13-dic)**, para cualquiera de las dos opciones:
+**Ya está hecho (13-dic)**:
 - La corrida con δ = 0.20 (`resultados/equifinalidad/delta_0.20/`, `figuras/equifinalidad/delta_0.20/`).
 - El diagnóstico `codigo/experimentos/perfiles_equifinalidad.py` (`resultados/equifinalidad/perfiles/`,
   `figuras/equifinalidad/perfiles_nse_optimo.png`): mueve cada parámetro por todo su rango con los demás en
@@ -63,13 +64,18 @@ Recomendación: **(b), que incluye la (a)**. La decisión y su justificación so
 - En la sección 3.6 del informe: un párrafo factual, la Figura de perfiles, la Tabla de restricción de
   parámetros, la Figura de envolventes, la Tabla de estados internos y la Tabla de contraste de C2.
   Los dos pasos nuevos también están en `codigo/correr_todo.py`.
+- La figura de puntos de la sección 3.6 (`fig:equi`) muestra ahora los dos umbrales, resalta los 37
+  conjuntos y marca el óptimo de V1 (`figuras/equifinalidad/puntos_nse_dos_umbrales.png`, la dibuja
+  `perfiles_equifinalidad.py`). La anterior no resaltaba ningún conjunto.
+- La fila 3 de la tabla de contraste de C2 lista todas las parejas con |ρ| > 0.32. Antes faltaba
+  k₂–CFMAX (−0.41).
 
 **Falta (Tomás):**
-1. Decidir (a) o (b). Si es (a), borre de la sección 3.6 las frases, la figura y las tablas de δ = 0.20
-   (`fig:envolventes`, `tab:estados_aceptables` y las filas 2 a 4 de `tab:contraste_C2e`), y el paso
-   `equi_delta020` de `codigo/correr_todo.py`.
-2. Escribir el recuadro naranja de la sección 3.6: la limitación con sus palabras, qué se puede concluir con
-   δ = 0.20 y el veredicto de cada fila de la tabla de contraste.
+Escribir el recuadro naranja de la sección 3.6 (`informe/informe.tex`, el `\pendiente` antes de
+«Hidrogramas unitarios»), con sus palabras:
+1. La limitación: por qué una muestra uniforme de 50 000 no tocó la región aceptable con δ = 0.05.
+2. Por qué eligió (b) y qué se puede y qué no se puede concluir con δ = 0.20.
+3. El veredicto y el porqué de cada fila de la tabla de contraste de C2.
 
 ### 1b. «Un error o hipótesis que corregimos» (§3A.5) (equipo)
 
@@ -185,7 +191,7 @@ escribir el contraste. El cuerpo llega a la página 29: quedan unas 6 páginas a
 | 3.3 Análisis profundo | Mateo (M2) y Bryan (M4b) | Preguntas de §6.0 por episodio; separar lo simulado, lo inferido y lo observado | A4, B2 |
 | 3.4 Firmas | Tomás | Firmas simuladas frente a observadas; BFI frente a q_b/q | — |
 | 3.5 Sensibilidad | Tomás | Contraste con C2; estacionalidad; comparación con M1 | C2 |
-| 3.6 Equifinalidad | Tomás | Según la decisión del Paso 1a; declarar F6 | C2 |
+| 3.6 Equifinalidad | Tomás | Opción (b) del Paso 1a: limitación, alcance de δ = 0.20 y veredictos (F6 ya declarado) | C2 |
 | 3.7 Nash y tormentas | Mateo | Contraste con A1 y A3; redundancia de U y Nash; límites de SCS-CN | A1, A3 |
 | 3.8 Comparación de modelos | Mateo (M1–M2) y Bryan (M2–M4) | Preguntas de §6.4, con costo y balance; declarar F5 | A2, B1 |
 | 3.9 Módulo B | Bryan | Contraste con B3 | B3 |
@@ -282,7 +288,7 @@ La sustentación es una sesión cerrada y sin IA (§3B.5). Cada uno debe poder:
 | 6 | Auditoría del agente completa | 9/9; firmar y repetir sobre el commit final |
 | 7 | Calibraciones V1–V4 y validación | Hecho |
 | 8 | Hidrogramas unitarios y eventos | Hecho |
-| 9 | Firmas, sensibilidad y equifinalidad | Hecho; equifinalidad según el Paso 1a |
+| 9 | Firmas, sensibilidad y equifinalidad | Hecho; equifinalidad con la opción (b) del Paso 1a |
 | 10 | Análisis profundo de M2 y de otra configuración (tres episodios) | Hecho (M2 y M4b) |
 | 11 | Declaración de IA e historial de Git | **Faltan Mateo y Bryan y la tabla de commits** |
 | 12 | Cuaderno de predicciones exportado y anexado | **Falta (los tres)** |

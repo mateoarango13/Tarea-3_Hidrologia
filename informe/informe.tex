@@ -239,14 +239,17 @@ convexo. Comparación con M1 (\texttt{figuras/sensibilidad/sensibilidad\_M1.png}
 
 \subsection{Equifinalidad}
 \tabla{equifinalidad}
-\figura{equifinalidad/puntos_nse_parametros.png}{NSE en A de cada conjunto de la muestra LHS frente a cada parámetro de M2; la línea marca el umbral del protocolo.}{fig:equi}
 Con el criterio del protocolo (\(\delta = 0.05\)) no hubo conjuntos aceptables ni con 5000 ni con 50\,000 muestras
-(Tabla~\ref{tab:equifinalidad}): el mejor conjunto de la muestra llegó a un NSE en A de 0.760 y el umbral era 0.769.
+(Tabla~\ref{tab:equifinalidad} y Figura~\ref{fig:equi}): el mejor conjunto de la muestra llegó a un NSE en A de 0.760 y el umbral era 0.769.
 Para ver por qué, la Figura~\ref{fig:perfiles_nse} recorre el rango completo de cada parámetro con los otros siete en el
 óptimo de V1, y la Tabla~\ref{tab:restriccion} resume cuánto del rango queda sobre el umbral. Como análisis
 complementario, elegido después de ver la muestra y no previsto en el protocolo, se repitió el filtro con
 \(\delta = 0.20\) (NSE en A \(\ge 0.619\)): quedan 37 conjuntos, que dan las envolventes de la
 Figura~\ref{fig:envolventes} y los estados internos de la Tabla~\ref{tab:estados_aceptables}.
+\figura{equifinalidad/puntos_nse_dos_umbrales.png}{NSE en A de cada conjunto válido de la muestra LHS frente a cada
+parámetro de M2. La línea discontinua es el umbral del protocolo (\(\delta = 0.05\)), al que no llega ningún conjunto; la
+punteada es el de \(\delta = 0.20\), elegido después de ver la muestra, y en azul están los 37 conjuntos que lo superan. El
+punto negro es el óptimo de V1. El eje empieza en 0: el 86\,\% de la muestra tiene NSE en A negativo y no se ve.}{fig:equi}
 \figura{equifinalidad/perfiles_nse_optimo.png}{Perfiles del NSE en A alrededor del óptimo de M2 · V1: cada panel recorre
 todo el rango de un parámetro con los otros siete fijos. Las líneas horizontales son los umbrales con \(\delta = 0.05\)
 (protocolo) y \(\delta = 0.20\) (complementario). Diagnóstico agregado después de ver la muestra.}{fig:perfiles_nse}

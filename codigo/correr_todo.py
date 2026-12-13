@@ -41,7 +41,7 @@ PASOS = [
     ("equi_delta020", ["codigo/experimentos/equifinalidad.py", "--n", "50000", "--delta", "0.20"],
      "análisis complementario con δ = 0.20, elegido después de ver la muestra (§6.3)", "C2"),
     ("perfiles", ["codigo/experimentos/perfiles_equifinalidad.py"],
-     "diagnóstico: perfiles del NSE y estados internos de los aceptables (§6.3)", "C2"),
+     "diagnóstico: perfiles del NSE, estados internos de los aceptables y figura de puntos con dos umbrales (§6.3)", "C2"),
     ("nash", ["codigo/experimentos/transito_nash.py"], "M2 con y sin tránsito de Nash (§4.1)", "A1"),
     ("M1_M2", ["codigo/experimentos/comparaciones.py", "--parte", "M1_M2"], "comparación M1–M2 (§6.4)", "A2"),
     ("tormentas", ["codigo/experimentos/tormentas_scs.py"], "tormentas SCS-CN (§4.2, módulo C)", "A3"),

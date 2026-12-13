@@ -22,6 +22,8 @@ Uso: python codigo/experimentos/perfiles_equifinalidad.py
 Salidas: resultados/equifinalidad/perfiles/{perfiles_nse_optimo,perfiles_resumen,perfiles_extra}.csv
          resultados/equifinalidad/perfiles/estados_aceptables_delta_0.20{,_resumen}.csv (si hay δ = 0.20)
          figuras/equifinalidad/perfiles_nse_optimo.png
+         figuras/equifinalidad/puntos_nse_dos_umbrales.png (puntos de la muestra LHS con los umbrales de
+         δ = 0.05 y δ = 0.20 y el óptimo de V1; es la figura de puntos que usa el informe)
 """
 from __future__ import annotations
 
@@ -79,6 +81,45 @@ def figura(perf: pd.DataFrame, res: pd.DataFrame, opt: dict, nse_opt: float, rut
     fig.legend(manijas, textos, loc="lower center", ncols=4, bbox_to_anchor=(0.5, -0.02))
     fig.suptitle("Perfiles del NSE en A alrededor del óptimo de M2 · V1: cada panel mueve un parámetro y fija los demás",
                  fontsize=10.5, fontweight="bold", color=TINTA)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.savefig(ruta)
+    plt.close(fig)
+
+
+def figura_dos_umbrales(t: pd.DataFrame, rangos: dict, opt: dict, nse_opt: float, ruta: Path) -> None:
+    """Puntos NSE en A frente a cada parámetro de la muestra LHS, con los umbrales de δ = 0.05 y δ = 0.20.
+
+    Resalta los conjuntos sobre el umbral de δ = 0.20 y marca el óptimo de V1. El eje vertical empieza
+    en 0 para que se vea la parte alta de la nube, que es la que decide qué conjuntos son aceptables.
+    """
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    aplicar_estilo()
+    nombres = list(rangos)
+    u05, u20 = nse_opt - 0.05, nse_opt - 0.20
+    sobre = t["NSE_A"] >= u20
+    fig, ejes = plt.subplots(2, (len(nombres) + 1) // 2, figsize=(12, 5.8), sharey=True)
+    for ax, p in zip(ejes.ravel(), nombres):
+        ax.plot(t.loc[~sobre, p], t.loc[~sobre, "NSE_A"], ".", ms=2.5, color=EJE)
+        ax.plot(t.loc[sobre, p], t.loc[sobre, "NSE_A"], "o", ms=4, color=SERIE[0], mec="white", mew=0.4)
+        ax.axhline(u05, color=SERIE[1], lw=1.1, ls="--")
+        ax.axhline(u20, color=TINTA_2, lw=1.1, ls=":")
+        ax.plot([opt[p]], [nse_opt], "o", ms=6, color=TINTA, mec="white", mew=1.2)
+        lo, hi = rangos[p]
+        ax.set_xlim(lo - 0.03 * (hi - lo), hi + 0.03 * (hi - lo))
+        ax.set_xlabel(ETIQUETAS.get(p, p))
+    for ax in ejes[:, 0]:
+        ax.set_ylabel("NSE en A (calibración)")
+    ejes[0, 0].set_ylim(0.0, nse_opt + 0.05)
+    manijas = [Line2D([], [], ls="", marker=".", ms=6, color=EJE, label="Muestra LHS"),
+               Line2D([], [], ls="", marker="o", ms=5, color=SERIE[0], label=f"NSE en A ≥ {u20:.3f} ({int(sobre.sum())} conjuntos)"),
+               Line2D([], [], ls="", marker="o", ms=6, color=TINTA, mec="white", label=f"Óptimo de V1 ({nse_opt:.3f})"),
+               Line2D([], [], color=SERIE[1], lw=1.1, ls="--", label=f"Umbral con δ = 0.05 ({u05:.3f})"),
+               Line2D([], [], color=TINTA_2, lw=1.1, ls=":", label=f"Umbral con δ = 0.20 ({u20:.3f})")]
+    fig.legend(handles=manijas, loc="lower center", ncols=5, bbox_to_anchor=(0.5, -0.02))
+    fig.suptitle(f"Equifinalidad de M2: {int((t['NSE_A'] >= u05).sum())} conjuntos sobre el umbral del protocolo y "
+                 f"{int(sobre.sum())} sobre el de δ = 0.20, de {len(t):,} válidos".replace(",", " "), fontsize=10.5,
+                 fontweight="bold", color=TINTA)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(ruta)
     plt.close(fig)
@@ -145,7 +186,8 @@ def main() -> int:
     perf = pd.DataFrame(filas)
 
     lhs = Path(res_dir.parent / "muestra_lhs_metricas.csv")
-    mejores = pd.read_csv(lhs).nlargest(N_MEJORES, "NSE_A") if lhs.exists() else None
+    muestra_lhs = pd.read_csv(lhs) if lhs.exists() else None
+    mejores = muestra_lhs.nlargest(N_MEJORES, "NSE_A") if muestra_lhs is not None else None
     resumen = []
     for p in nombres:
         lo, hi = rangos[p]
@@ -165,11 +207,14 @@ def main() -> int:
         extra[f"aceptables_esperados_en_50000_delta_{delta:.2f}"] = 50000 * prod
     if mejores is not None:
         extra[f"NSE_A_de_los_{N_MEJORES}_mejores_LHS"] = f"{mejores['NSE_A'].min():.3f} a {mejores['NSE_A'].max():.3f}"
+        extra["fraccion_muestra_LHS_con_NSE_A_negativo"] = float((muestra_lhs["NSE_A"] < 0).mean())
 
     perf.to_csv(res_dir / "perfiles_nse_optimo.csv", index=False, float_format="%.5g")
     res.to_csv(res_dir / "perfiles_resumen.csv", float_format="%.4g")
     pd.Series(extra).to_csv(res_dir / "perfiles_extra.csv", header=["valor"])
     figura(perf, res, opt, nse_opt, fig_dir / "perfiles_nse_optimo.png")
+    if muestra_lhs is not None:
+        figura_dos_umbrales(muestra_lhs, rangos, opt, nse_opt, fig_dir / "puntos_nse_dos_umbrales.png")
     entrada = estados_aceptables(sim, nombres, opt, mval, res_dir.parent / "delta_0.20", res_dir)
     if entrada:
         extra["aceptables_releidos_de"] = entrada

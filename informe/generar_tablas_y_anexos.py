@@ -571,13 +571,28 @@ def t_contraste_C2_equifinalidad():
                       f"Perfiles, \\% del rango sobre el umbral con $\\delta = 0.05$: {txt1}. Los 37 conjuntos con "
                       f"$\\delta = 0.20$, \\% del rango que abarcan: {txt2}"])
     if (dd / "correlaciones_spearman_aceptables.csv").exists():
+        from scipy.stats import t as t_student
         rho = pd.read_csv(dd / "correlaciones_spearman_aceptables.csv", index_col=0)
-        pares = [("FC", "LP"), ("TT", "CFMAX"), ("PERC", "k1"), ("PERC", "k2"), ("k1", "k2"), ("beta", "LP"), ("k1", "CFMAX")]
-        txt = "; ".join(f"{NOMBRE_PAR[x]}--{NOMBRE_PAR[y]} {num(rho.loc[x, y], 2)}" for x, y in pares)
+        n_ac = int(pd.read_csv(dd / "distribucion_parametros_aceptables.csv", index_col=0)["count"].iloc[0])
+        t_c = float(t_student.ppf(0.975, n_ac - 2))
+        r_crit = t_c / np.sqrt(t_c ** 2 + n_ac - 2)
+        nom = list(rho.index)
+        n_pares = len(nom) * (len(nom) - 1) // 2
+        previstos = [("FC", "LP"), ("TT", "CFMAX"), ("PERC", "k1"), ("PERC", "k2"), ("k1", "k2")]
+        otros = [(x, y) for i, x in enumerate(nom) for y in nom[i + 1:]
+                 if abs(rho.loc[x, y]) > r_crit and (x, y) not in previstos and (y, x) not in previstos]
+        par = lambda x, y: f"{NOMBRE_PAR[x]}--{NOMBRE_PAR[y]} {num(rho.loc[x, y], 2)}"  # noqa: E731
+        txt = "; ".join(par(x, y) for x, y in previstos)
+        txt_otros = "; ".join(par(x, y) for x, y in otros) or "ninguna"
+        muestra = pd.read_csv(RES / "equifinalidad" / "muestra_lhs_metricas.csv", usecols=["k1", "k2"])
+        rho_k = float(muestra.corr(method="spearman").loc["k1", "k2"])
         filas.append(["3", "Correlación negativa FC--LP (o positiva según el régimen); positiva TT--CFMAX; compensación entre "
                            "PERC, $k_1$ y $k_2$",
-                      f"Spearman entre los 37 conjuntos con $\\delta = 0.20$: {txt}. Con $n = 37$, $|\\rho| > 0.32$ difiere de "
-                      "cero al 5\\,\\%; en toda la muestra válida $\\rho(k_1, k_2) = 0.16$ solo por la restricción $k_2 < k_1$"])
+                      f"Spearman entre los {n_ac} conjuntos con $\\delta = 0.20$ (con $n = {n_ac}$, $|\\rho| > {num(r_crit, 2)}$ "
+                      f"difiere de cero al 5\\,\\%). Parejas previstas: {txt}. Las demás con $|\\rho| > {num(r_crit, 2)}$: "
+                      f"{txt_otros}. Sin ninguna relación real, de las {n_pares} parejas saldrían unas {num(0.05 * n_pares, 1)} "
+                      f"así por azar. En toda la muestra válida, $\\rho(k_1, k_2) = {num(rho_k, 2)}$ solo por la restricción "
+                      "$k_2 < k_1$"])
     if est_ruta.exists():
         e = pd.read_csv(est_ruta, index_col=0)
         txt = "; ".join(f"{nom} {num(e.loc[k, 'maximo_sobre_minimo'], 2 if e.loc[k, 'maximo_sobre_minimo'] < 10 else 1)}" for k, nom in

@@ -97,7 +97,7 @@ Notas de reproducibilidad:
 - `equifinalidad.py --n 50000` es la corrida entregada. `correr_todo.py` ya pasa ese valor; el valor por defecto es 5000.
 - `equifinalidad.py --delta <δ>` hace un análisis complementario con otro umbral y lo escribe aparte, en `resultados/equifinalidad/delta_<δ>/`.
 - `aceptables_segun_delta.csv` dice cuántos conjuntos serían aceptables con cada δ, de 0.05 a 0.30.
-- `perfiles_equifinalidad.py` mueve cada parámetro de M2 por todo su rango con los demás en el óptimo de V1 (diagnóstico de por qué no hubo aceptables con δ = 0.05). Si existe `delta_0.20/`, también resume los estados internos (ET, SM, L, SWE) de esos aceptables. Escribe en `resultados/equifinalidad/perfiles/`.
+- `perfiles_equifinalidad.py` mueve cada parámetro de M2 por todo su rango con los demás en el óptimo de V1 (diagnóstico de por qué no hubo aceptables con δ = 0.05). Si existe `delta_0.20/`, también resume los estados internos (ET, SM, L, SWE) de esos aceptables. Escribe en `resultados/equifinalidad/perfiles/`. Dibuja además la figura de puntos que usa el informe (`figuras/equifinalidad/puntos_nse_dos_umbrales.png`), con los umbrales de δ = 0.05 y δ = 0.20 y el óptimo de V1.
 - Cuando dos integrantes escriben en el mismo CSV (`analisis_profundo.py` con M2 y M4b; `comparaciones.py` con M1_M2 y M2_M4), cada corrida reemplaza solo sus filas.
 
 | Semilla | Uso |

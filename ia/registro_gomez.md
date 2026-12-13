@@ -79,6 +79,7 @@ Instrucción del 12-dic, en resumen:
 | Revisión del repositorio y de la base de datos de los compañeros | Revisión de la auditoría (cruzada entre los tres; la coordina Bryan desde el reparto del commit `6ec6e23`). |
 | 12-dic: modelos, simulador, balance, Nash, SCS-CN, suelos y auditoría, porque nadie había subido código de modelos | Seguimiento manual de dos días de HBV (§3A.5). La IA dejó la hoja y un verificador, no los valores. |
 | 12-dic: scripts de los experimentos, probados solo con caudal **sintético** | Las parametrizaciones de la actividad 4 y el sitio de las tormentas SCS-CN: quedaron como propuesta en `parametros/` para Bryan y Mateo |
+| 13-dic: comparar las dos salidas posibles para la equifinalidad (solo explicar la limitación, o además δ = 0.20) y recomendar una | La decisión: elegí la opción (b), que la IA había recomendado, y la justifico con mis palabras en la sección 3.6 |
 
 **Lo que la IA no hizo, a propósito:**
 - No escribió ninguna predicción en `hipotesis/`.
@@ -128,7 +129,7 @@ Instrucción del 12-dic, en resumen:
 | 12-dic (noche) | Corrección de código | Fusión de resultados entre integrantes, reproducibilidad de la equifinalidad y de Nash, y tabla de aceptables según δ | `codigo/experimentos/comun.py`, `analisis_profundo.py`, `comparaciones.py`, `transito_nash.py`, `equifinalidad.py`, `codigo/correr_todo.py`, `codigo/pruebas/test_experimentos_comun.py` |
 | 12-dic (noche) | Diagnóstico de nieve | SWE simulado de M2 y M4b frente al SWE de CAMELS-CL (solo comparación, sin interpretación) | `codigo/experimentos/nieve_vs_camels.py`, `resultados/nieve/` |
 | 12-dic (noche) | Informe | Generador de tablas (desde los CSV) y anexos (desde los `.md`, con pandoc). Tablas y figuras puestas en el informe y la presentación. La interpretación, el contraste y las conclusiones quedan en recuadros para el equipo. | `informe/generar_tablas_y_anexos.py`, `informe/tablas/`, `informe/anexos/`, `informe/informe.tex`, `informe/presentacion.tex` |
-| 13-dic | Equifinalidad | Diagnóstico de por qué no hubo aceptables con δ = 0.05: perfiles del NSE en A alrededor del óptimo y estados internos de los aceptables del análisis complementario con δ = 0.20 (que yo decido si va al informe) | `codigo/experimentos/perfiles_equifinalidad.py`, `resultados/equifinalidad/perfiles/`, `resultados/equifinalidad/delta_0.20/` |
+| 13-dic | Equifinalidad | Diagnóstico de por qué no hubo aceptables con δ = 0.05: perfiles del NSE en A alrededor del óptimo y estados internos de los aceptables del análisis complementario con δ = 0.20 (decidí incluirlo el 13-dic: opción (b) del paso a paso) | `codigo/experimentos/perfiles_equifinalidad.py`, `resultados/equifinalidad/perfiles/`, `resultados/equifinalidad/delta_0.20/` |
 | 13-dic | Contraste C1 y C2 | Tablas que ponen cada predicción registrada junto a la cifra que la contrasta, **sin veredicto**: el veredicto y el porqué los escribo yo | `informe/tablas/contraste_*.tex` |
 
 Firmas que se calcularon, todas contrastadas con CAMELS-CL:
@@ -170,6 +171,7 @@ Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 | 13-dic · Perfiles de equifinalidad | El NSE en A del óptimo re-simulado frente al de la solución; máximo de los perfiles | 0.81918 en los dos: ningún punto de los perfiles supera el óptimo |
 | 13-dic · Estados de los aceptables (δ = 0.20) | NSE en A de conjuntos re-simulados frente al de la muestra | Iguales hasta el redondeo del CSV (0.6251 frente a 0.6252) |
 | 13-dic · Tablas de contraste C1 y C2 | Cada predicción releída en `hipotesis/C1_*.md` y `C2_*.md`; cada cifra sale del CSV en el generador | Sin cifras escritas a mano; compilación sin referencias rotas; 101 pruebas pasan |
+| 13-dic · Correlaciones de C2 | Todas las parejas con \|ρ\| > 0.32 de `correlaciones_spearman_aceptables.csv` frente a las que listaba la tabla | Faltaba k₂–CFMAX (−0.41). Ahora la fila sale del CSV con el umbral calculado (0.32 con n = 37) |
 | Orden hipótesis → resultados | Corrí `correr_calibraciones.py` con la plantilla C1 en blanco y con `parametros/` sin commit; una prueba cubre además el caso sin hipótesis | Se niega a correr (código de salida 2) y dice qué falta |
 
 Cómo se verificaron máscaras y terciles:
