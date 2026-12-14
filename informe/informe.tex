@@ -202,9 +202,59 @@ de los rangos?; (ii) la ET simulada de M2 (366 mm/año) frente a la ET de cierre
 \contraste{Hipótesis A4 (Mateo Arango, \texttt{c2be6ff}) para M2 y B2 (Bryan Salazar, \texttt{20915f3}) para M4b:
 qué almacenamiento cambia primero en cada episodio, \(\tau_L\) esperado (30--80 d en A4), orden de recuperación en la
 transición y señales de compensación (por ejemplo, nieve que se acumula de un año a otro en U5).}
-\pendiente{Respuestas a las preguntas de §6.0 con estas series y balances; distinguir resultados simulados, inferencias
-físicas y evidencia observacional.}
+\textbf{Contraste con A4 (análisis profundo de M2).} En esta sección distinguimos tres tipos de afirmación:
+\begin{itemize}
+\item balances internos simulados (Tabla~\ref{tab:episodios_M2});
+\item inferencias físicas;
+\item contraste directo con observaciones, que se limita al caudal y a las firmas, porque SWE, SM, \(U\) y \(L\) no se observan.
+\end{itemize}
 
+\textit{Creciente nival (2005-12-07 a 2006-02-05).} La precipitación es mínima (\(P = 12\) mm) y la fusión aporta
+543 mm desde el manto nival (\(\Delta\mathrm{SWE} = -543\) mm). En cambio:
+\begin{itemize}
+\item SM casi no varía (\(\Delta SM = -0.8\) mm, con \(SM/FC \approx 0.5\));
+\item \(U\) drena 27 mm;
+\item \(L\) almacena 45 mm.
+\end{itemize}
+El SWE es el primer compartimento en responder y la entrada proviene de la fusión. Sin embargo, el caudal de la
+creciente lo sostiene mayoritariamente \(L\) y no \(U\) (\(q_b = 248\) mm frente a \(q_r = 139\) mm). Frente a las
+observaciones, el modelo subestima el volumen del evento en 18\,\% (387 frente a 472 mm), en línea con el
+\(q_{\max}\) medio anual subestimado (3.79 frente a 5.35 mm/d, Tabla~\ref{tab:firmas}).
+
+\textit{Recesión (2011-04-20 a 2011-06-05).} \(L\) pierde 19.5 mm y aporta el 65\,\% del caudal (\(q_b = 41.7\) mm
+frente a \(q_r = 22.2\) mm). El SWE empieza a acumularse (+21 mm), y SM y \(U\) permanecen estables. Además,
+\(\tau_L = 48.4\) d (Tabla~\ref{tab:tau}) cae dentro del rango previsto (30--80 d) y coincide con la recesión
+observada de abril a septiembre (\(\tau = 50\) d). Esto es evidencia de que \(L\) representa un proceso real de
+descarga lenta.
+
+\textit{Transición seca--húmeda (2008).} La secuencia de recuperación coincide con lo predicho:
+\begin{itemize}
+\item el SWE se acumula de mayo a septiembre (media mensual de 4 a 857 mm);
+\item SM crece moderadamente en invierno (de 249 a 306 mm) y se acelera en octubre--diciembre con la fusión;
+\item \(L\) sube de 42 mm en agosto a 186 mm en diciembre.
+\end{itemize}
+Con ello, el caudal simulado pasa de 0.9 a 4.6 mm/d (observado: de 1.4 a 5.1 mm/d), con un desfase de 5 a 6 meses
+desde las primeras nevadas, algo mayor que los 3--5 meses previstos. El año acumula \(\Delta S = +221\) mm,
+concentrado en \(L\) (+86 mm) y en el SWE (+79 mm). En la recesión de 2011, en cambio, el \(\Delta S\) total es casi
+nulo (+0.8 mm), porque la nieve que se acumula compensa el vaciamiento de \(L\).
+
+\textit{Señales de compensación.} Se verificaron dos de las tres señales propuestas en A4.
+\begin{itemize}
+\item \textbf{Nieve en U5.} El SWE de la banda no se funde por completo cada verano: su máximo anual crece de 2074 mm
+en 1979 a 3988 mm en 1987 y se agota hacia 2020. Actúa como un «glaciar ficticio» que almacena agua en los ciclos
+húmedos y la libera en la megasequía. Es coherente con la cobertura glaciar real que el modelo no representa
+(7.2\,\% de la cuenca según CAMELS-CL; 8.1\,\% según GLIMS). Inferimos que también responde a usar TT y CFMAX únicos
+para todas las bandas.
+\item \textbf{Suelo que nunca se llena.} SM nunca alcanza FC: \(\overline{SM/FC} = 0.38\), 0\,\% de días con
+\(SM/FC > LP\) y \(X = 0\) siempre. Además, \(FC = 794\) mm y \(LP = 1\) quedaron en los límites superiores de sus
+rangos. El suelo opera como un regulador de la ET y no como un umbral de saturación, lo que podría explicar que la ET
+simulada (366 mm/año) supere la de cierre (312 mm/año).
+\end{itemize}
+La tercera señal no se manifestó: \(L\) vuelve a niveles similares cada año, sin derivas de largo plazo
+(\(\Delta L = -51\) mm en todo el bloque B).
+
+\pendiente{M4b (contraste con B2, Bryan Salazar): respuestas a las preguntas de §6.0 con las series y los balances de
+M4b (Tabla~\ref{tab:episodios_M4b}), distinguiendo resultados simulados, inferencias físicas y evidencia observacional.}
 \subsection{Firmas hidrológicas}
 \tabla{firmas}
 \begin{figure}[H]\centering
@@ -241,8 +291,37 @@ bordes); y/o (b) un análisis complementario con un \(\delta\) mayor, declarado 
 \figura[0.75\linewidth]{nash/creciente_B.png}{Creciente del bloque B con y sin tránsito de Nash.}{fig:nash}
 \contraste{Hipótesis A1 (Mateo Arango, \texttt{c2be6ff}): \(t_p\) de 0.5 a 1.5 d y \(t_m\) de 1.5 a 3 d; cambio de NSE
 entre \(-0.01\) y \(+0.02\); \((n, k)\) de eventos frente a calibrados; redundancia con \(U\).}
-\pendiente{Contraste con A1 y discusión de la redundancia entre el reservorio \(U\) y el tránsito (el \(k\) calibrado
-quedó en el borde inferior del rango, 0.1 d).}
+\textbf{Contraste con A1 (tránsito de Nash).} Las hipótesis se cumplieron parcialmente; el hallazgo principal es la
+redundancia estructural del tránsito.
+
+\textit{Tiempos.} Con los parámetros estimados a partir de eventos del bloque A, \((n, k) = (1.26,\ 3.86\ \mathrm{d})\),
+el tiempo al pico es \(t_p = 1.0\) d, dentro del rango previsto (0.5--1.5 d). El tiempo medio, \(t_m = 4.86\) d,
+excede lo anticipado (1.5--3 d): subestimamos la extensión de la cola de recesión. En las 13 crecientes aisladas
+del bloque B, la mediana observada es \(\tilde t_p = 1.0\) d y \(\tilde t_m = 5.55\) d. La respuesta del Maipo a la
+precipitación no se limita a una onda rápida en el cauce: incorpora drenaje lento de laderas y aportes diferidos de
+bandas con nieve húmeda.
+
+\textit{Métricas.} Calibrado en el bloque A, el tránsito no tiene efecto en validación: el NSE en B se mantiene en
+0.797 con y sin la cascada de Nash. Con los parámetros de eventos, el NSE disminuye 0.012 (hasta 0.785) y el KGE
+0.003. La caída supera marginalmente el margen previsto (\(-0.01\) a \(+0.02\)), pero confirma que añadir tránsito
+sobreamortigua el hidrograma.
+
+\textit{Eventos frente a calibración.} Como anticipaba el punto 4 de A1, los dos conjuntos de parámetros divergen.
+\begin{itemize}
+\item La calibración empuja \((n, k)\) hacia \((1.03,\ 0.101\ \mathrm{d})\), con \(k\) en el límite inferior del
+rango. Eso produce un hidrograma prácticamente impulsivo (\(t_p = 0\), \(t_m = 0.10\) d), que equivale a omitir el
+tránsito.
+\item Los parámetros de eventos reproducen el tiempo al pico observado (1.0 d, frente a 0.0 d sin tránsito), pero a
+costa de degradar el NSE.
+\end{itemize}
+
+\textit{Redundancia con \(U\).} El colapso de \(k\) hacia su cota inferior evidencia una redundancia estructural. Con
+HBV fijo en M2 · V1, el reservorio superior ya tiene un tiempo característico \(\tau_U = 20.1\) d
+(Tabla~\ref{tab:tau}), que absorbe el retardo y la atenuación de la escorrentía rápida. Además, el tránsito opera
+solo sobre \(q_r\), y en el bloque B el reservorio lento \(L\) aporta el 94\,\% del caudal simulado (\(q_b/q = 0.94\),
+Tabla~\ref{tab:firmas}). A escala diaria, inferimos que el error dominante está en la representación de la nieve y
+del forzamiento meteorológico, no en el tránsito en el cauce. Una alternativa físicamente más consistente sería
+recalibrar simultáneamente HBV y \((n, k)\), aunque es previsible que \(k_1\) y \((n, k)\) presenten equifinalidad.
 \tabla{tormentas}
 \begin{figure}[H]\centering
 \includegraphics[width=0.49\linewidth]{tormentas_scs/tormenta_T10_d1h_centrado.png}\hfill
@@ -252,9 +331,54 @@ quedó en el borde inferior del rango, 0.1 d).}
 \contraste{Hipótesis A3 (Mateo Arango, \texttt{c2be6ff}): \(Q_p\) de II a III (+25 a +45\,\%) y de II a I
 (\(-45\) a \(-65\)\,\%); T10 frente a T100; 6 h adelantada frente a 1 h centrada; \(Q_p\) con \(t_c = 104\) min
 (\(-35\) a \(-45\)\,\%).}
-\pendiente{Contraste con A3; justificación de CN por grupo hidrológico y cobertura; límites de \(I_a = 0.2S\); por qué
-no se aplica a la cuenca completa del Maipo.}
+\textbf{Contraste con A3 (tormentas SCS-CN, Tabla~\ref{tab:tormentas}).}
 
+\textit{Condición antecedente.} Al pasar de AMC II a III, el caudal pico \(Q_p\) aumenta:
+\begin{itemize}
+\item 70\,\% en T10 de 1 h (de 14.4 a 24.5 m\(^3\)/s);
+\item 45\,\% en T100 de 1 h;
+\item 41\,\% en T10 de 6 h.
+\end{itemize}
+Al pasar de II a I, las reducciones son de 71, 57 y 57\,\%, respectivamente. Se confirmó la asimetría prevista en las
+tormentas de mayor magnitud: la caída hacia AMC I supera el aumento hacia AMC III. En cambio, subestimamos la
+sensibilidad de la tormenta menor, cuyos cambios excedieron los rangos anticipados (+25 a +45\,\% y \(-45\) a
+\(-65\)\,\%). En T10 de 1 h, la precipitación (\(P = 63\) mm) es comparable a la retención potencial (\(S = 62\) mm en
+AMC II), y en esa zona \(P_e/P\) varía abruptamente con \(S\) (0.10, 0.36 y 0.62 en I, II y III).
+
+\textit{Periodo de retorno.} Entre T10 y T100, la precipitación aumenta 44\,\% (de 63.2 a 90.8 mm) y \(Q_p\) aumenta
+91\,\% (de 14.4 a 27.4 m\(^3\)/s). Esto confirma la respuesta no lineal una vez satisfecha \(I_a\).
+
+\textit{Duración (6 h adelantada frente a 1 h centrada).} Acertamos el volumen: \(P_e\) es 3.1 veces mayor (71.0
+frente a 22.9 mm). La predicción sobre \(Q_p\) falló: resultó 53\,\% mayor (22.0 frente a 14.4 m\(^3\)/s). Cuando
+llega el bloque más intenso (hora 1.5), la lluvia previa ya satisfizo \(I_a\) y redujo \(S\). Además, el tiempo base
+\(T_b = 1.5\) h favorece la superposición de los hidrogramas de los bloques intensos.
+
+\textit{Tiempo de concentración.} Con \(t_c = 104\) min, \(T_p\) se duplica (de 0.56 a 1.12 h) y \(Q_p\) cae 44\,\%
+(de 14.4 a 8.0 m\(^3\)/s), dentro del rango predicho (\(-35\) a \(-45\)\,\%), y el volumen se conserva
+(\(Q/P_e = 1.000\)). La elección de la fórmula de \(t_c\) da \(Q_p\) entre 8.0 y 17.4 m\(^3\)/s: es una fuente de
+incertidumbre comparable a la humedad antecedente (entre 4.2 y 14.4 m\(^3\)/s de AMC I a II).
+
+\textit{CN y \(I_a\).} El valor \(CN(II) = 80.42\) se obtuvo como promedio ponderado por área de las coberturas de ESA
+WorldCover (\texttt{datos/insumos/modulo\_c/coberturas\_C.csv}), con TR-55 para el grupo hidrológico C:
+\begin{itemize}
+\item 51\,\% construido, con CN 90;
+\item 47\,\% árboles, con CN 70;
+\item 2\,\% pasto y suelo desnudo, con CN 79--86.
+\end{itemize}
+El grupo C es un supuesto conservador por falta de un mapa de suelos. Las condiciones AMC I y III se derivaron con
+Chow et al. (1988). El coeficiente empírico \(I_a = 0.2S\) proviene de cuencas agrícolas de EE.\,UU. y tiende a
+subestimar la escorrentía de lluvias moderadas en cuencas urbanas, donde se ha propuesto \(0.05S\). Además, al ser un
+balance por evento, no responde a la intensidad instantánea.
+
+\textit{Por qué no se aplica a la cuenca del Maipo.} SCS-CN y el hidrograma triangular son inaplicables a los
+4839 km\(^2\) del Maipo en El Manzano:
+\begin{itemize}
+\item el 71\,\% de la precipitación es nieve;
+\item los máximos ocurren en diciembre--enero, en la época seca;
+\item el BFI observado es 0.79;
+\item existe regulación artificial (El Yeso).
+\end{itemize}
+El hidrograma responde a la fusión y al almacenamiento, no al exceso de infiltración.
 \subsection{Comparación de modelos}
 \tabla{comparaciones}
 \figura{comparaciones/M1_vs_M2.png}{M1 frente a M2 en el bloque B.}{fig:m1m2}
@@ -262,9 +386,33 @@ no se aplica a la cuenca completa del Maipo.}
 \contraste{Hipótesis A2 (Mateo Arango, \texttt{c2be6ff}) para M1--M2 y B1 (Bryan Salazar, \texttt{20915f3}) para
 M2--M4a--M4b. Nota de transparencia: B1 se subió nueve minutos después de las calibraciones V1 de M4a y M4b
 (Tabla~\ref{tab:orden_hipotesis}); el informe debe decir si su autor las había visto.}
-\pendiente{Respuestas a las preguntas de §6.4: qué aportan la complejidad de procesos, la heterogeneidad del forzamiento,
-la información de suelos y el tránsito; incluir el costo computacional y el balance.}
+\textbf{Contraste con A2 (M1 frente a M2).} La superioridad de M2 sobre M1 es concluyente. En validación (bloque B),
+el NSE pasa de \(-0.064\) en M1 a 0.797 en M2. La ganancia, de 0.86, supera ligeramente el rango previsto (0.40--0.80)
+por el desempeño negativo de M1. El costo computacional adicional es moderado (52 s de calibración frente a 2 s), y
+ambos modelos cierran el balance con residuos menores que \(10^{-9}\) mm (Tabla~\ref{tab:comparaciones}).
 
+\textit{Cómo compensa M1.} Como anticipamos, M1 intenta suplir la falta del módulo nival con un reservorio
+extremadamente lento (\(k = 0.0025\), \(\tau \approx 400\) d) y con \(S_c = 1000\) mm, ambos en el límite de sus
+rangos. Esta compensación degrada las firmas hidrológicas (Tabla~\ref{tab:firmas}):
+\begin{itemize}
+\item el día de la mitad del volumen anual se adelanta dos meses (día 175 frente a 238 observado);
+\item \(Q_5\) se subestima (2.65 frente a 4.86 mm/d);
+\item el pico medio anual cae a 2.05 mm/d, frente a 5.35 mm/d observado;
+\item las constantes de recesión se alargan artificialmente (154--256 d frente a 29--50 d observados).
+\end{itemize}
+
+\textit{Volumen y estiaje.} Contrario a lo previsto en A2, M1 tampoco conserva el volumen (PBIAS de \(-25\)\,\%,
+\(C = 0.53\) frente a 0.71 observado). Al retener la lluvia invernal durante meses en su único reservorio, la deja
+expuesta a la evapotranspiración, lo que crea un conflicto directo entre el retardo estacional y el balance de
+volumen. La única firma en que M1 iguala o supera a M2 es el estiaje (\(Q_{95} = 0.62\) mm/d frente a 0.68 observado
+y 0.49 en M2), producto de su reservorio con \(\tau\) cercano a un año.
+
+\textit{Conclusión.} El proceso dominante en el Maipo es la acumulación y fusión de nieve, que traslada el agua del
+invierno al verano. Sin ese compartimento, ningún ajuste de M1 reproduce la estacionalidad.
+
+\pendiente{M2 frente a M4a y M4b (contraste con B1, Bryan Salazar): qué aportan la heterogeneidad del forzamiento y la
+información de suelos, con costo computacional y balance (Tabla~\ref{tab:comparaciones}); incluir la declaración sobre
+el orden de B1 frente a las calibraciones V1. El aporte del tránsito se discute en la subsección de Nash.}
 \subsection{Módulo B: suelos y flujo subsuperficial}
 \tabla{suelos_unidades}
 \figura[0.9\linewidth]{suelos/perfiles_suelo.png}{Perfiles de textura y propiedades hidráulicas por unidad.}{fig:perfiles}
