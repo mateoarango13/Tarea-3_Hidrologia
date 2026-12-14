@@ -461,7 +461,12 @@ Texto literal de \texttt{hipotesis/}, tal como quedó en el commit indicado (Tab
 
 \clearpage
 \section{Cuaderno de predicciones}\label{an:cuaderno}
-Los archivos \texttt{cuaderno\_arango.pdf}, \texttt{cuaderno\_gomez.pdf} y \texttt{cuaderno\_salazar.pdf} no se encuentran exportados en \texttt{informe/anexos/}; no se incluyen predicciones sintetizadas. Al disponer de las exportaciones del navegador, inclúyalas con \verb|\includepdf[pages=-,scale=0.85,pagecommand={}]{anexos/cuaderno_<apellido>.pdf}|.
+Cada integrante exportó su cuaderno desde la página de la tarea (botón «Cuaderno», formato \texttt{.md}). Se reproduce
+sin cambios: \texttt{informe/generar\_tablas\_y\_anexos.py} solo lo pasa a \LaTeX. No se incluyen predicciones sintetizadas.
+\newcommand{\cuaderno}[2]{\subsection{#2}\IfFileExists{anexos/cuaderno_#1.tex}{\input{anexos/cuaderno_#1.tex}}{\textit{Falta exportar el cuaderno (\texttt{informe/anexos/cuaderno\_#1.md}).}}}
+\cuaderno{arango}{Mateo Arango}
+\cuaderno{gomez}{Tomás Gómez}
+\cuaderno{salazar}{Bryan Salazar}
 
 \clearpage
 \section{Auditoría del agente (§3B.3)}\label{an:auditoria}
