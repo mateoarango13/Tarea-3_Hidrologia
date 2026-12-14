@@ -87,7 +87,11 @@ aparece con su justificación en [auditoria/inventario_recortes.csv](inventario_
 (riesgo 4 de la auditoría). Todas son ecuaciones del enunciado o protecciones de rango que no
 cambian la masa; ninguna corrige un balance.
 
-## Un error corregido durante el desarrollo (§3A.5)
+## Verificación con el seguimiento manual
+
+El seguimiento manual coincidió con el código en 90 de 90 valores, así que no es un error corregido.
+El error corregido que pide §3A.5 (el volumen del hidrograma unitario triangular) está en la sección 2.5
+del informe y en `ia/registro_gomez.md`, ítem 12.
 
 > Durante la revisión del seguimiento manual de dos días del modelo HBV (`M2`, días `1981-05-05` y `1981-05-06` en `auditoria/seguimiento_hbv/hoja.md`) se contrastó el cálculo paso a paso de los estados y flujos por banda y en la cuenca (`SWE_estrella`, `SWE`, `entrada_liquida`, `P_suelo`, `R`, `W_antes_de_X`, `X`, `W`, `E`, `SM`, `U_estrella`, `D`, `q_r`, `U`, `L_estrella`, `q_b`, `L` y `q`) frente al orden secuencial implementado en `codigo/modelos.py`, verificando el cierre de balance diario (`ΔSWE`, `ΔSM`, `ΔU` y `ΔL`) y que las operaciones de acotamiento (`max`/`min`) no alteraran la conservación de masa.
 

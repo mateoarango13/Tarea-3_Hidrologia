@@ -131,6 +131,10 @@ Instrucción del 12-dic, en resumen:
 | 12-dic (noche) | Informe | Generador de tablas (desde los CSV) y anexos (desde los `.md`, con pandoc). Tablas y figuras puestas en el informe y la presentación. La interpretación, el contraste y las conclusiones quedan en recuadros para el equipo. | `informe/generar_tablas_y_anexos.py`, `informe/tablas/`, `informe/anexos/`, `informe/informe.tex`, `informe/presentacion.tex` |
 | 13-dic | Equifinalidad | Diagnóstico de por qué no hubo aceptables con δ = 0.05: perfiles del NSE en A alrededor del óptimo y estados internos de los aceptables del análisis complementario con δ = 0.20 (decidí incluirlo el 13-dic: opción (b) del paso a paso) | `codigo/experimentos/perfiles_equifinalidad.py`, `resultados/equifinalidad/perfiles/`, `resultados/equifinalidad/delta_0.20/` |
 | 13-dic | Contraste C1 y C2 | Tablas que ponen cada predicción registrada junto a la cifra que la contrasta, **sin veredicto**: el veredicto y el porqué los escribo yo | `informe/tablas/contraste_*.tex` |
+| 14-dic | Revisión del trabajo de Mateo y unión de ramas | Traer los 4 commits de Mateo del 13-dic en la noche (`a950a48`–`2743640`, en `main`), unirlos con mis dos commits del 13-dic (`79f88d1`, `56c387f`) sin hacer commit y resolver 5 conflictos del informe y 1 de la presentación. Se conservó la opción (b) de equifinalidad (el texto de Mateo, escrito sin verla, decía «opción a»: quedó comentado en el `.tex`) y el ejemplo socrático que la IA escribió a mi nombre en la sesión de Mateo quedó comentado: lo escribo yo. | `informe/informe.tex`, `informe/presentacion.tex` |
+| 14-dic | Verificación de cifras | Cada cifra de los recuadros nuevos frente a las tablas y los CSV; seis no coincidían y se corrigieron (sección 5) | `informe/informe.tex` |
+| 14-dic | Formato | Informe a 10 pt y sin salto de página tras el índice (el cuerpo había llegado a 37 páginas; quedó en 33). Presentación: mensaje bajo cada figura (antes quedaba al lado) y figuras limitadas al ancho de la diapositiva. Anexo D: la sección «Un error corregido» describía el seguimiento manual, que coincidió; ahora remite a la sección 2.5 del informe. | `informe/informe.tex`, `informe/presentacion.tex`, `auditoria/tabla_proceso_ecuacion_codigo.md` |
+| 14-dic | Paso a paso | Estado después del trabajo de Mateo y lista de lo que falta por persona | `PASO_A_PASO_T3.md` |
 
 Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 - curva de duración y Q5, Q50 y Q95;
@@ -172,6 +176,8 @@ Firmas que se calcularon, todas contrastadas con CAMELS-CL:
 | 13-dic · Estados de los aceptables (δ = 0.20) | NSE en A de conjuntos re-simulados frente al de la muestra | Iguales hasta el redondeo del CSV (0.6251 frente a 0.6252) |
 | 13-dic · Tablas de contraste C1 y C2 | Cada predicción releída en `hipotesis/C1_*.md` y `C2_*.md`; cada cifra sale del CSV en el generador | Sin cifras escritas a mano; compilación sin referencias rotas; 101 pruebas pasan |
 | 13-dic · Correlaciones de C2 | Todas las parejas con \|ρ\| > 0.32 de `correlaciones_spearman_aceptables.csv` frente a las que listaba la tabla | Faltaba k₂–CFMAX (−0.41). Ahora la fila sale del CSV con el umbral calculado (0.32 con n = 37) |
+| 14-dic · Recuadros redactados en la sesión de Mateo | Cada cifra frente a `informe/tablas/` y los CSV de `resultados/` (series de `analisis_profundo/`, `balance_largo_plazo/balance_anual.csv`, `sensibilidad/ciclo_mensual_q_M2.csv`, `actividades_suelos/`, `suelos/`) | Seis no coincidían: (1) recesión de 2011 en M2: L aporta todo el caudal (q_r = 0), no el 65 % (los 22.2 mm eran la percolación); (2 y 3) el máximo de SWE en U5 «de 1979» era el tramo ene–mar de 1980, dentro del calentamiento: ahora 1981 (2592 mm en M2 y 2785 en M4b); (4) M4a no es el mejor en KGE si se cuenta M2 calibrado con KGE (0.884 frente a 0.867); (5) q/P es 0.69 en A y 0.70 en B, no 0.70 y 0.71; (6) la ET natural con los derechos es ≈ 172 mm/año, no 171. Se aclaró además qué K_s y qué BFI se comparan. El resto coincide |
+| 14-dic · Informe y presentación tras la unión | `pytest`; generador de tablas; `latexmk` del informe y de la presentación; revisión visual | 101 pruebas pasan; sin referencias rotas; cuerpo de 33 páginas (anexo A en la 34); presentación de 16 diapositivas |
 | Orden hipótesis → resultados | Corrí `correr_calibraciones.py` con la plantilla C1 en blanco y con `parametros/` sin commit; una prueba cubre además el caso sin hipótesis | Se niega a correr (código de salida 2) y dice qué falta |
 
 Cómo se verificaron máscaras y terciles:
@@ -246,8 +252,9 @@ Los ítems 1 y 2 son los que cuentan para §3B.3 (al menos dos errores del agent
 
 ## 8. Quién hizo cada commit (§3B.4)
 
-Todos los commits del 12 y 13-dic los hice yo desde mi cuenta (`togomezz1`), también los que llevan
-mensajes sin sentido; no se reescribió el historial. Quién escribió cada hipótesis está en el
-encabezado de su archivo: A1–A4, Mateo Arango; B1–B3, Bryan Salazar; C1 y C2, yo. Los cinco commits
-de Mateo salen con su cuenta (`e7421af`, `339282b`, `98f8aef`, `0540938` y `6ec6e23`). La tabla
-completa, commit por commit, está en `PASO_A_PASO_T3.md` (paso 2, «Los tres»).
+Los commits del 12-dic y los del 13-dic hasta las 8:15 a. m. los hice yo desde mi cuenta (`togomezz1`), también
+los que llevan mensajes sin sentido; no se reescribió el historial. Quién escribió cada hipótesis está en el
+encabezado de su archivo: A1–A4, Mateo Arango; B1–B3, Bryan Salazar; C1 y C2, yo. Los commits de Mateo salen
+con su cuenta: cinco del 3 al 11-dic (`e7421af`, `339282b`, `98f8aef`, `0540938` y `6ec6e23`) y cuatro del
+13-dic entre las 23:34 y las 23:55 (`a950a48`, `82ac223`, `9c559f9` y `2743640`). Bryan no tiene commits propios.
+La tabla completa, commit por commit, está en `PASO_A_PASO_T3.md` («Historial de Git»).

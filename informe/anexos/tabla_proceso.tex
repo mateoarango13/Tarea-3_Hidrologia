@@ -172,7 +172,11 @@ aparece con su justificación en \href{inventario_recortes.csv}{auditoria/invent
 (riesgo 4 de la auditoría). Todas son ecuaciones del enunciado o protecciones de rango que no
 cambian la masa; ninguna corrige un balance.
 
-\subsubsection{Un error corregido durante el desarrollo (§3A.5)}
+\subsubsection{Verificación con el seguimiento manual}
+
+El seguimiento manual coincidió con el código en 90 de 90 valores, así que no es un error corregido.
+El error corregido que pide §3A.5 (el volumen del hidrograma unitario triangular) está en la sección 2.5
+del informe y en \texttt{ia/\allowbreak{}registro\_gomez.md}, ítem 12.
 
 \begin{quote}
 Durante la revisión del seguimiento manual de dos días del modelo HBV (\texttt{M2}, días \texttt{1981-05-05} y \texttt{1981-05-06} en \texttt{auditoria/\allowbreak{}seguimiento\_hbv/\allowbreak{}hoja.md}) se contrastó el cálculo paso a paso de los estados y flujos por banda y en la cuenca (\texttt{SWE\_estrella}, \texttt{SWE}, \texttt{entrada\_liquida}, \texttt{P\_suelo}, \texttt{R}, \texttt{W\_antes\_de\_X}, \texttt{X}, \texttt{W}, \texttt{E}, \texttt{SM}, \texttt{U\_estrella}, \texttt{D}, \texttt{q\_r}, \texttt{U}, \texttt{L\_estrella}, \texttt{q\_b}, \texttt{L} y \texttt{q}) frente al orden secuencial implementado en \texttt{codigo/\allowbreak{}modelos.py}, verificando el cierre de balance diario (\texttt{ΔSWE}, \texttt{ΔSM}, \texttt{ΔU} y \texttt{ΔL}) y que las operaciones de acotamiento (\texttt{max}/\texttt{min}) no alteraran la conservación de masa.
