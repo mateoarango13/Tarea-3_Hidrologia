@@ -60,7 +60,7 @@
 
 %======================================================================
 \section{Introducción}
-La cuenca del río Maipo en El Manzano (DGA 5710001, CAMELS-CL) abarca \(4839\ \mathrm{km^2}\) en los Andes de Chile central, con régimen nival marcado (fracción nival 0.71, glaciares 7.2\,\%, BFI 0.81) y regulación moderada por El Yeso (\(\mathrm{IAI}_Q = 19.9\t%}\); 9 de los 13 años secos caen en el bloque B).
+La cuenca del río Maipo en El Manzano (DGA 5710001, CAMELS-CL) abarca \(4839\ \mathrm{km^2}\) en los Andes de Chile central, con régimen nival marcado (fracción nival 0.71, glaciares 7.2\,\%, BFI 0.81) y regulación moderada por El Yeso (\(\mathrm{IAI}_Q = 19.9\)\,\%; 9 de los 13 años secos caen en el bloque B).
 
 \textbf{Preguntas del trabajo.} \begin{enumerate}\item ¿Qué estructura mínima de modelo reproduce el caudal diario de una cuenca nival andina, y qué aporta cada proceso: nieve, suelo no lineal, dos escalas de respuesta y tránsito? \item ¿Qué tan transferibles son los parámetros entre períodos climáticos contrastantes, en particular hacia la megasequía (9 de los 13 años secos caen en el bloque B)? \item ¿Cuánto restringe el caudal a los parámetros y a los estados internos (sensibilidad y equifinalidad)? \item ¿Mejora el modelo al representar la heterogeneidad del forzamiento por elevación y la información de suelos (M4a y M4b)?\end{enumerate}
 
@@ -94,7 +94,7 @@ opcional) y M4.}{fig:esquemas}
 \paragraph{M1.} \(W = S_{t-1} + P_t\); \(E = \min[W,\ ETp\min(1, W/S_c)]\); \(q = k(W-E)\); \(S_t = W - E - q\).
 
 \paragraph{Nieve por banda.} La nevada es igual a \(P\) si \(T < TT\); el manto antes de fundir es
-\(SWE^* = SWE_{t-1} + \t\), y la fusión es \(\min[CFMAX\max(T - TT, 0),\ SWE^*]\).
+\(SWE^* = SWE_{t-1} + \mathrm{d}\), y la fusión es \(\min[CFMAX\max(T - TT, 0),\ SWE^*]\).
 
 \paragraph{M2 (HBV).} La entrada líquida ponderada por área alimenta un único suelo:
 \begin{align*}
@@ -158,7 +158,7 @@ P \(-\) q con CR2MET v2.0 (Tarea 2) & 805.1 & 713.2 & 91.9 & 1.09 \\
 ERA5-Land / GLEAM / TerraClimate / MOD16 & --- & --- & 279 / 310 / 325 / 330 & --- \\ \bottomrule
 \end{tabular}\end{table}
 \figura[0.85\linewidth]{balance_largo_plazo/budyko_fu.png}{Posición de la cuenca en el espacio de Budyko.}{fig:budyko}
-\textbf{Balance de largo plazo.} Con CR2MET v2.5 el balance cierra en \(P = 1025.5\), \(q = 713.2\) y \(\mathrm{ET} = 312.3\) mm/año (\(C \approx 0.70\), \(\omega = 1.35\)), coherente con los productos (279--330 mm/año); con v2.0 sería 91.9 mm/año (\(\omega = 1.09\)), inverosímil frente a \(\mathrm{ET}_o = 896\) mm/año. Los derechos consuntivos (\(\le 141\) mm/año; caudal natural \(\le 854\) mm/año; ET natural \(\approx 172\) mm/año) hacen de 312 mm/año una cota superior de la ET natural, mientras El Yeso redistribuye estacionalmente y los glaciares sostienen \(q/P\) (0.69 en A y 0.70 en B pese a \(-16\t%}\) de \(P\)).
+\textbf{Balance de largo plazo.} Con CR2MET v2.5 el balance cierra en \(P = 1025.5\), \(q = 713.2\) y \(\mathrm{ET} = 312.3\) mm/año (\(C \approx 0.70\), \(\omega = 1.35\)), coherente con los productos (279--330 mm/año); con v2.0 sería 91.9 mm/año (\(\omega = 1.09\)), inverosímil frente a \(\mathrm{ET}_o = 896\) mm/año. Los derechos consuntivos (\(\le 141\) mm/año; caudal natural \(\le 854\) mm/año; ET natural \(\approx 172\) mm/año) hacen de 312 mm/año una cota superior de la ET natural, mientras El Yeso redistribuye estacionalmente y los glaciares sostienen \(q/P\) (0.69 en A y 0.70 en B pese a \(-16\)\,\% de \(P\)).
 
 \subsection{Calibración y validación V1--V4}
 \tabla{calibraciones}
@@ -169,7 +169,7 @@ ERA5-Land / GLEAM / TerraClimate / MOD16 & --- & --- & 279 / 310 / 325 / 330 & -
 pone cada predicción registrada junto a la cifra que la contrasta, sin veredicto. Fuentes: Tablas~\ref{tab:calibraciones}
 y~\ref{tab:parametros}.}
 \tabla{contraste_C1}
-\textbf{Contraste con C1.} En M2, NSE pasa de 0.819 (A) a 0.797 (B) con \(\mathrm{PBIAS} = -6.0\t%}\); M4a y M4b validan con NSE 0.790, \(\mathrm{PBIAS}\approx 0\) y KGE 0.867 (frente a 0.884 de M2 calibrado con KGE: \(\alpha = 1.002/0.927\), \(\beta_{\mathrm{KGE}} = 0.980/0.957\), \(FC = 159/794\), \(k_1 = 0.028/0.048\)). V2 es asimétrico (\(FC\) 319 vs.\ 794 mm, \(TT\) 2.93 vs.\ 1.78 \(^\circ\t\), \(\mathrm{CFMAX}\) 6.26 vs.\ 3.71, \(k_2\) 0.0084 vs.\ 0.0204 \(\t^{-1}\), NSE 0.809, \(\mathrm{PBIAS} = -4.7\t%}\)); V3 cae de 0.822 a 0.367 (\(\mathrm{NSE}_{\log} = -0.053\), \(\mathrm{PBIAS} = -10.3\t%}\)) y V4 sube de 0.597 a 0.793 (\(\mathrm{PBIAS} = -10.5\t%}\)), con signo negativo en las cuatro transferencias por déficit estructural y ET alta (366 vs.\ 312 mm/año). Con 3 ciclos de calentamiento cumplen 9/9 calibrados (máx.\ \(9.3\times 10^{-4}\) mm/d; sin ciclos, 3/9). En V1-5 (semillas 2026--2028), contra lo predicho (\(\mathrm{PERC}\), \(k_1\), \(FC\tLP\), \(\beta\)), varían más \(\mathrm{CFMAX}\) (60\,\%), \(k_1\) (55\,\%) y \(TT\) (46\,\%) que \(FC\) (0.6\,\%) y \(\mathrm{PERC}\) (9\,\%), con \(LP = 1\) en 9/9 de HBV, \(\beta = 0.5\) en 7/7 de M2, \(\mathrm{PERC} = 10\) en M4, \(S_c = 1000\) en M1 y 3 calibraciones en el tope de 150 generaciones.
+\textbf{Contraste con C1.} En M2, NSE pasa de 0.819 (A) a 0.797 (B) con \(\mathrm{PBIAS} = -6.0\)\,\%; M4a y M4b validan con NSE 0.790, \(\mathrm{PBIAS}\approx 0\) y KGE 0.867 (frente a 0.884 de M2 calibrado con KGE: \(\alpha = 1.002/0.927\), \(\beta_{\mathrm{KGE}} = 0.980/0.957\), \(FC = 159/794\), \(k_1 = 0.028/0.048\)). V2 es asimétrico (\(FC\) 319 vs.\ 794 mm, \(TT\) 2.93 vs.\ 1.78 \(^\circ\mathrm{d}\), \(\mathrm{CFMAX}\) 6.26 vs.\ 3.71, \(k_2\) 0.0084 vs.\ 0.0204 \(\text{d}^{-1}\), NSE 0.809, \(\mathrm{PBIAS} = -4.7\)\,\%); V3 cae de 0.822 a 0.367 (\(\mathrm{NSE}_{\log} = -0.053\), \(\mathrm{PBIAS} = -10.3\)\,\%) y V4 sube de 0.597 a 0.793 (\(\mathrm{PBIAS} = -10.5\)\,\%), con signo negativo en las cuatro transferencias por déficit estructural y ET alta (366 vs.\ 312 mm/año). Con 3 ciclos de calentamiento cumplen 9/9 calibrados (máx.\ \(9.3\times 10^{-4}\) mm/d; sin ciclos, 3/9). En V1-5 (semillas 2026--2028), contra lo predicho (\(\mathrm{PERC}\), \(k_1\), \(FC\text{--}LP\), \(\beta\)), varían más \(\mathrm{CFMAX}\) (60\,\%), \(k_1\) (55\,\%) y \(TT\) (46\,\%) que \(FC\) (0.6\,\%) y \(\mathrm{PERC}\) (9\,\%), con \(LP = 1\) en 9/9 de HBV, \(\beta = 0.5\) en 7/7 de M2, \(\mathrm{PERC} = 10\) en M4, \(S_c = 1000\) en M1 y 3 calibraciones en el tope de 150 generaciones.
 
 \subsection{Análisis profundo de los almacenamientos de M2 y M4b}
 \figura{analisis_profundo/M2_bloque_B.png}{M2 calibrado (V1): series sincronizadas del bloque B.}{fig:m2_B}
@@ -262,7 +262,7 @@ La tercera señal no se manifestó: \(L\) vuelve a niveles similares cada año, 
 \contraste{Hipótesis C2 (Tomás Gómez, \texttt{20915f3}, Anexo~\ref{an:hipotesis}): la Tabla~\ref{tab:contraste_C2s} pone
 cada predicción de la sensibilidad junto a la cifra que la contrasta, sin veredicto.}
 \tabla{contraste_C2_sensibilidad}
-\textbf{Contraste con C2 (sensibilidad).} Se cumplieron las elasticidades de M2 a \(P\) (1.24--1.27) y \(\mathrm{ET}_p\) (\(-0.23\) a \(-0.27\), razón \(\approx 5.0\); M1: 1.04--1.12 y \(-0.43\) a \(-0.54\)) y el dominio de \(k_2\) en estiaje (\(Q_{95}\) \(+38.5\t%}\) con \(-50\t%}\); julio \(+36\t%}\), diciembre \(-15\t%}\)). Falló \(FC\): \(\pm 50\t%}\) mueve \(q\) menos de 1\,\% (almacenamiento \(\pm 20\t%}\)) por \(LP = 1\) y suelo no saturado. Además, \(k_2\) mueve \(Q_5\) (\(-15.0\t%}\) y \(+7.2\t%}\)), \(\mathrm{PERC}\) sube \(Q_5\) en ambos sentidos (\(+9.0\t%}\) y \(+1.5\t%}\); noviembre \(+11\t%}\), marzo \(-13\t%}\)) y \(SM_0\) eleva el caudal del evento de forma cóncava (94.7 \(\to\) 146.2 \(\to\) 185.8 mm: \(+51.5\) y luego \(+39.6\) mm; pico 2.64 \(\to\) 5.98 mm/d), siempre con \(X = 0\).
+\textbf{Contraste con C2 (sensibilidad).} Se cumplieron las elasticidades de M2 a \(P\) (1.24--1.27) y \(\mathrm{ET}_p\) (\(-0.23\) a \(-0.27\), razón \(\approx 5.0\); M1: 1.04--1.12 y \(-0.43\) a \(-0.54\)) y el dominio de \(k_2\) en estiaje (\(Q_{95}\) \(+38.5\)\,\% con \(-50\)\,\%; julio \(+36\)\,\%, diciembre \(-15\)\,\%). Falló \(FC\): \(\pm 50\)\,\% mueve \(q\) menos de 1\,\% (almacenamiento \(\pm 20\)\,\%) por \(LP = 1\) y suelo no saturado. Además, \(k_2\) mueve \(Q_5\) (\(-15.0\)\,\% y \(+7.2\)\,\%), \(\mathrm{PERC}\) sube \(Q_5\) en ambos sentidos (\(+9.0\)\,\% y \(+1.5\)\,\%; noviembre \(+11\)\,\%, marzo \(-13\)\,\%) y \(SM_0\) eleva el caudal del evento de forma cóncava (94.7 \(\to\) 146.2 \(\to\) 185.8 mm: \(+51.5\) y luego \(+39.6\) mm; pico 2.64 \(\to\) 5.98 mm/d), siempre con \(X = 0\).
 
 \subsection{Equifinalidad}
 \tabla{equifinalidad}
@@ -439,7 +439,7 @@ Declaraciones en \texttt{ia/}: Tomás Gómez (\texttt{registro\_gomez.md}, \text
 \begin{itemize}\item \textbf{Herramientas.} Claude Code (Claude Opus 5.5) en macOS y Windows, Python 3.13 (\texttt{.venv}, SciPy 1.16.3/1.17.0) y LaTeX. \item \textbf{Delegación y reescritura.} Tras la fusión del 14-dic se reescribieron los recuadros de las secciones 1, 2.5, 3.1, 3.2, 3.3 (M4b), 3.4, 3.5, 3.6, 3.8, 3.9, 4 y 5.2 con cifras auditadas; rangos, protocolo e hipótesis previas no se delegaron. \item \textbf{Verificación.} 101 pruebas, auditoría 9/9 PASA, seguimiento HBV (90/90) y conciliación de 6 cifras.\end{itemize}
 
 \subsection{Dos ejemplos de razonamiento (§3A.6)}
-\textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3). \textit{Hipótesis inicial:} 6 h adelantada daría pico \(\le\) 1 h. \textit{Evidencia:} pico 53\,\% mayor (22.0 vs.\ 14.4 \(\t^3\)/s). \textit{Conclusión:} el orden de bloques gobierna la escorrentía. \textit{Papel del LLM:} cuestionó el reparto uniforme y pidió contrastar \(I_a\) y \(S\); acepté el chequeo de secuencia y descarté error numérico.
+\textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3). \textit{Hipótesis inicial:} 6 h adelantada daría pico \(\le\) 1 h. \textit{Evidencia:} pico 53\,\% mayor (22.0 vs.\ 14.4 \(\mathrm{d}^3\)/s). \textit{Conclusión:} el orden de bloques gobierna la escorrentía. \textit{Papel del LLM:} cuestionó el reparto uniforme y pidió contrastar \(I_a\) y \(S\); acepté el chequeo de secuencia y descarté error numérico.
 
 \textbf{Ejemplo socrático 2: equifinalidad bajo \(\delta = 0.05\)} (Tomás Gómez, C2). \textit{Hipótesis inicial:} 30--250 aceptables en 5000 muestras. \textit{Evidencia:} 0 en 50\,000 (máx.\ 0.760); perfiles y \(\rho(TT,\mathrm{CFMAX}) = 0.66\) en \(\delta = 0.20\). \textit{Conclusión:} el muestreo uniforme no alcanza esquinas estrechas. \textit{Papel del LLM:} exigió calcular el producto marginal antes de cambiar \(\delta\); acepté mantener \(\delta = 0.05\) y rechacé tratar los 37 conjuntos de \(\delta = 0.20\) como muestra representativa.
 
