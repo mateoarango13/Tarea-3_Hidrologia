@@ -45,7 +45,8 @@ Resumidas y en orden:
    - completar en mi ejemplo socrático cómo contribuyó la IA (§3A.6), con lo que yo le dije;
    - auditar lo nuevo de Tomás (equifinalidad «opción b» y cifras corregidas) y actualizar este registro.
    - unir a `main` las ramas de Tomás (sus commits del 14-dic por la tarde) y reparar los comandos LaTeX dañados en su consolidación, que dejaban párrafos sin imprimir y marcas de conflicto;
-   - pasar mi cuaderno exportado al anexo del informe, proponerme los mensajes de mis cuatro diapositivas (los elegí yo entre la versión anterior y la propuesta) y unificar mi línea de la auditoría con la revisión del 14-dic.
+   - pasar mi cuaderno exportado al anexo del informe, proponerme los mensajes de mis cuatro diapositivas (los elegí yo entre la versión anterior y la propuesta) y unificar mi línea de la auditoría con la revisión del 14-dic;
+   - convertir la presentación en un HTML interactivo autocontenido, como el de la Tarea 2, que sirviera de apoyo para exponer y para abordar cada tema.
 
 ---
 
@@ -61,6 +62,7 @@ Resumidas y en orden:
 | Resto de los recuadros del informe y la presentación | El 13-dic, por falta de tiempo, le pedí que redactara los recuadros que no eran míos (introducción, error corregido, balance, C1, M4b, firmas, sensibilidad, equifinalidad, B1, B3, conclusiones y uso de IA) a partir de las tablas y CSV, y los mensajes de las diapositivas. También le pedí que pusiera los nombres en la auditoría cruzada. Queda declarado en la sección «Uso de IA» del informe. | `informe/informe.tex`, `informe/presentacion.tex`, `auditoria/resultados_auditoria.md` (`9c559f9`) |
 | Auditoría de lo nuevo de Tomás (14-dic) | A mi pedido, verificó los commits de Tomás del 13 y 14-dic: corrió pruebas y auditoría en un clon limpio, reprodujo el script de perfiles de equifinalidad y recalculó las cifras corregidas desde los CSV (sección 4) | (conversación; no cambió el repositorio) |
 | Integración del 14-dic (tarde) | Unió a `main` la rama de Tomás dos veces: reparó 23 comandos LaTeX dañados (`\t%}` en vez de `\,\%`, que comentaba el resto del párrafo) y, en la segunda, descartó las marcas `=======` y los párrafos duplicados con unidades erróneas (`d³/s`, `+ d`). Pasó mi cuaderno a LaTeX con `cuadernos()` en `informe/generar_tablas_y_anexos.py`. | `informe/informe.tex`, `informe/anexos/`, `informe/presentacion.tex`, `auditoria/resultados_auditoria.md` |
+| Exposición interactiva en HTML (14-dic) | Escribió el generador y la plantilla: 21 diapositivas con las figuras de `figuras/`, gráficos interactivos que leen los resultados ya calculados (vuelve a simular las soluciones V1 sin recalibrar), notas del expositor y preguntas probables. Los títulos de mis diapositivas son los mensajes que yo elegí; las cifras salen del informe y los CSV. | `informe/T3_202602_G02_presentacion.html`, `informe/presentacion_html/` (`3a504f7`) |
 | Formato LaTeX | Pasó mi texto a LaTeX (modo matemático, `\ref`, decimales con punto) y lo insertó en el informe, sin cambiar el contenido salvo tres ajustes que le pedí revisar (sección 5) | `informe/informe.tex` |
 
 Lo que la IA redactó el 13-dic sobre la equifinalidad (recuadro y ejemplo socrático 2) **ya no se publica**: Tomás lo dejó comentado el 14-dic y lo reemplaza con su propio texto.
@@ -97,6 +99,7 @@ Lo que la IA redactó el 13-dic sobre la equifinalidad (recuadro y ejemplo socr�
   - `codigo/experimentos/perfiles_equifinalidad.py` reproduce exactamente sus cinco CSV de `resultados/equifinalidad/perfiles/`.
   - El análisis con δ = 0.20 usa la misma muestra LHS que el del protocolo (42 804 conjuntos válidos, mismas métricas): 0 aceptables con δ = 0.05 (mejor NSE en A 0.760) y 37 con δ = 0.20. En el informe queda declarado como elegido después de ver la muestra.
   - Cifras que corrigió, recalculadas desde los CSV: recesión de 2011 con q_r = 0 y q_b = 41.7 mm (los 22.2 mm de U percolan a L); SWE máximo de U5 2592 mm en 1981 y 3988 mm en 1987 (M2) y 2785 mm en 1981 (M4b); q/P 0.694 en A y 0.697 en B; ET natural 312.3 − 140.7 ≈ 172 mm/año; KGE de M2 calibrado con KGE 0.884. Todas coinciden.
+- **Exposición en HTML (14-dic):** la IA comprobó que el NSE recalculado en B desde las series exportadas coincide con el informe (M1 −0.064, M2 0.797, M4a 0.790), que los balances del episodio de creciente dan lo mismo que en A4 (387 frente a 472 mm, q_b 64 %, ΔSWE −543 mm), cotejó las demás cifras contra `informe.tex` y los CSV, y recorrió las 21 diapositivas en el navegador sin errores. Me queda repasarla yo antes de exponer.
 
 ---
 
