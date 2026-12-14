@@ -44,6 +44,8 @@ Resumidas y en orden:
    - revisar qué subió Tomás en sus commits del 13 y 14-dic;
    - completar en mi ejemplo socrático cómo contribuyó la IA (§3A.6), con lo que yo le dije;
    - auditar lo nuevo de Tomás (equifinalidad «opción b» y cifras corregidas) y actualizar este registro.
+   - unir a `main` las ramas de Tomás (sus commits del 14-dic por la tarde) y reparar los comandos LaTeX dañados en su consolidación, que dejaban párrafos sin imprimir y marcas de conflicto;
+   - pasar mi cuaderno exportado al anexo del informe, proponerme los mensajes de mis cuatro diapositivas (los elegí yo entre la versión anterior y la propuesta) y unificar mi línea de la auditoría con la revisión del 14-dic.
 
 ---
 
@@ -58,6 +60,7 @@ Resumidas y en orden:
 | Apoyo en la interpretación de A1–A4 | Preparó un borrador inicial de referencia a partir de las tablas de `informe/tablas/` y `resultados/`. **No es el texto del informe:** la redacción final la escribí yo (ver abajo). | `informe/informe.tex` (secciones de Nash, tormentas, comparación M1–M2 y análisis profundo de M2) |
 | Resto de los recuadros del informe y la presentación | El 13-dic, por falta de tiempo, le pedí que redactara los recuadros que no eran míos (introducción, error corregido, balance, C1, M4b, firmas, sensibilidad, equifinalidad, B1, B3, conclusiones y uso de IA) a partir de las tablas y CSV, y los mensajes de las diapositivas. También le pedí que pusiera los nombres en la auditoría cruzada. Queda declarado en la sección «Uso de IA» del informe. | `informe/informe.tex`, `informe/presentacion.tex`, `auditoria/resultados_auditoria.md` (`9c559f9`) |
 | Auditoría de lo nuevo de Tomás (14-dic) | A mi pedido, verificó los commits de Tomás del 13 y 14-dic: corrió pruebas y auditoría en un clon limpio, reprodujo el script de perfiles de equifinalidad y recalculó las cifras corregidas desde los CSV (sección 4) | (conversación; no cambió el repositorio) |
+| Integración del 14-dic (tarde) | Unió a `main` la rama de Tomás dos veces: reparó 23 comandos LaTeX dañados (`\t%}` en vez de `\,\%`, que comentaba el resto del párrafo) y, en la segunda, descartó las marcas `=======` y los párrafos duplicados con unidades erróneas (`d³/s`, `+ d`). Pasó mi cuaderno a LaTeX con `cuadernos()` en `informe/generar_tablas_y_anexos.py`. | `informe/informe.tex`, `informe/anexos/`, `informe/presentacion.tex`, `auditoria/resultados_auditoria.md` |
 | Formato LaTeX | Pasó mi texto a LaTeX (modo matemático, `\ref`, decimales con punto) y lo insertó en el informe, sin cambiar el contenido salvo tres ajustes que le pedí revisar (sección 5) | `informe/informe.tex` |
 
 Lo que la IA redactó el 13-dic sobre la equifinalidad (recuadro y ejemplo socrático 2) **ya no se publica**: Tomás lo dejó comentado el 14-dic y lo reemplaza con su propio texto.

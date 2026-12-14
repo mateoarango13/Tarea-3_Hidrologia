@@ -258,3 +258,7 @@ encabezado de su archivo: A1–A4, Mateo Arango; B1–B3, Bryan Salazar; C1 y C2
 con su cuenta: cinco del 3 al 11-dic (`e7421af`, `339282b`, `98f8aef`, `0540938` y `6ec6e23`) y cuatro del
 13-dic entre las 23:34 y las 23:55 (`a950a48`, `82ac223`, `9c559f9` y `2743640`). Bryan no tiene commits propios.
 La tabla completa, commit por commit, está en `PASO_A_PASO_T3.md` («Historial de Git»).
+
+
+## 9. Actualización del 14-dic (autoría de cierre)
+Las reescrituras de secciones, la revisión cruzada de auditoría, la creación de `ia/registro_salazar.md`, la corrección de los 26 errores LaTeX y la recompilación de los PDF finales del 14-dic figuran realizadas por Tomás Gómez (integrante C).
