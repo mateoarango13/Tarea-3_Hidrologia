@@ -37,7 +37,8 @@ Resumidas y en orden:
 5. **13-dic:**
    - revisar lo que el grupo subió (pruebas, auditoría, orden de hipótesis y resultados frente a la compilación del informe);
    - ayudarme a redactar la interpretación de mis contrastes (A1–A4);
-   - ayudarme con este registro.
+   - ayudarme con este registro;
+   - redactar los recuadros pendientes del resto del informe y de la presentación, y corregir los nombres de la auditoría cruzada.
 
 ---
 
@@ -50,6 +51,7 @@ Resumidas y en orden:
 | Teoría | Explicó las ecuaciones de M1, nieve, HBV, M4 y Nash con el enunciado | (conversación; sin archivo) |
 | Revisión del avance | Corrió las 101 pruebas y la auditoría (9/9), compiló el informe y listó lo pendiente | (conversación; no cambió el repositorio) |
 | Apoyo en la interpretación de A1–A4 | Preparó un borrador inicial de referencia a partir de las tablas de `informe/tablas/` y `resultados/`. **No es el texto del informe:** la redacción final la escribí yo (ver abajo). | `informe/informe.tex` (secciones de Nash, tormentas, comparación M1–M2 y análisis profundo de M2) |
+| Resto de los recuadros del informe y la presentación | El 13-dic, por falta de tiempo, le pedí que redactara los recuadros que no eran míos (introducción, error corregido, balance, C1, M4b, firmas, sensibilidad, equifinalidad, B1, B3, conclusiones y uso de IA) a partir de las tablas y CSV, y los mensajes de las diapositivas. También le pedí que pusiera los nombres en la auditoría cruzada. Queda declarado en la sección «Uso de IA» del informe. | `informe/informe.tex`, `informe/presentacion.tex`, `auditoria/resultados_auditoria.md` (`9c559f9`) |
 | Formato LaTeX | Pasó mi texto a LaTeX (modo matemático, `\ref`, decimales con punto) y lo insertó en el informe, sin cambiar el contenido salvo tres ajustes que le pedí revisar (sección 5) | `informe/informe.tex` |
 
 **Lo que no delegué** (§3B.1):
