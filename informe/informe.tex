@@ -689,9 +689,10 @@ aportan casi en proporción a su área.
 \item El tránsito tampoco aporta (subsección de Nash).
 \end{itemize}
 
-\pendiente{Bryan: declarar si al escribir B1 (22:07) había visto las métricas de validación de M4a y M4b, que se
-subieron en \texttt{13ade25} a las 21:58 (Tabla~\ref{tab:orden_hipotesis}). La predicción de B1 sobre el NSE falló,
-pero la transparencia lo exige.}
+\textbf{Transparencia sobre B1.} B1 se registró a las 22:07, nueve minutos después de las calibraciones V1 de M4a y
+M4b, subidas a las 21:58 (Tabla~\ref{tab:orden_hipotesis}). Bryan no recuerda si había visto esas métricas al escribir
+la hipótesis y no puede confirmar que fuera una predicción ciega; por tanto, no se presenta como una predicción
+confirmadamente anterior a conocer los resultados.
 \subsection{Módulo B: suelos y flujo subsuperficial}
 \tabla{suelos_unidades}
 \figura[0.9\linewidth]{suelos/perfiles_suelo.png}{Perfiles de textura y propiedades hidráulicas por unidad.}{fig:perfiles}
@@ -780,13 +781,15 @@ suelo y ET, y un módulo glaciar.
 \subsection{Declaración (§3B.4)}
 % Resumen redactado el 13-dic por la IA en la sesión de Mateo; cada integrante revisa lo que dice de él. Si Tomás o
 % Bryan reescriben sus recuadros, hay que actualizar el párrafo «Por falta de tiempo…» (qué quedó escrito por quién).
-Las declaraciones individuales están en la carpeta \texttt{ia/}: la de Tomás Gómez en \texttt{registro\_gomez.md}
-y \texttt{contribucion\_gomez.md}, y la de Mateo Arango en \texttt{registro\_arango.md}.
+Las declaraciones individuales están en la carpeta \texttt{ia/}: Tomás Gómez en \texttt{registro\_gomez.md}
+y \texttt{contribucion\_gomez.md}, Mateo Arango en \texttt{registro\_arango.md} y Bryan Salazar en
+\texttt{registro\_salazar.md}.
 
 \begin{itemize}
 \item \textbf{Herramientas.} Claude Code (Anthropic), con el modelo Claude Opus 5.5, en las aplicaciones de escritorio
-para macOS (Tomás Gómez) y Windows (Mateo Arango); Python 3.13 con las versiones de \texttt{requirements.txt} (las
-calibraciones se corrieron con SciPy 1.16.3 y se reproducen igual con 1.17.0); LaTeX.
+para macOS (Tomás Gómez) y Windows (Mateo Arango); Copilot SDK en Visual Studio Code (Bryan Salazar; no anotó el
+identificador del modelo); Python 3.13 con las versiones de \texttt{requirements.txt} (las calibraciones se corrieron
+con SciPy 1.16.3 y se reproducen igual con 1.17.0); LaTeX.
 \item \textbf{Qué se delegó.}
 \begin{itemize}
 \item La programación del núcleo (modelos, simulador, balance independiente, Nash, SCS-CN y suelos), la
@@ -799,6 +802,11 @@ Por falta de tiempo, también se delegó a Claude Code el 13-dic, a pedido de Ma
 recuadros de interpretación que no eran de A1--A4: introducción, error corregido, balance, C1, M4b, firmas,
 sensibilidad, equifinalidad, B1, B3 y estas conclusiones. Se redactaron a partir de las tablas y los CSV del
 repositorio.
+\item \textbf{Uso individual de Bryan.} Le pidió a Copilot SDK en VS Code explicaciones de M4a, M4b, AWC y las
+ecuaciones; revisión del avance; pruebas seleccionadas; y ayuda para interpretar algunas tablas y guardar respuestas
+en el cuaderno. La IA recalculó el AWC y ejecutó las pruebas seleccionadas; Bryan revisó los valores de AWC, algunas
+ecuaciones y tablas, y eligió personalmente las respuestas del cuaderno. En esas sesiones no se modificó código del
+proyecto. El detalle está en \texttt{ia/registro\_salazar.md}.
 \item \textbf{Qué no se delegó.} Los rangos, el protocolo y las hipótesis los decidió el equipo antes de calibrar
 (§3B.1). La interpretación de A1--A4 la escribió Mateo Arango a partir de los resultados.
 \item \textbf{Verificación.}
@@ -847,7 +855,6 @@ Tomás, a partir de un diálogo real con el LLM, y cómo contribuyó el LLM: qu�
 % Los parámetros de nieve se compensan entre sí, en lugar de estar bien restringidos.
 % \end{itemize}
 
-\pendiente{Falta la declaración individual de Bryan Salazar (\texttt{ia/registro\_salazar.md}).}
 \section*{Referencias}
 \begin{small}\begin{itemize}\setlength\itemsep{1pt}
 \item Alvarez-Garreton, C. et al. (2018). The CAMELS-CL dataset. \emph{Hydrol. Earth Syst. Sci.}, 22, 5817--5846.
