@@ -762,10 +762,19 @@ _SIMBOLOS = {"₀": r"\textsubscript{0}", "₁": r"\textsubscript{1}", "₂": r"
              "≈": r"\(\approx\)", "±": r"\(\pm\)", "×": r"\(\times\)", "−": "-", "·": r"\(\cdot\)"}
 
 
-def _tex_cuaderno(s: str) -> str:
-    """Escapa texto plano del cuaderno exportado para LaTeX, sin cambiar su contenido."""
+def _tex_plano(s: str) -> str:
     s = "".join(dict(_ESCAPES).get(c, c) for c in s)
     return "".join(_SIMBOLOS.get(c, c) for c in s)
+
+
+def _tex_cuaderno(s: str) -> str:
+    """Escapa texto plano del cuaderno exportado para LaTeX, sin cambiar su contenido.
+
+    Las fórmulas que la página exporta entre $...$ pasan tal cual como \\( ... \\).
+    """
+    partes = re.split(r"(\$[^$]+\$)", s)
+    return "".join(r"\(" + x[1:-1] + r"\)" if x.startswith("$") and x.endswith("$") and len(x) > 2 else _tex_plano(x)
+                   for x in partes)
 
 
 def cuadernos():
