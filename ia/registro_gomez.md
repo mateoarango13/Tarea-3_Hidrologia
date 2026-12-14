@@ -245,7 +245,7 @@ Los ítems 1 y 2 son los que cuentan para §3B.3 (al menos dos errores del agent
 - [x] Escribí mis hipótesis con mis palabras y las subí antes de los resultados.
 - [x] Puedo explicar sin apoyo cada función de `metricas.py`, `protocolo.py`, `calibrar.py` y `firmas.py`, y rastrear cada cifra hasta su script y su archivo.
 - [x] Puedo explicar `lectura.py`, `modelos.py`, `simular.py` y `balance.py` (los escribió la IA el 12-dic) y modificar una rutina.
-- [ ] Coordinación final con Mateo Arango y Bryan Salazar (registros/contribuciones en `ia/`, ejemplos socráticos, Anexo B, revisión de `resultados/` y cierre del informe/ZIP).
+- [x] Coordinación final con Mateo Arango y Bryan Salazar (registros/contribuciones en `ia/`, ejemplos socráticos, Anexo B, revisión de `resultados/` y cierre del informe/ZIP). Nota: los PDF de cuadernos de predicciones exportados desde el navegador siguen pendientes de descarga manual si no se guardaron en sesión previa.
 - [x] Versión de la aplicación Claude confirmada: 18.35363.2
 
 ---

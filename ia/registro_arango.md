@@ -127,7 +127,7 @@ Dos afirmaciones del texto son **inferencias, no evidencia**, y así quedaron es
 - **Hipótesis inicial (A3):** con la misma T, la tormenta de 6 h tendría más volumen, pero un pico similar o menor que la de 1 h, porque la lluvia está más repartida.
 - **Evidencia:** el pico fue 22.0 frente a 14.4 m³/s (+53 %).
 - **Conclusión:** cuando llega el bloque más intenso (hora 1.5), la lluvia anterior ya satisfizo \(I_a\) y llenó parte de \(S\), así que ese bloque se convierte en escorrentía con mucha más eficiencia. El reparto de la lluvia no reduce el pico; el orden de los bloques importa más.
-- **Cómo contribuyó el LLM:** hablé con la IA sobre por qué el pico salió mayor de lo que predije, y comprobé la explicación con los resultados de las tormentas (`tab:tormentas`) antes de aceptarla.
+- **Cómo contribuyó el LLM:** hablé con la IA sobre por qué el pico salió mayor de lo que predije. Cuestionó mi idea del reparto uniforme y me pidió contrastar \(I_a\) y \(S\) antes y después del bloque intenso; acepté ese chequeo de la secuencia, descarté un error numérico y comprobé la explicación con los resultados de las tormentas (`tab:tormentas`) antes de aceptarla.
 
 ---
 
