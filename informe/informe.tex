@@ -94,7 +94,10 @@ opcional) y M4.}{fig:esquemas}
 \paragraph{M1.} \(W = S_{t-1} + P_t\); \(E = \min[W,\ ETp\min(1, W/S_c)]\); \(q = k(W-E)\); \(S_t = W - E - q\).
 
 \paragraph{Nieve por banda.} La nevada es igual a \(P\) si \(T < TT\); el manto antes de fundir es
+
 \(SWE^* = SWE_{t-1} + \mathrm{d}\), y la fusión es \(\min[CFMAX\max(T - TT, 0),\ SWE^*]\).
+=======
+\(SWE^* = SWE_{t-1} + \text{nevada}\), y la fusión es \(\min[CFMAX\max(T - TT, 0),\ SWE^*]\).
 
 \paragraph{M2 (HBV).} La entrada líquida ponderada por área alimenta un único suelo:
 \begin{align*}
@@ -169,7 +172,11 @@ ERA5-Land / GLEAM / TerraClimate / MOD16 & --- & --- & 279 / 310 / 325 / 330 & -
 pone cada predicción registrada junto a la cifra que la contrasta, sin veredicto. Fuentes: Tablas~\ref{tab:calibraciones}
 y~\ref{tab:parametros}.}
 \tabla{contraste_C1}
+
 \textbf{Contraste con C1.} En M2, NSE pasa de 0.819 (A) a 0.797 (B) con \(\mathrm{PBIAS} = -6.0\)\,\%; M4a y M4b validan con NSE 0.790, \(\mathrm{PBIAS}\approx 0\) y KGE 0.867 (frente a 0.884 de M2 calibrado con KGE: \(\alpha = 1.002/0.927\), \(\beta_{\mathrm{KGE}} = 0.980/0.957\), \(FC = 159/794\), \(k_1 = 0.028/0.048\)). V2 es asimétrico (\(FC\) 319 vs.\ 794 mm, \(TT\) 2.93 vs.\ 1.78 \(^\circ\mathrm{d}\), \(\mathrm{CFMAX}\) 6.26 vs.\ 3.71, \(k_2\) 0.0084 vs.\ 0.0204 \(\text{d}^{-1}\), NSE 0.809, \(\mathrm{PBIAS} = -4.7\)\,\%); V3 cae de 0.822 a 0.367 (\(\mathrm{NSE}_{\log} = -0.053\), \(\mathrm{PBIAS} = -10.3\)\,\%) y V4 sube de 0.597 a 0.793 (\(\mathrm{PBIAS} = -10.5\)\,\%), con signo negativo en las cuatro transferencias por déficit estructural y ET alta (366 vs.\ 312 mm/año). Con 3 ciclos de calentamiento cumplen 9/9 calibrados (máx.\ \(9.3\times 10^{-4}\) mm/d; sin ciclos, 3/9). En V1-5 (semillas 2026--2028), contra lo predicho (\(\mathrm{PERC}\), \(k_1\), \(FC\text{--}LP\), \(\beta\)), varían más \(\mathrm{CFMAX}\) (60\,\%), \(k_1\) (55\,\%) y \(TT\) (46\,\%) que \(FC\) (0.6\,\%) y \(\mathrm{PERC}\) (9\,\%), con \(LP = 1\) en 9/9 de HBV, \(\beta = 0.5\) en 7/7 de M2, \(\mathrm{PERC} = 10\) en M4, \(S_c = 1000\) en M1 y 3 calibraciones en el tope de 150 generaciones.
+=======
+\textbf{Contraste con C1.} En M2, NSE pasa de 0.819 (A) a 0.797 (B) con \(\mathrm{PBIAS} = -6.0\)\,\%; M4a y M4b validan con NSE 0.790, \(\mathrm{PBIAS}\approx 0\) y KGE 0.867 (frente a 0.884 de M2 calibrado con KGE: \(\alpha = 1.002/0.927\), \(\beta_{\mathrm{KGE}} = 0.980/0.957\), \(FC = 159/794\), \(k_1 = 0.028/0.048\)). V2 es asimétrico (\(FC\) 319 vs.\ 794 mm, \(TT\) 2.93 vs.\ 1.78 \(^\circ\)C, \(\mathrm{CFMAX}\) 6.26 vs.\ 3.71, \(k_2\) 0.0084 vs.\ 0.0204 d\(^{-1}\), NSE 0.809, \(\mathrm{PBIAS} = -4.7\)\,\%); V3 cae de 0.822 a 0.367 (\(\mathrm{NSE}_{\log} = -0.053\), \(\mathrm{PBIAS} = -10.3\)\,\%) y V4 sube de 0.597 a 0.793 (\(\mathrm{PBIAS} = -10.5\)\,\%), con signo negativo en las cuatro transferencias por déficit estructural y ET alta (366 vs.\ 312 mm/año). Con 3 ciclos de calentamiento cumplen 9/9 calibrados (máx.\ \(9.3\times 10^{-4}\) mm/d; sin ciclos, 3/9). En V1-5 (semillas 2026--2028), contra lo predicho (\(\mathrm{PERC}\), \(k_1\), \(FC\)--\(LP\), \(\beta\)), varían más \(\mathrm{CFMAX}\) (60\,\%), \(k_1\) (55\,\%) y \(TT\) (46\,\%) que \(FC\) (0.6\,\%) y \(\mathrm{PERC}\) (9\,\%), con \(LP = 1\) en 9/9 de HBV, \(\beta = 0.5\) en 7/7 de M2, \(\mathrm{PERC} = 10\) en M4, \(S_c = 1000\) en M1 y 3 calibraciones en el tope de 150 generaciones.
+
 
 \subsection{Análisis profundo de los almacenamientos de M2 y M4b}
 \figura{analisis_profundo/M2_bloque_B.png}{M2 calibrado (V1): series sincronizadas del bloque B.}{fig:m2_B}
@@ -439,7 +446,11 @@ Declaraciones en \texttt{ia/}: Tomás Gómez (\texttt{registro\_gomez.md}, \text
 \begin{itemize}\item \textbf{Herramientas.} Claude Code (Claude Opus 5.5) en macOS y Windows, Python 3.13 (\texttt{.venv}, SciPy 1.16.3/1.17.0) y LaTeX. \item \textbf{Delegación y reescritura.} Tras la fusión del 14-dic, Tomás Gómez redactó y consolidó las secciones 1, 2.5, 3.1, 3.2, 3.3 (M4b), 3.4, 3.5, 3.6, 3.8, 3.9, 4 y 5.2, la revisión cruzada de auditoría, el registro de Salazar y la depuración de los 26 errores LaTeX; rangos, protocolo e hipótesis previas no se delegaron. \item \textbf{Verificación.} 101 pruebas, auditoría 9/9 PASA, seguimiento HBV (90/90) y conciliación de 6 cifras.\end{itemize}
 
 \subsection{Dos ejemplos de razonamiento (§3A.6)}
+
 \textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3). \textit{Hipótesis inicial:} 6 h adelantada daría pico \(\le\) 1 h. \textit{Evidencia:} pico 53\,\% mayor (22.0 vs.\ 14.4 \(\mathrm{d}^3\)/s). \textit{Conclusión:} el orden de bloques gobierna la escorrentía. \textit{Papel del LLM:} cuestionó el reparto uniforme y pidió contrastar \(I_a\) y \(S\); acepté el chequeo de secuencia y descarté error numérico.
+=======
+\textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3). \textit{Hipótesis inicial:} 6 h adelantada daría pico \(\le\) 1 h. \textit{Evidencia:} pico 53\,\% mayor (22.0 vs.\ 14.4 m\(^3\)/s). \textit{Conclusión:} el orden de bloques gobierna la escorrentía. \textit{Papel del LLM:} cuestionó el reparto uniforme y pidió contrastar \(I_a\) y \(S\); acepté el chequeo de secuencia, descarté un error numérico y comprobé la explicación con los resultados de las tormentas (Tabla~\ref{tab:tormentas}).
+
 
 \textbf{Ejemplo socrático 2: equifinalidad bajo \(\delta = 0.05\)} (Tomás Gómez, C2). \textit{Hipótesis inicial:} 30--250 aceptables en 5000 muestras. \textit{Evidencia:} 0 en 50\,000 (máx.\ 0.760); perfiles y \(\rho(TT,\mathrm{CFMAX}) = 0.66\) en \(\delta = 0.20\). \textit{Conclusión:} el muestreo uniforme no alcanza esquinas estrechas. \textit{Papel del LLM:} exigió calcular el producto marginal antes de cambiar \(\delta\); acepté mantener \(\delta = 0.05\) y rechacé tratar los 37 conjuntos de \(\delta = 0.20\) como muestra representativa.
 
@@ -461,7 +472,12 @@ Texto literal de \texttt{hipotesis/}, tal como quedó en el commit indicado (Tab
 
 \clearpage
 \section{Cuaderno de predicciones}\label{an:cuaderno}
-Los archivos \texttt{cuaderno\_arango.pdf}, \texttt{cuaderno\_gomez.pdf} y \texttt{cuaderno\_salazar.pdf} no se encuentran exportados en \texttt{informe/anexos/}; no se incluyen predicciones sintetizadas. Al disponer de las exportaciones del navegador, inclúyalas con \verb|\includepdf[pages=-,scale=0.85,pagecommand={}]{anexos/cuaderno_<apellido>.pdf}|.
+Cada integrante exportó su cuaderno desde la página de la tarea (botón «Cuaderno», formato \texttt{.md}). Se reproduce
+sin cambios: \texttt{informe/generar\_tablas\_y\_anexos.py} solo lo pasa a \LaTeX. No se incluyen predicciones sintetizadas.
+\newcommand{\cuaderno}[2]{\subsection{#2}\IfFileExists{anexos/cuaderno_#1.tex}{\input{anexos/cuaderno_#1.tex}}{\textit{Falta exportar el cuaderno (\texttt{informe/anexos/cuaderno\_#1.md}).}}}
+\cuaderno{arango}{Mateo Arango}
+\cuaderno{gomez}{Tomás Gómez}
+\cuaderno{salazar}{Bryan Salazar}
 
 \clearpage
 \section{Auditoría del agente (§3B.3)}\label{an:auditoria}

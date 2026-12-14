@@ -35,7 +35,7 @@
 \end{frame}
 
 \begin{frame}{Datos y balance de largo plazo}\centering\fig[0.62\textheight]{balance_largo_plazo/budyko_fu.png}
-\mensaje{Con CR2MET v2.5, \(C = 0.70\) y la ET de cierre (312 mm/año) cae dentro de los productos (279--330). Con v2.0 serían 92 mm/año, inverosímil. Los consumos (\(\le 141\) mm/año) hacen de 312 una cota superior de la ET natural.}\end{frame}
+\mensaje{Con CR2MET v2.5 el balance cierra: \(C = 0.70\) y \(P - q = 312\) mm/año, dentro de los productos de ET (279--330). Con v2.0 la ET daría 92 mm/año, imposible con una ETo de 896.}\end{frame}
 
 \begin{frame}{Modelos}\centering\fig[0.78\textheight]{esquemas/esquemas_modelos.png}\end{frame}
 
@@ -61,13 +61,13 @@
 \mensaje{Los HBV reproducen el volumen (M4) y la recesión de invierno (48--52 frente a 50 d). Subestiman los picos (3.8--4.6 frente a 5.4 mm/d) y \(Q_{95}\), y receden muy lento en verano. M1 solo se acerca en \(Q_{95}\).}\end{frame}
 
 \begin{frame}{Almacenamientos de M2 en una creciente}\centering\fig[0.72\textheight]{analisis_profundo/M2_creciente.png}
-\mensaje{\textbf{A4:} la creciente la inicia la fusión (SWE \(-543\) mm), pero la sostiene \(L\) (\(q_b\) = 64\,\% del caudal), no \(U\). \(\tau_L = 48\) d \(\approx\) recesión observada (50 d). En U5 la nieve se acumula por años: un «glaciar ficticio».}\end{frame}
+\mensaje{\textbf{A4:} la fusión arranca la creciente (el manto pierde 543 mm), pero quien la sostiene es el reservorio lento \(L\) (64\,\% del caudal), no \(U\). Su \(\tau = 48\) d coincide con la recesión observada (50 d).}\end{frame}
 
 \begin{frame}{M4b: nieve y suelo por unidad de elevación}\centering\fig[0.62\textheight]{analisis_profundo/M4b_unidades_bloque_B.png}
 \mensaje{\textbf{B2:} desfase altitudinal claro: \(SM/FC\) máximo en julio en U1 y de enero a marzo en U5; U5 acumula nieve por años. \textbf{B1:} M4a no mejora el NSE (0.790 frente a 0.797), pero corrige el volumen (PBIAS 0\,\%) y la ET. Los suelos no aportan: M4b = M4a.}\end{frame}
 
 \begin{frame}{M1 frente a M2}\centering\fig[0.55\textheight]{comparaciones/M1_vs_M2.png}
-\mensaje{\textbf{A2:} sin nieve, M1 retrasa el agua con \(\tau \approx 400\) d y la pierde por ET: NSE \(-0.06\) frente a 0.80, PBIAS \(-25\)\,\% y la mitad del caudal llega dos meses antes. El proceso que más aporta es la nieve.}\end{frame}
+\mensaje{\textbf{A2:} M1 no tiene nieve, así que retiene el agua \(\sim 400\) días y la pierde por ET (NSE \(-0.06\), PBIAS \(-25\)\,\%). M2 la guarda como nieve hasta el verano (NSE 0.80): la nieve es el proceso que más aporta.}\end{frame}
 
 \begin{frame}{Sensibilidad}\centering\fig[0.66\textheight]{sensibilidad/sensibilidad_M2.png}
 \mensaje{Elasticidad a P de 1.24--1.27, dentro de lo predicho; unas 5 veces la de ETp. \(k_2\) domina el estiaje (\(Q_{95}\) +38\,\% con \(k_2\) \(-50\)\,\%). Falló FC: \(\pm 50\)\,\% cambia el caudal menos de 1\,\%.}\end{frame}
@@ -89,7 +89,7 @@
 \column{0.5\textwidth}\centering\fig[0.5\textheight]{nash/creciente_B.png}
 \column{0.5\textwidth}\centering\fig[0.5\textheight]{tormentas_scs/tormenta_T10_d1h_centrado.png}
 \end{columns}
-\mensaje{\textbf{A1:} Nash calibrado colapsa a \(k = 0.1\) d (NSE igual, 0.797): es redundante con \(U\) (\(\tau_U = 20\) d) y el 94\,\% del caudal sale de \(L\).\\ \textbf{A3:} la humedad antecedente cambia \(Q_p\) de \(-71\) a \(+70\)\,\%; la tormenta de 6 h dio un pico 53\,\% mayor (predicción fallida).}\end{frame}
+\mensaje{\textbf{A1:} Nash sobra a escala diaria: se calibra a \(k = 0.1\) d y el NSE no cambia (0.797), porque \(U\) ya amortigua y el 94\,\% del caudal sale de \(L\).\\ \textbf{A3:} la humedad antecedente cambia el pico de \(-71\) a \(+70\)\,\%, y la tormenta de 6 h dio un pico 53\,\% mayor de lo que predije.}\end{frame}
 
 \begin{frame}{Conclusiones y uso de IA}\begin{itemize}\small
 \item La nieve es el proceso indispensable; Nash y la información de suelos no aportan.
