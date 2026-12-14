@@ -1,0 +1,21 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/equifinalidad/. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Cuánto restringe el caudal a cada parámetro de M2 alrededor del óptimo de V1.}\label{tab:restriccion}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Parám. & Unidad & Rango & Óptimo & Posición & \% ($\delta$ 0.05) & \% ($\delta$ 0.20) & 50 mejores & 37 aceptables & \% del rango \\
+\midrule
+FC & mm & 20--800 & 794 & 0.99 & 100 & 100 & 0.55 & 130--795 & 85 \\
+$\beta$ & -- & 0.50--6.00 & 0.50 & 0.00 & 9 & 32 & 0.03 & 0.51--1.10 & 11 \\
+LP & -- & 0.100--1.000 & 1.000 & 1.00 & 45 & 77 & 0.81 & 0.478--0.994 & 57 \\
+PERC & mm/d & 0.00--10.00 & 4.80 & 0.48 & 81 & 100 & 0.84 & 2.40--9.97 & 76 \\
+$k_1$ & 1/d & 0.010--0.990 & 0.048 & 0.04 & 12 & 40 & 0.38 & 0.032--0.913 & 90 \\
+$k_2$ & 1/d & 0.001--0.300 & 0.020 & 0.07 & 8 & 15 & 0.11 & 0.009--0.078 & 23 \\
+TT & °C & $-$2.00--3.00 & 1.78 & 0.76 & 37 & 64 & 0.78 & $-$0.32--2.95 & 65 \\
+CFMAX & mm/(°C·d) & 1.00--10.00 & 3.71 & 0.30 & 26 & 65 & 0.21 & 1.60--9.83 & 91 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\raggedright «Posición»: lugar del óptimo en su rango (0, borde inferior; 1, borde superior). «\% ($\delta$)»: porcentaje del rango en que el NSE en A sigue sobre el umbral si se mueve solo ese parámetro y los otros siete quedan en el óptimo (Figura~\ref{fig:perfiles_nse}; con $k_1$ y $k_2$ cuenta además $k_2 < k_1$). «50 mejores»: posición mediana del parámetro en los 50 conjuntos con mayor NSE en A de la muestra de 50\,000 (NSE en A de 0.606 a 0.760). «37 aceptables»: mínimo y máximo en el análisis complementario con $\delta = 0.20$, elegido después de ver la muestra. Si los parámetros no se compensaran entre sí, la fracción aceptable del espacio sería el producto de las fracciones: $3.0 \times 10^{-5}$ con $\delta = 0.05$ (unos 1.5 conjuntos esperados en 50\,000) y $6.2 \times 10^{-3}$ con $\delta = 0.20$ (unos 308). Fuente: \texttt{resultados/equifinalidad/perfiles/} y \texttt{delta\_0.20/}.}
+\end{table}

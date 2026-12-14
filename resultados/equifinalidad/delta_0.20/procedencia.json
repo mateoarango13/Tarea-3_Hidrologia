@@ -1,0 +1,21 @@
+{
+  "commit": "eb1c251",
+  "hipotesis": [
+    "hipotesis/C2_sensibilidad_equifinalidad.md"
+  ],
+  "soluciones": [
+    "V1_M2_s2026.json"
+  ],
+  "modo_prueba_caudal_sintetico": false,
+  "fecha": "2026-12-13T06:32:22",
+  "n_muestra": 50000,
+  "semilla": 2026,
+  "descartados_k2_mayor_k1": 7196,
+  "n_validos": 42804,
+  "NSE_optimo_V1_M2": 0.8191823836484643,
+  "delta_NSE": 0.2,
+  "umbral_NSE": 0.6191823836484642,
+  "n_aceptables": 37,
+  "minimo_requerido": 20,
+  "suficientes": true
+}

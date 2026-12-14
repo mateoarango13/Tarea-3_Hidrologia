@@ -1,0 +1,29 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/ e hipotesis/. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Hipótesis C1: cada predicción registrada (commit \texttt{ae3e30c}) junto a la cifra que la contrasta. El veredicto y el porqué van en el texto.}\label{tab:contraste_C1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\toprule
+Ítem & Predicción registrada (resumida del archivo) & Resultado (cifras medidas) \\
+\midrule
+Calen\-tamiento & Decisión: 3 ciclos previos; tras calibrar, confirmar $|\Delta q| < 0.01$ mm/d al 31-mar-1981 en los conjuntos calibrados & Con 3 ciclos cumplen 9 de 9 conjuntos calibrados (máximo $9.3 \times 10^{-4}$ mm/d); sin ciclos cumplirían 3 de 9 (máximo 0.234 mm/d). Tabla~\ref{tab:calentamiento_cal} \\
+V1-1 & NSE en B menor que en A en M2, M4a y M4b (caída de 0.05 a 0.15), aceptable (0.55 a 0.75) & NSE A $\to$ B (cambio): M2 0.819 $\to$ 0.797 ($-$0.022); M4a 0.828 $\to$ 0.790 ($-$0.039); M4b 0.828 $\to$ 0.790 ($-$0.038) \\
+V1-1 & M1 con NSE muy bajo o cercano a cero en A y B, y más pobre en B & M1: NSE A $-$0.061; NSE B $-$0.064 \\
+V1-2 & PBIAS en B ligeramente negativo en los HBV ($-5$ a $-12$\,\%) & PBIAS B: M2 $-$6.0; M4a $-$0.03; M4b $-$0.1 (\%) \\
+V1-3 & M2, M4a y M4b superan ampliamente a M1 en validación & NSE B: M1 $-$0.064; M2 0.797; M4a 0.790; M4b 0.790 \\
+V1-3 & M4a valida algo mejor que M2 (+0.02 a +0.08 de NSE) & NSE B de M4a menos el de M2: $-$0.008 (M2 con semilla 2027: NSE B 0.805) \\
+V1-3 & M4b prácticamente igual a M4a (diferencia $< 0.01$--$0.02$) & NSE B de M4b menos el de M4a: 0.0002 \\
+V1-5 & Peor restringidos: PERC, $k_1$, el par FC--LP y $\beta$ & Variación entre las semillas 2026--2028 de M2 · V1 (máximo/mínimo $-$ 1): CFMAX 60\,\%, $k_1$ 55\,\%, TT 46\,\%, $k_2$ 11\,\%, PERC 9\,\%, FC 0.6\,\%; $\beta$ y LP en el borde del rango en las tres. Perfiles: Tabla~\ref{tab:restriccion} \\
+V2 & No simétrico: FC menor y/o LP mayor (o $\beta$ menor); CFMAX distinto o TT algo más bajo & V2 y V1: FC 319 y 794 mm; LP 0.999 y 1.000; $\beta$ 0.50 y 0.50; TT 2.93 y 1.78 °C; CFMAX 6.26 y 3.71 \\
+V2 & En A, PBIAS positivo (+5 a +12\,\%) y NSE algo menor o similar al de V1 en B & V2 validado en A: PBIAS $-$4.7\,\%; NSE 0.809 (V1 en B: 0.797) \\
+V3 & Húmedos $\to$ secos: PBIAS de $-10$ a $-25$\,\%; caída fuerte de NSE y de NSE$_{\log}$ & NSE 0.822 $\to$ 0.367; NSE$_{\log}$ 0.784 $\to$ $-$0.053; PBIAS en secos $-$10.3\,\% \\
+V4 & Secos $\to$ húmedos: PBIAS de +10 a +20\,\%; NSE de validación más estable que en V3 & NSE 0.597 $\to$ 0.793; PBIAS en húmedos $-$10.5\,\% \\
+V3, V4 & V3 es la transferencia más difícil & NSE de validación: V3 0.367; V4 0.793 \\
+KGE & $\alpha$ más cercano a 1; $\beta_{\mathrm{KGE}}$ muy cercano a 1 en A & En A, con KGE y con NSE: $\alpha$ 1.002 y 0.927; $\beta_{\mathrm{KGE}}$ 0.980 y 0.957 \\
+KGE & NSE baja de 0.01 a 0.04; NSE$_{\log}$ igual o algo mayor & Con KGE y con NSE: NSE A 0.812 y 0.819; NSE B 0.803 y 0.797; NSE$_{\log}$ B 0.652 y 0.644 \\
+KGE & $k_1$ más alto y/o CFMAX mayor (o FC menor) & Con KGE y con NSE: $k_1$ 0.028 y 0.048 1/d; CFMAX 5.92 y 3.71; FC 159 y 794 mm \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\raggedright Ítems con la numeración de \texttt{hipotesis/C1\_calibracion\_V1-V4.md}. M2 · V1 es la semilla 2026 salvo que se diga otra. Fuente: \texttt{resultados/tabla\_final/parametros\_metricas.csv} y \texttt{resultados/calentamiento/}.}
+\end{table}

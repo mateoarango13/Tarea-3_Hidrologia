@@ -1,0 +1,9 @@
+,valor
+NSE_optimo_V1_M2,0.8191823836484643
+n_puntos_por_parametro,121
+producto_fracciones_delta_0.05,3.0492013362428015e-05
+aceptables_esperados_en_50000_delta_0.05,1.5246006681214008
+producto_fracciones_delta_0.20,0.006152771265780784
+aceptables_esperados_en_50000_delta_0.20,307.6385632890392
+NSE_A_de_los_50_mejores_LHS,0.606 a 0.760
+fraccion_muestra_LHS_con_NSE_A_negativo,0.8603635174282778

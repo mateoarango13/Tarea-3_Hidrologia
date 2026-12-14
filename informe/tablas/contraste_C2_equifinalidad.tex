@@ -1,0 +1,17 @@
+% Generado por informe/generar_tablas_y_anexos.py a partir de resultados/ e hipotesis/. No editar a mano.
+\begin{table}[H]\centering
+\scriptsize
+\caption{Hipótesis C2, equifinalidad: cada predicción registrada (commit \texttt{20915f3}) junto a la cifra que la contrasta.}\label{tab:contraste_C2e}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.085\linewidth}>{\raggedright\arraybackslash}p{0.34\linewidth}>{\raggedright\arraybackslash}p{0.5\linewidth}}
+\toprule
+Ítem & Predicción registrada (resumida del archivo) & Resultado (cifras medidas) \\
+\midrule
+1 & Entre 30 y 250 conjuntos aceptables con $\delta = 0.05$ en 5000 muestras (1 a 5\,\% de los válidos) & 0 con 5000 y 0 con 50\,000 (42\,804 válidos). Mejor NSE en A de la muestra: 0.760; umbral: 0.769 \\
+2 & Mejor restringidos TT, CFMAX y $k_2$; FC, LP, $\beta$, PERC y $k_1$ ocupan buena parte de su rango & Perfiles, \% del rango sobre el umbral con $\delta = 0.05$: $k_2$ 8, $\beta$ 9, $k_1$ 12, CFMAX 26, TT 37, LP 45, PERC 81, FC 100. Los 37 conjuntos con $\delta = 0.20$, \% del rango que abarcan: $\beta$ 11, $k_2$ 23, LP 57, TT 65, PERC 76, FC 85, $k_1$ 90, CFMAX 91 \\
+3 & Correlación negativa FC--LP (o positiva según el régimen); positiva TT--CFMAX; compensación entre PERC, $k_1$ y $k_2$ & Spearman entre los 37 conjuntos con $\delta = 0.20$ (con $n = 37$, $|\rho| > 0.32$ difiere de cero al 5\,\%). Parejas previstas: FC--LP 0.20; TT--CFMAX 0.66; PERC--$k_1$ 0.20; PERC--$k_2$ $-$0.09; $k_1$--$k_2$ 0.62. Las demás con $|\rho| > 0.32$: $\beta$--LP 0.42; $k_1$--CFMAX $-$0.56; $k_2$--CFMAX $-$0.41. Sin ninguna relación real, de las 28 parejas saldrían unas 1.4 así por azar. En toda la muestra válida, $\rho(k_1, k_2) = 0.16$ solo por la restricción $k_2 < k_1$ \\
+4 & Envolventes estrechas para q, intermedias para la ET y muy anchas para SM (y el reparto entre U y L) & Medias del bloque B en los 37 conjuntos, máximo dividido por mínimo: q 1.35; ET 1.41; SM/FC 1.95; SM 10.4; L 10.2; SWE 19.8 (Tabla~\ref{tab:estados_aceptables} y Figura~\ref{fig:envolventes}) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\raggedright C2 se escribió para 5000 muestras; se usaron 50\,000 porque con 5000 no hubo aceptables (§6.3). Las filas 2 a 4 usan el análisis complementario con $\delta = 0.20$, elegido después de ver la muestra: no es el criterio del protocolo. Fuente: \texttt{resultados/equifinalidad/}.}
+\end{table}
