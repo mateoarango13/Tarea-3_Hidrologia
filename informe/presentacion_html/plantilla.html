@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exposición Tarea 3 · G02 · Modelación hidrológica del Maipo</title>
+<!-- Archivo autocontenido: lo genera informe/presentacion_html/armar_presentacion.py a partir de esta plantilla.
+     Las figuras de figuras/ van en base64 y los datos (datos.json, de preparar_datos.py) van en línea. -->
+<style>
+:root {
+  --bg: #dfe6ea; --stage: #fbfaf6; --panel: #ffffff; --line: #e3e1d8;
+  --ink: #0e2433; --ink2: #3c5263; --ink3: #85939d;
+  --acc: #1f6fa3; --acc2: #0a9c8c; --warm: #e0603a; --gold: #e3a13a; --bad: #c4374b; --vio: #7a5bb5;
+  --acc-soft: rgba(31,111,163,.10); --warm-soft: rgba(224,96,58,.10); --gold-soft: rgba(227,161,58,.14);
+  --sec: var(--acc); --sec-soft: var(--acc-soft);
+  --c-obs: #0e2433; --c-m1: #c4374b; --c-m2: #1f6fa3; --c-m4a: #0a9c8c; --c-m4b: #e3a13a;
+  --c-swe: #6fb6e3; --c-sm: #8a6d3b; --c-u: #e0603a; --c-l: #0a9c8c;
+  --fig-bg: #ffffff; --shadow: 0 18px 50px rgba(14,36,51,.16);
+}
+:root[data-theme="dark"] {
+  --bg: #050c14; --stage: #0b1824; --panel: #112434; --line: #1f3a4f;
+  --ink: #edf4f8; --ink2: #b0c3cf; --ink3: #7590a0;
+  --acc: #5cb2ec; --acc2: #2fd2bd; --warm: #f2825d; --gold: #f2bd5c; --bad: #f06a7c; --vio: #a88be0;
+  --acc-soft: rgba(92,178,236,.14); --warm-soft: rgba(242,130,93,.14); --gold-soft: rgba(242,189,92,.14);
+  --c-obs: #edf4f8; --c-m1: #f06a7c; --c-m2: #5cb2ec; --c-m4a: #2fd2bd; --c-m4b: #f2bd5c;
+  --c-swe: #9fd4f5; --c-sm: #c9a46a; --c-u: #f2825d; --c-l: #2fd2bd;
+  --fig-bg: #ffffff; --shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { width: 1600px; height: 900px; background: var(--stage); box-shadow: var(--shadow); border-radius: 10px; position: relative; overflow: hidden; transform-origin: center center; flex: 0 0 auto; }
+.slide { position: absolute; inset: 0; padding: 42px 60px 62px; display: none; flex-direction: column; }
+.slide.active { display: flex; animation: entra .3s ease; }
+@keyframes entra { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+/* Secciones: cuenca (azul glaciar), modelos (violeta), núcleo (azul), módulos (turquesa), cierre (oro) */
+.slide.s-cuenca { --sec: var(--acc); --sec-soft: var(--acc-soft); background: linear-gradient(170deg, #d9eaf6 0%, #eef5fa 45%, #f6f9fb 100%); }
+.slide.s-modelos { --sec: var(--vio); --sec-soft: rgba(122,91,181,.10); background: linear-gradient(170deg, #e9e2f5 0%, #f4f1f9 45%, #f8f7fb 100%); }
+.slide.s-nucleo { --sec: var(--acc); --sec-soft: var(--acc-soft); background: linear-gradient(170deg, #dbe8f2 0%, #f1f5f8 50%, #f8f9f7 100%); }
+.slide.s-modulos { --sec: var(--acc2); --sec-soft: rgba(10,156,140,.10); background: linear-gradient(170deg, #d3f0e8 0%, #eef8f4 45%, #f8f6ee 100%); }
+.slide.s-cierre { --sec: var(--gold); --sec-soft: var(--gold-soft); background: linear-gradient(170deg, #f8e7c4 0%, #fcf5e6 50%, #fbf8f0 100%); }
+:root[data-theme="dark"] .slide.s-cuenca, :root[data-theme="dark"] .slide.s-nucleo { background: linear-gradient(170deg, #0c2234 0%, #0b1a28 60%, #0a1622 100%); }
+:root[data-theme="dark"] .slide.s-modelos { background: linear-gradient(170deg, #1c1530 0%, #121424 60%, #0d1420 100%); }
+:root[data-theme="dark"] .slide.s-modulos { background: linear-gradient(170deg, #062823 0%, #0a1d1d 60%, #0d1617 100%); }
+:root[data-theme="dark"] .slide.s-cierre { background: linear-gradient(170deg, #2a1f0b 0%, #17140c 60%, #121212 100%); }
+.slide .card { background: rgba(255,255,255,.84); }
+:root[data-theme="dark"] .slide .card { background: rgba(17,36,52,.88); border-color: var(--line); }
+.slide::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--sec), transparent 70%); z-index: 2; }
+.slide > * { position: relative; z-index: 1; }
+.kicker { font-size: 15px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sec); display: flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--sec); transform: rotate(45deg); }
+.kicker .who { margin-left: auto; font-size: 13px; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; background: var(--sec-soft); color: var(--sec); }
+h1 { font-size: 56px; line-height: 1.08; letter-spacing: -.02em; }
+h2 { font-size: 33px; line-height: 1.18; letter-spacing: -.01em; margin: 6px 0 16px; max-width: 1440px; color: var(--ink); }
+h3 { font-size: 19px; margin-bottom: 8px; }
+p, li { font-size: 18px; line-height: 1.5; color: var(--ink2); }
+ul.l { padding-left: 20px; } ul.l li { margin: 3px 0; }
+b, strong { color: var(--ink); }
+.grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; }
+.grid.even { grid-template-columns: 1fr 1fr; }
+.grid.r { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.grid.three { grid-template-columns: repeat(3, 1fr); }
+.col { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; box-shadow: 0 2px 10px rgba(14,36,51,.05); }
+.card.grow, .grow { flex: 1; min-height: 0; }
+.fig { flex: 1; min-width: 0; min-height: 0; width: 100%; height: 100%; object-fit: contain; background: var(--fig-bg); border-radius: 8px; border: 1px solid var(--line); cursor: zoom-in; padding: 4px; }
+.figbox { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.src { font-size: 13px; color: var(--ink3); font-family: Consolas, "Cascadia Mono", monospace; }
+.metrics { display: grid; gap: 0; }
+.metrics div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid color-mix(in srgb, var(--sec) 20%, transparent); }
+.metrics span { font-size: 16px; color: var(--ink2); }
+.metrics b { font-size: 18px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.take { border-left: 4px solid var(--sec); padding: 6px 0 6px 14px; font-size: 18px; color: var(--ink); line-height: 1.5; }
+.warn { background: var(--warm-soft); border-left: 4px solid var(--warm); padding: 9px 14px; border-radius: 0 8px 8px 0; font-size: 16px; color: var(--ink2); line-height: 1.45; }
+.ok { background: rgba(10,156,140,.10); border-left: 4px solid var(--acc2); padding: 9px 14px; border-radius: 0 8px 8px 0; font-size: 16px; color: var(--ink2); line-height: 1.45; }
+.hint { font-size: 14px; color: var(--ink3); }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.pill.si { background: rgba(10,156,140,.15); color: var(--acc2); }
+.pill.no { background: rgba(196,55,75,.13); color: var(--bad); }
+.pill.par { background: var(--gold-soft); color: #a86f10; }
+:root[data-theme="dark"] .pill.par { color: var(--gold); }
+.chips { display: flex; gap: 14px; flex-wrap: wrap; }
+.chip { padding: 12px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.chip .n { font-size: 34px; font-weight: 800; color: var(--sec); letter-spacing: -.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.chip .l { font-size: 14px; color: var(--ink2); }
+/* Controles */
+.ctrl { display: grid; grid-template-columns: 170px 1fr 86px; align-items: center; gap: 10px; margin: 4px 0; }
+.ctrl label { font-size: 15px; color: var(--ink2); }
+.ctrl input[type=range] { width: 100%; accent-color: var(--sec); }
+.ctrl output { font: 600 16px/1.2 Consolas, monospace; text-align: right; color: var(--ink); }
+.btns { display: flex; flex-wrap: wrap; gap: 7px; }
+.btns button, .tool { border: 1px solid var(--line); background: var(--stage); color: var(--ink2); border-radius: 8px; padding: 6px 12px; font: 600 14px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.btns button.on { background: var(--sec); border-color: var(--sec); color: #fff; }
+.btns button:hover, .tool:hover { border-color: var(--sec); color: var(--ink); }
+.tog { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink2); cursor: pointer; margin-right: 12px; user-select: none; }
+.tog i { width: 22px; height: 4px; border-radius: 2px; display: inline-block; }
+.tog input { accent-color: var(--sec); }
+svg.chart { width: 100%; height: 100%; display: block; overflow: visible; }
+svg text { font-family: "Segoe UI", system-ui, sans-serif; fill: var(--ink2); }
+.ax line, .ax path { stroke: var(--line); }
+.ax text { font-size: 13px; fill: var(--ink3); }
+.grid-l { stroke: var(--line); stroke-dasharray: 3 4; }
+.chartbox { flex: 1; min-height: 0; position: relative; }
+.tooltip { position: absolute; pointer-events: none; background: var(--ink); color: var(--stage); font-size: 13px; padding: 6px 9px; border-radius: 6px; white-space: nowrap; display: none; z-index: 20; line-height: 1.45; }
+.eq { font: italic 19px/1.35 Cambria, "Cambria Math", Georgia, serif; color: var(--ink); }
+.eq + .eq { margin-top: 4px; }
+.eq sub, .eq sup { font-size: .7em; }
+table.t { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.t th { text-align: right; font-size: 13px; color: var(--ink3); font-weight: 600; padding: 5px 7px; border-bottom: 2px solid var(--line); }
+table.t th:first-child, table.t td:first-child { text-align: left; }
+table.t td { padding: 5px 7px; border-bottom: 1px solid var(--line); color: var(--ink2); text-align: right; font-variant-numeric: tabular-nums; }
+table.t tr.hl td { background: var(--sec-soft); color: var(--ink); font-weight: 600; }
+details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: var(--panel); margin-bottom: 7px; }
+details summary { cursor: pointer; font-size: 16px; font-weight: 600; color: var(--ink); }
+details p { font-size: 15px; margin-top: 5px; }
+/* Portada y separador */
+.scene { padding: 0; }
+.scene::before { display: none; }
+.scene > svg.paisaje { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.glass { background: color-mix(in srgb, var(--stage) 84%, transparent); backdrop-filter: blur(6px); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); border-radius: 16px; box-shadow: 0 10px 40px rgba(14,36,51,.18); }
+@keyframes nieva { from { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(170px); opacity: 0; } }
+@keyframes corre { to { stroke-dashoffset: -60; } }
+@keyframes flota { 50% { transform: translateY(-8px); } }
+.copo { animation: nieva 6s linear infinite; }
+.rio { stroke-dasharray: 14 16; animation: corre 2.2s linear infinite; }
+.nube { animation: flota 7s ease-in-out infinite; }
+.mapa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
+.mapa .card h3 { font-size: 21px; margin-bottom: 8px; }
+.mapa button.go { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 9px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--stage); color: var(--ink); font: 15px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.mapa button.go:hover { border-color: var(--sec); background: var(--sec-soft); }
+.mapa button.go span { color: var(--ink3); font-size: 12px; margin-right: 8px; font-family: Consolas, monospace; }
+.mapa button.go em { float: right; font-style: normal; font-size: 12px; color: var(--ink3); }
+/* Diagrama de modelos */
+.mods { display: flex; gap: 8px; }
+.mods button { flex: 1; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 10px; padding: 10px; font: 700 17px "Segoe UI", sans-serif; cursor: pointer; }
+.mods button small { display: block; font-weight: 500; font-size: 12px; color: var(--ink3); }
+.mods button.on { border-color: var(--sec); background: var(--sec-soft); }
+/* Barra inferior */
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: 44px; display: flex; align-items: center; gap: 12px; padding: 0 22px; border-top: 1px solid var(--line); background: var(--stage); z-index: 5; }
+#bar .where { font-size: 14px; color: var(--ink3); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#bar .num { font: 600 14px Consolas, monospace; color: var(--ink2); }
+#timer { font: 600 14px Consolas, monospace; color: var(--ink2); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--line); cursor: pointer; }
+#timer.tarde { color: #fff; background: var(--bad); border-color: var(--bad); }
+#prog { position: absolute; left: 0; bottom: 44px; height: 3px; background: var(--sec); transition: width .3s; z-index: 6; }
+#notes { position: fixed; right: 16px; bottom: 16px; width: 440px; max-height: 50vh; overflow: auto; background: var(--stage); color: var(--ink); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; box-shadow: var(--shadow); padding: 14px 18px; display: none; z-index: 30; }
+#notes.on { display: block; }
+#notes h4 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+#notes li { font-size: 15px; line-height: 1.45; margin: 0 0 5px 16px; color: var(--ink2); }
+.notes { display: none; }
+#overview { position: fixed; inset: 0; background: rgba(8,14,26,.85); z-index: 40; display: none; overflow: auto; padding: 40px; }
+#overview.on { display: block; }
+#overview .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; max-width: 1400px; margin: 0 auto; }
+#overview button { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid #30405c; background: #142036; color: #eef3fa; cursor: pointer; font: 15px "Segoe UI", system-ui, sans-serif; min-height: 84px; }
+#overview button:hover, #overview button.cur { border-color: #6aa8ee; background: #1b2c4a; }
+#overview button span { display: block; font-size: 12px; color: #8fa3c2; margin-bottom: 4px; letter-spacing: .06em; text-transform: uppercase; }
+#overview h3 { color: #eef3fa; max-width: 1400px; margin: 0 auto 16px; font-size: 22px; }
+#lightbox { position: fixed; inset: 0; background: rgba(8,14,26,.9); z-index: 50; display: none; align-items: center; justify-content: center; cursor: zoom-out; padding: 24px; }
+#lightbox.on { display: flex; }
+#lightbox img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 8px; }
+#help { position: fixed; left: 16px; bottom: 16px; z-index: 30; background: var(--stage); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; box-shadow: var(--shadow); display: none; font-size: 14px; color: var(--ink2); line-height: 1.7; }
+#help.on { display: block; }
+kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--panel); color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--ink2); }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+@media print {
+  @page { size: 1600px 900px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: var(--stage); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #viewport { position: static; display: block; }
+  #stage { transform: none !important; box-shadow: none; border-radius: 0; height: auto; overflow: visible; }
+  .slide { position: relative; display: flex !important; height: 900px; page-break-after: always; break-after: page; animation: none !important; overflow: hidden; }
+  #bar, #prog, #notes, #overview, #lightbox, #help, .tooltip { display: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- ============================ PORTADA ============================ -->
+<section class="slide scene s-cuenca" data-title="Portada" data-sec="Inicio">
+  <svg class="paisaje" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="pt-cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc4e6"/><stop offset=".6" stop-color="#e6f1f7"/><stop offset="1" stop-color="#fbfaf6"/></linearGradient>
+      <linearGradient id="pt-cerro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8f9c"/><stop offset="1" stop-color="#4c5f6c"/></linearGradient>
+      <linearGradient id="pt-valle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c7a3"/><stop offset="1" stop-color="#8ea27a"/></linearGradient>
+    </defs>
+    <rect width="1600" height="900" fill="url(#pt-cielo)"/>
+    <g class="nube" fill="#fff" opacity=".85"><ellipse cx="1240" cy="150" rx="120" ry="34"/><ellipse cx="1300" cy="130" rx="80" ry="30"/><ellipse cx="1180" cy="138" rx="60" ry="24"/></g>
+    <path d="M0 560 L120 380 L210 450 L360 200 L470 330 L560 260 L700 430 L820 300 L960 470 L1080 340 L1220 520 L1360 380 L1600 560 L1600 900 L0 900Z" fill="#a9bccb"/>
+    <path d="M360 200 L404 268 L382 260 L360 280 L340 258 L316 270Z" fill="#fff"/>
+    <path d="M560 260 L596 312 L576 306 L560 322 L544 304 L526 316Z" fill="#fff"/>
+    <path d="M820 300 L852 346 L836 340 L820 356 L806 340 L790 350Z" fill="#fff"/>
+    <path d="M1080 340 L1108 380 L1094 376 L1080 390 L1066 376 L1052 386Z" fill="#fff"/>
+    <path d="M1360 380 L1390 424 L1374 418 L1360 432 L1346 418 L1330 428Z" fill="#fff"/>
+    <path d="M0 650 L90 520 L200 580 L320 430 L440 560 L560 480 L690 620 L820 540 L980 690 L1120 560 L1260 660 L1420 560 L1600 680 L1600 900 L0 900Z" fill="url(#pt-cerro)"/>
+    <path d="M0 760 C 300 700 600 740 900 720 S 1400 700 1600 740 L1600 900 L0 900Z" fill="url(#pt-valle)"/>
+    <g fill="#fff">
+      <circle class="copo" cx="300" cy="150" r="4" style="animation-delay:-1s"/><circle class="copo" cx="420" cy="120" r="3" style="animation-delay:-3s"/>
+      <circle class="copo" cx="530" cy="160" r="4" style="animation-delay:-2s"/><circle class="copo" cx="650" cy="110" r="3" style="animation-delay:-4.5s"/>
+      <circle class="copo" cx="760" cy="170" r="4" style="animation-delay:-.5s"/><circle class="copo" cx="880" cy="140" r="3" style="animation-delay:-5s"/>
+      <circle class="copo" cx="1000" cy="180" r="3" style="animation-delay:-3.7s"/><circle class="copo" cx="1110" cy="150" r="4" style="animation-delay:-2.6s"/>
+    </g>
+    <path class="rio" d="M560 322 C 600 420, 520 520, 640 600 S 820 700, 900 900" fill="none" stroke="#5fb4e6" stroke-width="12" stroke-linecap="round"/>
+  </svg>
+  <div class="glass" style="position:absolute; left:70px; top:70px; width:900px; padding:34px 40px;">
+    <div class="kicker">Hidrología 202602 · Tarea 3 · Grupo G02</div>
+    <h1 style="margin:12px 0 10px">Del agua que cae a la que corre:<br>modelación del río Maipo en El Manzano</h1>
+    <p style="font-size:20px">Cuenca nival andina de 4839 km² (DGA 5710001, CAMELS-CL). Modelos M1, M2 (HBV con nieve), Nash, M4a/M4b y módulos <b>B</b> (suelos) y <b>C</b> (SCS-CN).</p>
+    <p style="font-size:17px; margin-top:14px; color:var(--ink3)">Mateo Arango · Tomás Gómez · Bryan Salazar — Prof. Carlos David Hoyos · Universidad Nacional de Colombia, Facultad de Minas</p>
+  </div>
+  <div class="chips" style="position:absolute; left:70px; bottom:80px;">
+    <div class="chip glass"><div class="n">71 %</div><div class="l">de la P cae como nieve</div></div>
+    <div class="chip glass"><div class="n">7.2 %</div><div class="l">del área con glaciares</div></div>
+    <div class="chip glass"><div class="n">0.70</div><div class="l">coeficiente de escorrentía q/P</div></div>
+    <div class="chip glass"><div class="n">dic–ene</div><div class="l">caudal máximo, por deshielo</div></div>
+  </div>
+  <div class="notes"><li>Presentación del equipo y de la cuenca en una frase: el caudal de verano es nieve de invierno.</li><li>Teclas: → siguiente, I índice, N notas, T tema, F pantalla completa; cronómetro abajo a la derecha (clic para iniciar).</li></div>
+</section>
+
+<!-- ============================ HOJA DE RUTA ============================ -->
+<section class="slide s-cuenca" id="s-ruta" data-title="Preguntas y hoja de ruta" data-sec="Inicio">
+  <div class="kicker">Inicio</div>
+  <h2>Cuatro preguntas guían el trabajo; cada integrante defiende sus hipótesis registradas antes de simular</h2>
+  <div class="grid even" style="grid-template-columns: 1fr 1.25fr;">
+    <div class="col">
+      <div class="card"><h3>1 · Estructura mínima</h3><p>¿Qué modelo reproduce el caudal diario de una cuenca nival, y qué aporta cada proceso: nieve, suelo no lineal, dos escalas de respuesta y tránsito?</p></div>
+      <div class="card"><h3>2 · Transferibilidad</h3><p>¿Qué tan transferibles son los parámetros entre períodos contrastantes, en particular hacia la megasequía (9 de 13 años secos en el bloque B)?</p></div>
+      <div class="card"><h3>3 · Identificabilidad</h3><p>¿Cuánto restringe el caudal a los parámetros y a los estados internos (sensibilidad y equifinalidad)?</p></div>
+      <div class="card"><h3>4 · Heterogeneidad</h3><p>¿Mejora el modelo al distribuir el forzamiento por elevación y usar la información de suelos (M4a, M4b)?</p></div>
+    </div>
+    <div class="mapa" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="card"><h3>Mateo · A</h3>
+        <button class="go" data-go="s-balance"><span>01</span>Balance</button>
+        <button class="go" data-go="s-modelos"><span>02</span>Modelos M1 y M2</button>
+        <button class="go" data-go="s-hbv"><span>02</span>Física de HBV</button>
+        <button class="go" data-go="s-a2"><span>A2</span>M1 frente a M2</button>
+        <button class="go" data-go="s-a4"><span>A4</span>Almacenamientos</button>
+        <button class="go" data-go="s-a1"><span>A1</span>Nash</button>
+        <button class="go" data-go="s-a3"><span>A3</span>Tormentas SCS-CN</button></div>
+      <div class="card"><h3>Tomás · C</h3>
+        <button class="go" data-go="s-protocolo"><span>03</span>Protocolo y verificación</button>
+        <button class="go" data-go="s-calib"><span>C1</span>Calibración V1–V4</button>
+        <button class="go" data-go="s-firmas"><span>04</span>Firmas</button>
+        <button class="go" data-go="s-sens"><span>C2</span>Sensibilidad</button>
+        <button class="go" data-go="s-equi"><span>C2</span>Equifinalidad</button></div>
+      <div class="card"><h3>Bryan · B</h3>
+        <button class="go" data-go="s-modelos"><span>05</span>Modelos M4a y M4b</button>
+        <button class="go" data-go="s-m4"><span>B1</span>M4a y M4b</button>
+        <button class="go" data-go="s-b2"><span>B2</span>M4b por unidad</button>
+        <button class="go" data-go="s-suelos"><span>B3</span>Módulo B: suelos</button>
+        <h3 style="margin-top:14px">Los tres</h3>
+        <button class="go" data-go="s-concl"><span>06</span>Conclusiones</button>
+        <button class="go" data-go="s-ia"><span>07</span>IA y auditoría</button>
+        <button class="go" data-go="s-preg"><span>08</span>Preguntas probables</button></div>
+    </div>
+  </div>
+  <div class="notes"><li>10 minutos de exposición: ~3 min por persona. Las diapositivas marcadas «apoyo» son para preguntas.</li><li>Las hipótesis (Anexo A del informe) se registraron en Git antes de correr cada experimento.</li></div>
+</section>
+
+<!-- ============================ BALANCE ============================ -->
+<section class="slide s-cuenca" id="s-balance" data-title="Datos y balance de largo plazo" data-sec="Cuenca y datos">
+  <div class="kicker">Cuenca y datos <span class="who">Mateo</span></div>
+  <h2>Con CR2MET v2.5 el balance cierra: P − q = 312 mm/año cae dentro de los productos de ET; con v2.0 sería físicamente imposible</h2>
+  <div class="grid">
+    <div class="col">
+      <div class="card grow" style="display:flex; flex-direction:column;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <h3>ET de largo plazo (mm/año) · cierre, productos y modelos</h3>
+          <div class="btns" id="bal-btns"><button data-k="todo" class="on">Todo</button><button data-k="cierre">Solo cierre</button><button data-k="modelos">Modelos V1</button></div>
+        </div>
+        <div class="chartbox"><svg class="chart" id="bal-chart" viewBox="0 0 900 470"></svg><div class="tooltip"></div></div>
+        <div class="src">resultados/balance_largo_plazo/ · resultados/tabla_final/et_largo_plazo.csv (bloques A ∪ B)</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="metrics">
+        <div><span>Precipitación P (CR2MET v2.5)</span><b>1025.5 mm/año</b></div>
+        <div><span>Caudal q</span><b>713.2 mm/año</b></div>
+        <div><span>ET de cierre P − q</span><b>312.3 mm/año</b></div>
+        <div><span>Coeficiente de escorrentía C</span><b>0.70</b></div>
+        <div><span>ETo FAO-56 (Tarea 2)</span><b>896 mm/año</b></div>
+        <div><span>ω de Fu que cierra</span><b>1.35</b></div>
+      </div></div>
+      <div class="take">La nieve cae en invierno, cuando la demanda evaporativa es mínima, y se funde en verano sobre suelos húmedos: por eso la cuenca convierte el 70 % de la P en caudal.</div>
+      <div class="warn"><b>Fuera de los modelos:</b> derechos consuntivos (≤ 141 mm/año: si se usaran todos, la ET natural bajaría a ≈ 172), El Yeso (IAI<sub>Q</sub> 19.9 %) y glaciares (7.2 %). 312 mm/año es una <b>cota superior</b> de la ET natural.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Con v2.0 la P baja a 805 mm/año y la ET de cierre sería 92 mm/año frente a una ETo de 896: inverosímil. Es la razón para usar v2.5.</li><li>q/P sube de 0.69 (A) a 0.70 (B) aunque B es 16 % más seco: aporte glaciar en años secos.</li><li>Los modelos sobrestiman la ET (M2 366, M4a 331): pista de que compensan la falta de glaciares.</li></div>
+</section>
+
+<!-- ============================ MODELOS ============================ -->
+<section class="slide s-modelos" id="s-modelos" data-title="Modelos" data-sec="Modelos">
+  <div class="kicker">Modelos <span class="who">Mateo · Bryan</span></div>
+  <h2>Cinco configuraciones, el mismo simulador para calibrar, validar y experimentar</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:esquemas/esquemas_modelos.png}}" alt="Esquemas de compartimentos de los modelos"><div class="src">figuras/esquemas/esquemas_modelos.png</div></div>
+    <div class="col">
+      <div class="mods" id="mod-btns">
+        <button data-m="M1" class="on">M1<small>2 parám.</small></button><button data-m="M2">M2<small>HBV + nieve</small></button><button data-m="M2N">M2N<small>+ Nash</small></button><button data-m="M4a">M4a<small>5 unidades</small></button><button data-m="M4b">M4b<small>+ suelos</small></button>
+      </div>
+      <div class="card grow" id="mod-txt"></div>
+      <div class="ok">El simulador nunca recibe el caudal observado (riesgo 1 de la auditoría) y cierra el balance con residuo &lt; 10<sup>−9</sup> mm en todas las corridas.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Clic en cada modelo para ver sus ecuaciones y parámetros.</li><li>Orden de operaciones del enunciado: primero ET, luego descarga.</li></div>
+</section>
+
+<!-- ============================ FÍSICA HBV (interactivo) ============================ -->
+<section class="slide s-modelos" id="s-hbv" data-title="Física de HBV (interactivo)" data-sec="Modelos">
+  <div class="kicker">Modelos · interactivo <span class="who">Mateo</span></div>
+  <h2>Dos números explican casi todo: cuánto recarga el suelo y cuánto tarda en vaciarse cada depósito</h2>
+  <div class="grid even">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <h3>Recarga no lineal del suelo: R = P · (SM/FC)<sup>β</sup></h3>
+      <div class="ctrl"><label>Lluvia P (mm)</label><input type="range" id="hb-p" min="0" max="120" step="1" value="80"><output id="hb-po"></output></div>
+      <div class="ctrl"><label>Humedad SM/FC</label><input type="range" id="hb-s" min="0" max="1" step="0.01" value="0.5"><output id="hb-so"></output></div>
+      <div class="ctrl"><label>Forma β</label><input type="range" id="hb-b" min="0.5" max="6" step="0.1" value="2"><output id="hb-bo"></output></div>
+      <div class="chartbox"><svg class="chart" id="hb-chart" viewBox="0 0 700 330"></svg></div>
+      <div class="take" id="hb-txt"></div>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column;">
+      <h3>Depósito lineal: q = k·S → tiempo característico τ = −1 / ln(1 − k)</h3>
+      <div class="ctrl"><label>Constante k (1/d)</label><input type="range" id="tau-k" min="-3" max="-0.3" step="0.01" value="-1.69"><output id="tau-ko"></output></div>
+      <div class="chartbox"><svg class="chart" id="tau-chart" viewBox="0 0 700 330"></svg></div>
+      <div class="metrics" id="tau-ref"></div>
+      <div class="take">M1 necesita τ ≈ 400 d para retrasar el agua del invierno al verano; M2 lo logra con la nieve y deja a L con τ = 48 d, igual a la recesión observada (50 d).</div>
+    </div>
+  </div>
+  <div class="notes"><li>Con β = 0.5 (el óptimo de M2) la recarga es alta aun con el suelo seco: el modelo deja pasar mucha agua y evapora poco.</li><li>Los marcadores del τ son los parámetros calibrados en V1 (semilla 2026).</li></div>
+</section>
+
+<!-- ============================ PROTOCOLO ============================ -->
+<section class="slide s-nucleo" id="s-protocolo" data-title="Protocolo y verificación" data-sec="Núcleo">
+  <div class="kicker">Protocolo <span class="who">Tomás</span></div>
+  <h2>Bloques A (1981–2000) y B (2000–2020), calentamiento de 3 ciclos y verificación antes de interpretar</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:protocolo/anios_bloques_terciles.png}}" alt="Años hidrológicos por bloque y tercil"><div class="src">figuras/protocolo/anios_bloques_terciles.png</div></div>
+    <div class="col">
+      <div class="chips">
+        <div class="chip"><div class="n">101</div><div class="l">pruebas automáticas</div></div>
+        <div class="chip"><div class="n">9/9</div><div class="l">riesgos de la auditoría</div></div>
+        <div class="chip"><div class="n">90/90</div><div class="l">valores HBV a mano</div></div>
+        <div class="chip"><div class="n">99.3 %</div><div class="l">conjuntos que olvidan su estado inicial</div></div>
+      </div>
+      <div class="card"><ul class="l">
+        <li><b>V1</b> calibra en A y valida en B; <b>V2</b> al revés.</li>
+        <li><b>V3</b> húmedos → secos; <b>V4</b> secos → húmedos (terciles de P).</li>
+        <li>Evolución diferencial de SciPy, semillas 2026–2028, rangos fijados en Git <b>antes</b> de calibrar.</li>
+        <li>Máscara común de días válidos; ninguna superposición entre calibración, validación y calentamiento.</li>
+      </ul></div>
+      <div class="warn"><b>Error corregido:</b> sin ciclos previos, el 27 % de los conjuntos de M2 no olvidaba su estado inicial (FC de 794 mm tarda años en llenarse). Con 3 ciclos de 1980 llega al 99.3 %.</div>
+    </div>
+  </div>
+  <div class="notes"><li>La auditoría corre sola: python auditoria/correr_auditoria.py.</li><li>Seguimiento manual de dos días de HBV: 90 de 90 valores coinciden con el código dentro de 0.01 mm.</li></div>
+</section>
+
+<!-- ============================ CALIBRACIÓN ============================ -->
+<section class="slide s-nucleo" id="s-calib" data-title="Calibración y validación V1–V4" data-sec="Núcleo">
+  <div class="kicker">Calibración · C1 <span class="who">Tomás</span></div>
+  <h2>M2 valida con NSE 0.80 en la megasequía; la transferencia de años húmedos a secos (V3) es la que falla</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Métrica en calibración y validación</h3>
+        <div class="btns" id="cal-btns"><button data-k="NSE" class="on">NSE</button><button data-k="KGE">KGE</button><button data-k="NSElog">NSE log</button><button data-k="PBIAS">PBIAS %</button></div>
+      </div>
+      <div class="chartbox"><svg class="chart" id="cal-chart" viewBox="0 0 900 500"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--ink3)"></i>Calibración</span><span><i style="background:var(--sec)"></i>Validación</span><span class="hint">· semilla 2026 · resultados/calibracion/metricas_calibraciones.csv</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><table class="t"><tr><th>Exp.</th><th>Calibra → valida</th><th>NSE</th><th>PBIAS</th></tr>
+        <tr class="hl"><td>V1</td><td>A → B</td><td>0.819 → 0.797</td><td>−6.0 %</td></tr>
+        <tr><td>V2</td><td>B → A</td><td>0.823 → 0.809</td><td>−4.7 %</td></tr>
+        <tr><td>V3</td><td>húmedos → secos</td><td>0.822 → 0.367</td><td>−10.3 %</td></tr>
+        <tr><td>V4</td><td>secos → húmedos</td><td>0.597 → 0.793</td><td>−10.5 %</td></tr></table></div>
+      <div class="take">B tiene 16 % menos P: la varianza del caudal baja y cualquier error pesa más en el NSE. El PBIAS negativo indica que el modelo subestima el agua de los años secos (sin glaciares).</div>
+      <div class="card"><p style="font-size:16px"><b>Parámetros en bordes:</b> LP = 1, β = 0.5 y PERC cerca de 5 reducen la ET y suben el caudal: el modelo compensa una ETp alta y la falta de glaciares. Las semillas 2026–2028 llegan al mismo NSE con TT y CFMAX distintos.</p></div>
+    </div>
+  </div>
+  <div class="notes"><li>V3 es la más difícil, como se predijo en C1: NSElog −0.05 en validación.</li><li>Con KGE como criterio, M2 llega a KGE 0.884 en B.</li></div>
+</section>
+
+<!-- ============================ HIDROGRAMA INTERACTIVO ============================ -->
+<section class="slide s-nucleo" id="s-hidro" data-title="Hidrogramas año a año (interactivo)" data-sec="Núcleo">
+  <div class="kicker">Núcleo · interactivo <span class="who">apoyo</span></div>
+  <h2 id="hid-h2">Hidrograma observado y simulado, año hidrológico a año hidrológico</h2>
+  <div class="grid" style="grid-template-columns: minmax(0,2.4fr) minmax(0,1fr);">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="ctrl" style="grid-template-columns: 150px 1fr 120px;"><label>Año hidrológico</label><input type="range" id="hid-y" min="1981" max="2019" step="1" value="2005"><output id="hid-yo"></output></div>
+      <div id="hid-togs"></div>
+      <div class="chartbox"><svg class="chart" id="hid-chart" viewBox="0 0 1000 520"></svg><div class="tooltip"></div></div>
+      <div class="src">Simulaciones V1 (semilla 2026) con el mismo simulador de la calibración · informe/presentacion_html/preparar_datos.py</div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>NSE del año elegido</h3><div class="metrics" id="hid-met"></div></div>
+      <div class="btns" id="hid-presets"><button data-y="2005">Creciente 2005–06</button><button data-y="2011">Recesión 2011</button><button data-y="2008">Transición 2008</button><button data-y="1982">Año húmedo 1982</button><button data-y="2019">Seco 2019</button></div>
+      <div class="take" id="hid-txt">M1 aplana todo el año; los HBV siguen la forma del deshielo pero se quedan cortos en el pico.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Útil para responder «¿y en tal año?» durante las preguntas.</li><li>El año hidrológico va de abril a marzo.</li></div>
+</section>
+
+<!-- ============================ FIRMAS ============================ -->
+<section class="slide s-nucleo" id="s-firmas" data-title="Firmas en validación" data-sec="Núcleo">
+  <div class="kicker">Firmas <span class="who">Tomás</span></div>
+  <h2>Los HBV reproducen el volumen y la recesión de invierno, pero subestiman los picos y adelantan el deshielo</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:tabla_final/cdc_y_ciclo_mensual_B.png}}" alt="Curva de duración y ciclo mensual, bloque B"><div class="src">figuras/tabla_final/cdc_y_ciclo_mensual_B.png</div></div>
+    <div class="col">
+      <div class="card"><table class="t" id="firmas-t"></table></div>
+      <div class="take">El reservorio lento replica la recesión invernal (48–52 frente a 50 d), pero duplica la estival (61–70 frente a 29 d): la fusión persistente la sostiene.</div>
+      <div class="hint">q<sub>b</sub>/q (0.91–0.94) es una partición interna: no se puede contrastar con el BFI observado (0.79).</div>
+    </div>
+  </div>
+  <div class="notes"><li>Día de la mitad del caudal: observado 238, HBV 225–229, M1 175 (dos meses antes).</li></div>
+</section>
+
+<!-- ============================ A2 ============================ -->
+<section class="slide s-nucleo" id="s-a2" data-title="A2 · M1 frente a M2" data-sec="Núcleo">
+  <div class="kicker">Contraste A2 <span class="who">Mateo</span></div>
+  <h2>Sin nieve, M1 solo puede retrasar el agua con un depósito enorme, y la pierde por ET</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:comparaciones/M1_vs_M2.png}}" alt="M1 frente a M2"><div class="src">figuras/comparaciones/M1_vs_M2.png</div></div>
+    <div class="col">
+      <div class="card"><div class="metrics">
+        <div><span>NSE en B · M1 / M2</span><b>−0.06 / 0.80</b></div>
+        <div><span>PBIAS en B · M1 / M2</span><b>−25 % / −6 %</b></div>
+        <div><span>τ del depósito de M1 (k = 0.0025)</span><b>≈ 400 d</b></div>
+        <div><span>Día de la mitad del caudal · obs / M1</span><b>238 / 175</b></div>
+        <div><span>ET simulada · M1 / M2</span><b>499 / 366 mm/año</b></div>
+      </div></div>
+      <div class="take"><span class="pill si">se cumplió</span> M2 supera con claridad a M1. El proceso que más aporta es la <b>nieve</b>: traslada el agua del invierno al verano sin exponerla a la ET.</div>
+      <div class="warn">M1 calibró S<sub>c</sub> en el borde (≈ 1000 mm) y k en 0.0025: retiene el agua más de un año y la mitad del caudal llega dos meses antes.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Mostrar en la diapositiva de hidrogramas cómo M1 aplana el ciclo anual.</li></div>
+</section>
+
+<!-- ============================ A4 almacenamientos ============================ -->
+<section class="slide s-nucleo" id="s-a4" data-title="A4 · Almacenamientos de M2 (interactivo)" data-sec="Núcleo">
+  <div class="kicker">Contraste A4 · interactivo <span class="who">Mateo</span></div>
+  <h2>La fusión arranca la creciente, pero quien la sostiene es el reservorio lento L, no U</h2>
+  <div class="grid" style="grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div class="btns" id="a4-ep"><button data-ep="creciente" class="on">Creciente 2005-12-07 a 2006-02-05</button><button data-ep="recesion">Recesión 2011-04-20 a 06-05</button><button data-ep="transicion">Transición 2008</button><button data-ep="u5">U5 · 1981–2020</button></div>
+      </div>
+      <div class="chartbox"><svg class="chart" id="a4-chart" viewBox="0 0 1000 560"></svg><div class="tooltip"></div></div>
+      <div class="legend" id="a4-leg"></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="metrics" id="a4-met"></div></div>
+      <div class="take" id="a4-txt"></div>
+    </div>
+  </div>
+  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li><li>U5: el SWE crece de 2592 mm (1981) a 3988 mm (1987) y se agota hacia 2020: un «glaciar ficticio» (inferencia: TT y CFMAX únicos para todas las bandas).</li></div>
+</section>
+
+<!-- ============================ M4 B1 ============================ -->
+<section class="slide s-nucleo" id="s-m4" data-title="B1 · M2, M4a y M4b" data-sec="Núcleo">
+  <div class="kicker">Contraste B1 <span class="who">Bryan</span></div>
+  <h2>Distribuir el forzamiento por elevación no sube el NSE, pero corrige el volumen, los caudales bajos y la ET</h2>
+  <div class="grid even">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <h3>Validación (bloque B) · M2 frente a M4a</h3>
+      <div class="chartbox"><svg class="chart" id="m4-chart" viewBox="0 0 760 470"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--c-m2)"></i>M2</span><span><i style="background:var(--c-m4a)"></i>M4a (= M4b)</span><span class="hint">· mejor = barra más cerca del ideal</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><table class="t"><tr><th>Métrica (B)</th><th>M2</th><th>M4a</th><th>Ideal</th></tr>
+        <tr><td>NSE</td><td>0.797</td><td>0.790</td><td>1</td></tr>
+        <tr class="hl"><td>KGE</td><td>0.838</td><td>0.867</td><td>1</td></tr>
+        <tr class="hl"><td>PBIAS</td><td>−6.0 %</td><td>0.0 %</td><td>0</td></tr>
+        <tr class="hl"><td>NSE log</td><td>0.644</td><td>0.675</td><td>1</td></tr>
+        <tr class="hl"><td>Q<sub>95</sub> (obs 0.68 mm/d)</td><td>0.49</td><td>0.53</td><td>0.68</td></tr>
+        <tr class="hl"><td>ET (cierre 312 mm/año)</td><td>366</td><td>331</td><td>≤ 312</td></tr></table></div>
+      <div class="take"><span class="pill no">no se cumplió</span> el aumento de NSE predicho (+0.02 a +0.08). Al recalibrar, FC cae de 794 a 122 mm: en M4a el desfase de la nieve por banda hace el trabajo del suelo enorme de M2.</div>
+      <div class="hint">M4b = M4a homogéneo con FC = Σ w<sub>i</sub>λAWC<sub>i</sub>: la AWC casi no varía entre unidades (266–288 mm), así que los suelos no aportan. B1 se subió 9 min después de las calibraciones de M4; Bryan declara que no revisó esas métricas antes.</div>
+    </div>
+  </div>
+  <div class="notes"><li>El NSE está dominado por los picos de deshielo; las mejoras de M4a están en volumen y bajos.</li></div>
+</section>
+
+<!-- ============================ B2 ============================ -->
+<section class="slide s-nucleo" id="s-b2" data-title="B2 · M4b por unidad" data-sec="Núcleo">
+  <div class="kicker">Contraste B2 <span class="who">Bryan</span></div>
+  <h2>Gradiente altitudinal claro: U1 casi sin nieve, U5 con acumulación multianual</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:analisis_profundo/M4b_unidades_bloque_B.png}}" alt="M4b por unidades"><div class="src">figuras/analisis_profundo/M4b_unidades_bloque_B.png</div></div>
+    <div class="col">
+      <div class="card" style="display:flex; flex-direction:column; height:330px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Por unidad de elevación</h3>
+        <div class="btns" id="u-btns"><button data-k="swe" class="on">SWE máx.</button><button data-k="vol">% del caudal</button><button data-k="lam">Lámina</button></div></div>
+        <div class="chartbox"><svg class="chart" id="u-chart" viewBox="0 0 560 260"></svg><div class="tooltip"></div></div>
+      </div>
+      <div class="take">SM/FC: U1 llega a 0.73 en julio (lluvia de invierno); U5 es mínima en octubre (0.14, bajo la nieve) y máxima en enero–marzo (0.56, con la fusión).</div>
+      <div class="warn">La creciente no mejora (385 mm frente a 387 de M2 y 472 observados): el caudal no distingue los dos arreglos internos. Harían falta balances nivométricos y de humedad por banda.</div>
+    </div>
+  </div>
+  <div class="notes"><li>U5: máximo anual 2785 mm en 1981, 4664 mm en 1987 y 290 mm en 2019.</li></div>
+</section>
+
+<!-- ============================ SENSIBILIDAD ============================ -->
+<section class="slide s-nucleo" id="s-sens" data-title="C2 · Sensibilidad (interactivo)" data-sec="Núcleo">
+  <div class="kicker">Contraste C2 · interactivo <span class="who">Tomás</span></div>
+  <h2>El caudal es unas 5 veces más sensible a P que a ETp; k₂ domina el estiaje y FC casi no importa</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="btns" id="sens-var"><button data-k="dif_q_medio_mm_d_pct" class="on">q medio</button><button data-k="dif_Q5_mm_d_pct">Q5 (altos)</button><button data-k="dif_Q95_mm_d_pct">Q95 (estiaje)</button><button data-k="dif_ET_real_mm_d_pct">ET real</button><button data-k="dif_almacenamiento_medio_mm_pct">Almacenamiento</button></div>
+        <div class="btns" id="sens-mod"><button data-k="M2" class="on">M2</button><button data-k="M1">M1</button></div>
+      </div>
+      <div class="chartbox"><svg class="chart" id="sens-chart" viewBox="0 0 900 470"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--bad)"></i>factor reducido</span><span><i style="background:var(--acc2)"></i>factor aumentado</span><span class="hint">· cambio de la salida (%) frente a la corrida base, bloque B</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="metrics">
+        <div><span>Elasticidad de q a P (M2)</span><b>1.24 – 1.27</b></div>
+        <div><span>Elasticidad de q a ETp (M2)</span><b>−0.23 a −0.27</b></div>
+        <div><span>Q<sub>95</sub> con k₂ −50 %</span><b>+38.5 %</b></div>
+        <div><span>q con FC ±50 %</span><b>&lt; 1 %</b></div>
+      </div></div>
+      <div class="take"><span class="pill si">se cumplió</span> elasticidad a P entre 1.15 y 1.35 y 3–5 veces la de ETp. <span class="pill no">falló</span> FC: el suelo casi nunca supera LP·FC, así que su tamaño no limita.</div>
+      <div class="card"><p style="font-size:16px"><b>Humedad antecedente</b> (evento de M2): con SM inicial 10 / 50 / 90 % de FC el caudal del evento es 95 / 146 / 186 mm, cóncavo: +51.5 y luego +39.6 mm.</p></div>
+    </div>
+  </div>
+  <div class="notes"><li>Cambiar la salida con los botones: Q95 muestra el dominio de k₂ en el estiaje.</li></div>
+</section>
+
+<!-- ============================ EQUIFINALIDAD ============================ -->
+<section class="slide s-nucleo" id="s-equi" data-title="C2 · Equifinalidad" data-sec="Núcleo">
+  <div class="kicker">Contraste C2 <span class="who">Tomás</span></div>
+  <h2>Con el δ del protocolo no hubo ningún conjunto aceptable en 50 000: el óptimo vive en una esquina estrecha</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:equifinalidad/puntos_nse_dos_umbrales.png}}" alt="NSE en A de la muestra LHS"><div class="src">figuras/equifinalidad/puntos_nse_dos_umbrales.png</div></div>
+    <div class="col">
+      <div class="card">
+        <div class="ctrl" style="grid-template-columns: 110px 1fr 70px;"><label>Tolerancia δ</label><input type="range" id="eq-d" min="0" max="5" step="1" value="0"><output id="eq-do"></output></div>
+        <div style="display:flex; gap:20px; align-items:baseline; margin-top:6px;"><div class="chip" style="flex:1"><div class="n" id="eq-n">0</div><div class="l">conjuntos aceptables de 42 804 válidos</div></div><div class="chip" style="flex:1"><div class="n" id="eq-u">0.769</div><div class="l">umbral de NSE en A</div></div></div>
+        <p class="hint" id="eq-txt" style="margin-top:8px"></p>
+      </div>
+      <div class="take">El mejor de la muestra llega a NSE 0.760 frente a 0.819 del óptimo, que está en bordes (β y LP). El producto de fracciones del rango predice ≈ 1.5 aceptables en 50 000: coherente con 0.</div>
+      <div class="warn">δ = 0.20 (37 conjuntos) se eligió <b>después</b> de ver la muestra: es un análisis complementario, no el criterio del protocolo. Aun así muestra que TT y CFMAX se compensan (ρ = 0.66).</div>
+    </div>
+  </div>
+  <div class="notes"><li>Hipótesis C2: 30 a 250 aceptables con 5000 muestras; resultado: 0 con 5000 y con 50 000.</li><li>Lo que haríamos: muestreo dirigido alrededor del óptimo con el mismo δ.</li></div>
+</section>
+
+<!-- ============================ A1 NASH ============================ -->
+<section class="slide s-modulos" id="s-a1" data-title="A1 · Tránsito de Nash (interactivo)" data-sec="Módulos">
+  <div class="kicker">Contraste A1 · interactivo <span class="who">Mateo</span></div>
+  <h2>A escala diaria, Nash sobra: calibrado colapsa a k = 0.1 d y el NSE no cambia</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <h3>Hidrograma unitario de Nash: h(t) = (t/k)<sup>n−1</sup> e<sup>−t/k</sup> / [k Γ(n)] · pesos diarios integrados</h3>
+      <div class="ctrl"><label>Embalses n</label><input type="range" id="na-n" min="1" max="6" step="0.01" value="1.26"><output id="na-no"></output></div>
+      <div class="ctrl"><label>Constante k (d)</label><input type="range" id="na-k" min="0.1" max="8" step="0.01" value="3.86"><output id="na-ko"></output></div>
+      <div class="btns" id="na-pre"><button data-n="1.03" data-k="0.10">Calibrado en A (n 1.03, k 0.10)</button><button data-n="1.26" data-k="3.86" class="on">Eventos de A (n 1.26, k 3.86)</button></div>
+      <div class="chartbox"><svg class="chart" id="na-chart" viewBox="0 0 900 380"></svg></div>
+      <div class="metrics" id="na-met" style="grid-template-columns:1fr 1fr 1fr; gap:0 20px;"></div>
+    </div>
+    <div class="col">
+      <div class="card"><table class="t"><tr><th>Configuración</th><th>NSE B</th><th>KGE B</th></tr>
+        <tr><td>M2 sin tránsito</td><td>0.797</td><td>0.838</td></tr>
+        <tr class="hl"><td>M2 + Nash calibrado</td><td>0.797</td><td>0.838</td></tr>
+        <tr><td>M2 + Nash de eventos de A</td><td>0.785</td><td>0.835</td></tr></table></div>
+      <div class="take"><span class="pill si">se cumplió</span> «Nash aporta poco a escala diaria». Es redundante con U (τ<sub>U</sub> = 20 d), y el 94 % del caudal sale de L.</div>
+      <div class="warn">Con los parámetros de eventos (t<sub>p</sub> = 1 d, t<sub>m</sub> = 4.9 d) empeora: suaviza dos veces un caudal que ya viene amortiguado.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Pesos integrados por día (no muestras puntuales), cola truncada y normalizados; el flujo base no se transita.</li></div>
+</section>
+
+<!-- ============================ A3 SCS ============================ -->
+<section class="slide s-modulos" id="s-a3" data-title="A3 · Tormentas SCS-CN (interactivo)" data-sec="Módulos">
+  <div class="kicker">Módulo C · contraste A3 · interactivo <span class="who">Mateo</span></div>
+  <h2>La humedad antecedente cambia el pico de −71 % a +70 %, y la tormenta de 6 h dio un pico 53 % mayor de lo que predije</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="btns" id="scs-btns"><button data-k="T10_d1h_centrado" class="on">T = 10 años · 1 h centrada</button><button data-k="T100_d1h_centrado">T = 100 años · 1 h</button><button data-k="T10_d6h_adelantado">T = 10 años · 6 h adelantada</button></div>
+      <div class="chartbox"><svg class="chart" id="scs-chart" viewBox="0 0 900 400"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--warm)"></i>Condición I (seca)</span><span><i style="background:var(--acc)"></i>II (normal)</span><span><i style="background:var(--acc2)"></i>III (húmeda)</span><span class="hint">· microcuenca urbana de la Tarea 2 · hidrograma triangular (T<sub>b</sub> = 2.67 T<sub>p</sub>)</span></div>
+      <table class="t" id="scs-t" style="margin-top:6px"></table>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Calculadora SCS-CN</h3>
+        <div class="ctrl" style="grid-template-columns: 120px 1fr 70px;"><label>P (mm)</label><input type="range" id="cn-p" min="0" max="150" step="1" value="63"><output id="cn-po"></output></div>
+        <div class="ctrl" style="grid-template-columns: 120px 1fr 70px;"><label>CN</label><input type="range" id="cn-c" min="40" max="98" step="0.1" value="80.4"><output id="cn-co"></output></div>
+        <div class="metrics" id="cn-met"></div>
+        <p class="hint">CN(II) = 80.4: 51 % construido (CN 90), 47 % árboles (CN 70), 2 % pasto (79–86); grupo C supuesto.</p>
+      </div>
+      <div class="take"><span class="pill no">falló</span> la tormenta de 6 h adelantada dio un pico 53 % <b>mayor</b> que la de 1 h (22.0 frente a 14.4 m³/s): cuando llega el bloque intenso, la lluvia previa ya satisfizo I<sub>a</sub> y redujo S.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Ejemplo socrático 1 del informe: la IA cuestionó el reparto uniforme y pidió contrastar I<sub>a</sub> y S; se comprobó con la tabla de tormentas.</li><li>Volumen del hidrograma = volumen de P<sub>e</sub> (1.000): error corregido del muestreo del triángulo (0.988).</li></div>
+</section>
+
+<!-- ============================ MÓDULO B ============================ -->
+<section class="slide s-modulos" id="s-suelos" data-title="B3 · Módulo B: suelos" data-sec="Módulos">
+  <div class="kicker">Módulo B · contraste B3 <span class="who">Bryan</span></div>
+  <h2>FC cambia el balance; PERC solo traslada agua entre flujo rápido y lento, y no es una conductividad</h2>
+  <div class="grid even">
+    <div class="figbox"><img class="fig" src="{{IMG:suelos/curvas_retencion_conductividad.png}}" alt="Curvas de retención y conductividad"><div class="src">figuras/suelos/curvas_retencion_conductividad.png</div></div>
+    <div class="col">
+      <div class="card" style="display:flex; flex-direction:column; height:330px;">
+        <h3>Parametrizaciones P1 y P2 (mm/año)</h3>
+        <div class="chartbox"><svg class="chart" id="par-chart" viewBox="0 0 640 260"></svg><div class="tooltip"></div></div>
+        <div class="legend"><span><i style="background:var(--acc)"></i>q<sub>b</sub> (lento)</span><span><i style="background:var(--warm)"></i>q<sub>r</sub> (rápido)</span><span><i style="background:var(--ink3)"></i>ET</span></div>
+      </div>
+      <div class="take"><span class="pill si">confirmado</span> FC cambia la ET y el caudal (−10.5 y +8.8 mm/año); PERC traslada 367 mm/año de q<sub>b</sub> a q<sub>r</sub>.</div>
+      <div class="warn">PERC (5–10 mm/d) no es K<sub>s</sub> (171–227 mm/d). La entrada líquida diaria nunca supera la K<sub>s</sub> superficial local (máx. 137 frente a 390–463 mm/d): domina el exceso por <b>saturación</b>, no por infiltración.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Actividades 2, 3, 4 y 6 de §6.0A; en rachas secas la descarga la sostiene L.</li></div>
+</section>
+
+<!-- ============================ CONCLUSIONES ============================ -->
+<section class="slide s-cierre" id="s-concl" data-title="Conclusiones" data-sec="Cierre">
+  <div class="kicker">Cierre <span class="who">los tres</span></div>
+  <h2>Respuestas a las cuatro preguntas</h2>
+  <div class="grid even">
+    <div class="col">
+      <div class="card"><h3>1 · Estructura mínima</h3><p>La <b>nieve</b> es el proceso indispensable (M1 → M2: NSE −0.06 → 0.80). El suelo no lineal y las dos escalas de respuesta dan la forma; el tránsito de Nash no aporta a escala diaria.</p></div>
+      <div class="card"><h3>2 · Transferibilidad</h3><p>A → B transfiere bien (0.82 → 0.80), pero de húmedos a secos cae a 0.37 con PBIAS negativo: sin glaciares ni almacenamiento profundo, el modelo pierde agua en la sequía.</p></div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>3 · Identificabilidad</h3><p>El caudal restringe P, ETp y k₂, no FC. TT y CFMAX se compensan y el óptimo está en bordes: ningún conjunto aceptable con δ = 0.05. Los estados internos (SWE, SM) necesitan observaciones independientes.</p></div>
+      <div class="card"><h3>4 · Heterogeneidad</h3><p>Distribuir por elevación corrige volumen, bajos y ET (PBIAS 0 %, KGE 0.867), aunque no el NSE. Los suelos de esta cuenca son casi uniformes y no aportan.</p></div>
+      <div class="take">El caudal bien simulado no garantiza almacenamientos correctos: U5 acumula un «glaciar ficticio» y la ET de los modelos supera el cierre.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Cerrar con la limitación principal: TT y CFMAX únicos y sin glaciares.</li></div>
+</section>
+
+<!-- ============================ IA Y AUDITORÍA ============================ -->
+<section class="slide s-cierre" id="s-ia" data-title="Uso de IA y auditoría" data-sec="Cierre">
+  <div class="kicker">Cierre <span class="who">apoyo</span></div>
+  <h2>La IA produjo código y borradores; las hipótesis, rangos y decisiones son del equipo, y todo se auditó</h2>
+  <div class="grid even">
+    <div class="card"><h3>Auditoría del agente (§3B.3)</h3><table class="t">
+      <tr><th>#</th><th>Riesgo</th><th>Revisó</th><th></th></tr>
+      <tr><td>1</td><td>El simulador usa caudales observados</td><td>Bryan</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>2</td><td>Simuladores distintos en calibración y validación</td><td>Mateo</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>3</td><td>Datos de validación al calibrar</td><td>Mateo</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>4</td><td>Recortes silenciosos de estados</td><td>Bryan</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>5</td><td>Balance de masa tautológico</td><td>Bryan</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>6</td><td>Ecuaciones modificadas</td><td>Bryan</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>7</td><td>Datos sintéticos o rellenados</td><td>Tomás</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>8</td><td>Rangos o semillas a conveniencia</td><td>Mateo</td><td><span class="pill si">PASA</span></td></tr>
+      <tr><td>9</td><td>Errores de unidades</td><td>Tomás</td><td><span class="pill si">PASA</span></td></tr></table></div>
+    <div class="col">
+      <div class="card"><h3>Uso de IA (§3B.4)</h3><ul class="l">
+        <li>Claude Code (Claude Opus 5.5); registros individuales en <code>ia/</code>.</li>
+        <li>Delegado: código, pruebas, tablas, figuras y borradores, revisados contra los CSV.</li>
+        <li>No delegado: hipótesis, rangos, protocolo y la decisión de qué interpretación queda.</li>
+      </ul></div>
+      <div class="card"><h3>Errores que encontramos</h3><ul class="l">
+        <li>Hidrograma triangular con 0.988 mm por mm de P<sub>e</sub> → reescalado a 1.000.</li>
+        <li>Un CSV sobrescrito borró resultados de M2 → fusión y pruebas de regresión.</li>
+        <li>Sin calentamiento, 27 % de conjuntos no olvidaban su estado → 3 ciclos.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="notes"><li>Ejemplos socráticos: tormenta de 6 h (Mateo) y equifinalidad (Tomás).</li></div>
+</section>
+
+<!-- ============================ PREGUNTAS ============================ -->
+<section class="slide s-cierre" id="s-preg" data-title="Preguntas probables" data-sec="Cierre">
+  <div class="kicker">Cierre <span class="who">apoyo</span></div>
+  <h2>Preguntas probables (respóndanlas sin mirar)</h2>
+  <div class="grid even">
+    <div class="col">
+      <details><summary>¿Qué pasa si se invierte el orden ET → descarga?</summary><p>Con descarga primero sale más caudal y queda menos agua para la ET: en 60 días de prueba, +4.2 mm de caudal acumulado. Cambia el balance entre ET y escorrentía.</p></details>
+      <details><summary>¿Puede aumentar L mientras no llueve?</summary><p>Sí: la percolación desde U (y en M2 la fusión que recarga el suelo) alimenta L. En la recesión de 2011 entran 22.2 mm a U y todos percolan a L.</p></details>
+      <details><summary>¿Por qué dos tormentas iguales dan caudales distintos?</summary><p>Estado antecedente: con SM inicial al 10, 50 y 90 % de FC el caudal del evento es 95, 146 y 186 mm. En SCS-CN, de condición II a III el pico sube 70 %.</p></details>
+      <details><summary>¿Cómo saben que un buen caudal no esconde una ET incorrecta?</summary><p>No lo saben solo con el caudal: la ET de M2 (366) supera el cierre (312). Hacen falta observaciones independientes (ET de productos, SWE, humedad).</p></details>
+    </div>
+    <div class="col">
+      <details><summary>¿Por qué el NSE baja en B si el modelo es el mismo?</summary><p>B es 16 % más seco y concentra la megasequía: menor varianza del caudal (denominador del NSE) y el modelo no tiene glaciares que compensen.</p></details>
+      <details><summary>¿Por qué no cambiaron δ cuando no hubo aceptables?</summary><p>Cambiar el criterio después de ver la muestra invalida la prueba. Se explicó la limitación y δ = 0.20 se reporta como complementario.</p></details>
+      <details><summary>¿Qué es el «glaciar ficticio»?</summary><p>En la banda U5 la nieve no se funde por completo cada verano y se acumula por años. Inferimos que se debe a TT y CFMAX únicos para todas las bandas.</p></details>
+      <details><summary>¿Por qué PERC no es la conductividad hidráulica?</summary><p>PERC es un tope conceptual diario (5–10 mm/d) entre dos depósitos; K<sub>s</sub> es una propiedad del medio (171–227 mm/d) que gobierna el flujo a saturación.</p></details>
+    </div>
+  </div>
+  <div class="notes"><li>En la sustentación pueden pedir modificar el código en vivo: predecir el efecto antes de correr.</li></div>
+</section>
+
+  <div id="prog"></div>
+  <div id="bar">
+    <button class="tool" id="b-prev" title="Anterior (←)">◀</button>
+    <button class="tool" id="b-next" title="Siguiente (→)">▶</button>
+    <span class="num" id="b-num"></span>
+    <span class="where" id="b-where"></span>
+    <span id="timer" title="Cronómetro de 10 min (clic para iniciar o pausar; doble clic reinicia)">10:00</span>
+    <button class="tool" id="b-idx" title="Índice (I)">Índice</button>
+    <button class="tool" id="b-notes" title="Notas del expositor (N)">Notas</button>
+    <button class="tool" id="b-theme" title="Tema claro u oscuro (T)">Tema</button>
+    <button class="tool" id="b-full" title="Pantalla completa (F)">⛶</button>
+  </div>
+</div></div>
+<div id="notes"><h4>Notas del expositor</h4><ul id="notes-body"></ul></div>
+<div id="overview"><h3>Índice de diapositivas</h3><div class="tiles" id="tiles"></div></div>
+<div id="lightbox"><img alt="Figura ampliada"></div>
+<div id="help"><b>Atajos</b><br><kbd>→</kbd> <kbd>Espacio</kbd> siguiente · <kbd>←</kbd> anterior · <kbd>Inicio</kbd> <kbd>Fin</kbd><br><kbd>I</kbd> índice · <kbd>N</kbd> notas · <kbd>T</kbd> tema · <kbd>F</kbd> pantalla completa · <kbd>?</kbd> ayuda</div>
+<script id="datos" type="application/json">{{DATOS}}</script>
+<script>
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const D = JSON.parse($("#datos").textContent);
+  const slides = $$(".slide");
+  let cur = 0;
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, at, padre, texto) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in at) e.setAttribute(k, at[k]);
+    if (texto !== undefined) e.textContent = texto;
+    if (padre) padre.appendChild(e);
+    return e;
+  }
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const fmt = (x, d) => (x === null || x === undefined || isNaN(x)) ? "—" : Number(x).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: false });
+  const sgn = (x, d) => (x > 0 ? "+" : "") + fmt(x, d);
+
+  /* ---------- Escala del escenario ---------- */
+  const stage = $("#stage");
+  function escalar() { stage.style.transform = "scale(" + Math.min(window.innerWidth / 1600, window.innerHeight / 900) * 0.98 + ")"; }
+  window.addEventListener("resize", escalar); escalar();
+
+  /* ---------- Ejes y tooltips ---------- */
+  function ejes(svg, o) {
+    // o: {W,H,L,R,T,B,x0,x1,y0,y1,xt:[...],yt:[...],xf,yf,ylab}
+    const X = v => o.L + (o.W - o.L - o.R) * (v - o.x0) / (o.x1 - o.x0);
+    const Y = v => o.T + (o.H - o.T - o.B) * (1 - (v - o.y0) / (o.y1 - o.y0));
+    const g = el("g", { class: "ax" }, svg);
+    (o.yt || []).forEach(v => { el("line", { x1: o.L, x2: o.W - o.R, y1: Y(v), y2: Y(v), class: "grid-l" }, g); el("text", { x: o.L - 8, y: Y(v) + 4, "text-anchor": "end" }, g, o.yf ? o.yf(v) : v); });
+    (o.xt || []).forEach(v => { el("text", { x: X(v), y: o.H - o.B + 20, "text-anchor": "middle" }, g, o.xf ? o.xf(v) : v); });
+    el("line", { x1: o.L, x2: o.W - o.R, y1: o.H - o.B, y2: o.H - o.B }, g);
+    if (o.ylab) el("text", { x: 14, y: o.T + (o.H - o.T - o.B) / 2, transform: "rotate(-90 14 " + (o.T + (o.H - o.T - o.B) / 2) + ")", "text-anchor": "middle", style: "font-size:13px" }, g, o.ylab);
+    return { X, Y };
+  }
+  function nice(max, n) { const p = Math.pow(10, Math.floor(Math.log10(max / n))); const s = [1, 2, 2.5, 5, 10].map(k => k * p).find(k => max / k <= n) || p * 10; const t = []; for (let v = 0; v <= max + 1e-9; v += s) t.push(+v.toFixed(6)); return t; }
+  function tip(svg, html, ev) {
+    const box = svg.parentNode.querySelector(".tooltip"); if (!box) return;
+    if (html === null) { box.style.display = "none"; return; }
+    const r = svg.parentNode.getBoundingClientRect(); const k = r.width / svg.parentNode.offsetWidth;
+    box.innerHTML = html; box.style.display = "block";
+    box.style.left = Math.min((ev.clientX - r.left) / k + 14, svg.parentNode.offsetWidth - box.offsetWidth - 4) + "px";
+    box.style.top = Math.max((ev.clientY - r.top) / k - 40, 0) + "px";
+  }
+  function barrasH(svg, filas, o) {
+    // filas: [{l, v, c, txt}] horizontales con eje en 0
+    svg.innerHTML = "";
+    const W = +svg.viewBox.baseVal.width, H = +svg.viewBox.baseVal.height;
+    const L = o.L || 200, R = 70, T = 10, B = 30;
+    const vmin = Math.min(0, ...filas.map(f => f.v)), vmax = Math.max(0, ...filas.map(f => f.v));
+    const lo = o.x0 !== undefined ? o.x0 : vmin, hi = o.x1 !== undefined ? o.x1 : vmax * 1.08;
+    const X = v => L + (W - L - R) * (v - lo) / (hi - lo);
+    const h = (H - T - B) / filas.length;
+    nice(Math.max(Math.abs(lo), Math.abs(hi)), 5).forEach(v => [v, -v].forEach(w => { if (w >= lo && w <= hi) { el("line", { x1: X(w), x2: X(w), y1: T, y2: H - B, class: "grid-l" }, svg); el("text", { x: X(w), y: H - B + 18, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink3)" }, svg, (o.xf || (z => z))(w)); } }));
+    el("line", { x1: X(0), x2: X(0), y1: T, y2: H - B, stroke: css("--ink3") }, svg);
+    filas.forEach((f, i) => {
+      const y = T + i * h;
+      if (f.l !== undefined && !f.skipL) el("text", { x: L - 10, y: y + h / 2 + 5, "text-anchor": "end", style: "font-size:15px; fill:var(--ink)" }, svg, f.l);
+      const r = el("rect", { x: Math.min(X(0), X(f.v)), y: y + h * (f.y0 || 0.18), width: Math.abs(X(f.v) - X(0)), height: h * (f.hh || 0.64), rx: 3, fill: f.c }, svg);
+      if (f.txt !== undefined) el("text", { x: X(f.v) + (f.v >= 0 ? 6 : -6), y: y + h * ((f.y0 || 0.18) + (f.hh || 0.64) / 2) + 5, "text-anchor": f.v >= 0 ? "start" : "end", style: "font-size:13px; font-weight:600; fill:var(--ink)" }, svg, f.txt);
+      if (f.tt) { r.addEventListener("mousemove", e => tip(svg, f.tt, e)); r.addEventListener("mouseleave", e => tip(svg, null, e)); }
+    });
+  }
+
+  /* ---------- Balance ---------- */
+  const ETL = {}; (D.et_largo_plazo || []).forEach(r => ETL[r.modelo] = r);
+  const etM = m => ETL[m] ? (ETL[m].ET_simulada_mm_anio || ETL[m]["ET simulada"] || ETL[m].ET_mm_anio) : null;
+  let balK = "todo";
+  function dibBalance() {
+    const filas = [];
+    const ref = [["P − q · CR2MET v2.5", 312.3, css("--acc"), "cierre"], ["P − q · CR2MET v2.0", 91.9, css("--bad"), "cierre"], ["ET natural si se usaran todos los derechos", 171.6, css("--gold"), "cierre"],
+      ["ERA5-Land", 279.0, css("--ink3"), "prod"], ["GLEAM v4.3a", 310.5, css("--ink3"), "prod"], ["TerraClimate", 325.4, css("--ink3"), "prod"], ["MOD16A2GF", 330.4, css("--ink3"), "prod"]];
+    const mods = [["M1 (V1)", "M1", css("--c-m1")], ["M2 (V1)", "M2", css("--c-m2")], ["M4a (V1)", "M4a", css("--c-m4a")], ["M4b (V1)", "M4b", css("--c-m4b")]];
+    ref.forEach(r => { if (balK === "todo" || (balK === "cierre" && r[3] === "cierre") || (balK === "modelos" && r[0].indexOf("v2.5") > 0)) filas.push({ l: r[0], v: r[1], c: r[2], txt: fmt(r[1], 0), tt: r[0] + ": <b>" + fmt(r[1], 1) + " mm/año</b>" }); });
+    if (balK !== "cierre") mods.forEach(m => { const v = etM(m[1]); if (v) filas.push({ l: m[0], v: v, c: m[2], txt: fmt(v, 0), tt: "ET simulada " + m[1] + ": <b>" + fmt(v, 1) + " mm/año</b>" }); });
+    barrasH($("#bal-chart"), filas, { L: 330, x0: 0, x1: 560, xf: v => v });
+  }
+  $$("#bal-btns button").forEach(b => b.onclick = () => { $$("#bal-btns button").forEach(x => x.classList.toggle("on", x === b)); balK = b.dataset.k; dibBalance(); });
+
+  /* ---------- Modelos ---------- */
+  const MODS = {
+    M1: "<h3>M1 · depósito único (2 parámetros)</h3><div class='eq'>W = S<sub>t−1</sub> + P</div><div class='eq'>E = min[W, ETp·min(1, W/S<sub>c</sub>)]</div><div class='eq'>q = k (W − E)</div><p style='margin-top:10px'>Sin nieve ni umbral. Calibrado: S<sub>c</sub> ≈ 1000 mm (borde), k = 0.0025 d⁻¹ → τ ≈ 400 d.</p>",
+    M2: "<h3>M2 · HBV agregado con nieve por bandas (8 parámetros)</h3><div class='eq'>nevada = P si T &lt; TT; fusión = min[CFMAX·max(T − TT, 0), SWE*]</div><div class='eq'>R = P<sub>liq</sub>(SM/FC)<sup>β</sup>; ET = ETp·min(1, SM/(LP·FC))</div><div class='eq'>q<sub>r</sub> = k<sub>1</sub>U; percolación ≤ PERC; q<sub>b</sub> = k<sub>2</sub>L</div><p style='margin-top:10px'>V1: FC 794 mm, β 0.50, LP 1.00, PERC 4.8 mm/d, k<sub>1</sub> 0.048, k<sub>2</sub> 0.020, TT 1.78 °C, CFMAX 3.71 mm/(°C·d).</p>",
+    M2N: "<h3>M2N · M2 + tránsito de Nash sobre q<sub>r</sub></h3><div class='eq'>h(t) = (t/k)<sup>n−1</sup>e<sup>−t/k</sup> / [kΓ(n)]</div><div class='eq'>q<sub>r,out</sub>(t) = Σ w<sub>j</sub> q<sub>r</sub>(t − j)</div><p style='margin-top:10px'>Pesos diarios integrados, cola truncada y normalizada; el flujo base no se transita. Dos parámetros adicionales: n y k.</p>",
+    M4a: "<h3>M4a · HBV semidistribuido en 5 unidades de elevación</h3><p>Cada unidad (U1 &lt; 2000 m … U5 &gt; 4000 m) recibe su P, T y ETp y tiene sus estados; los parámetros son comunes. El caudal es la suma ponderada por área.</p><p style='margin-top:8px'>V1: FC = 122 mm (frente a 794 de M2): el desfase de la nieve por banda reemplaza al suelo enorme.</p>",
+    M4b: "<h3>M4b · M4a con suelos: FC<sub>i</sub> = λ·AWC<sub>i</sub></h3><p>AWC por unidad desde HiHydroSoil y OpenLandMap (van Genuchten). λ = 0.454 calibrado → FC<sub>i</sub> de 121 a 131 mm.</p><p style='margin-top:8px'>Idéntico a M4a homogéneo con FC = Σ w<sub>i</sub>λAWC<sub>i</sub>: la AWC casi no varía (266–288 mm).</p>"
+  };
+  $$("#mod-btns button").forEach(b => b.onclick = () => { $$("#mod-btns button").forEach(x => x.classList.toggle("on", x === b)); $("#mod-txt").innerHTML = MODS[b.dataset.m]; });
+  $("#mod-txt").innerHTML = MODS.M1;
+
+  /* ---------- Física de HBV ---------- */
+  function dibHbv() {
+    const P = +$("#hb-p").value, s = +$("#hb-s").value, b = +$("#hb-b").value;
+    $("#hb-po").textContent = P + " mm"; $("#hb-so").textContent = fmt(s, 2); $("#hb-bo").textContent = fmt(b, 1);
+    const svg = $("#hb-chart"); svg.innerHTML = "";
+    const o = { W: 700, H: 330, L: 56, R: 14, T: 12, B: 38, x0: 0, x1: 1, y0: 0, y1: 1, xt: [0, .25, .5, .75, 1], yt: [0, .25, .5, .75, 1], xf: v => fmt(v, 2), yf: v => fmt(v, 2), ylab: "R / P" };
+    const { X, Y } = ejes(svg, o);
+    [0.5, 1, 2, 4].forEach(bb => { let d = ""; for (let i = 0; i <= 100; i++) { const x = i / 100; d += (i ? "L" : "M") + X(x) + " " + Y(Math.pow(x, bb)); } el("path", { d, fill: "none", stroke: css("--ink3"), "stroke-width": 1, "stroke-dasharray": "4 4" }, svg); el("text", { x: X(0.97), y: Y(Math.pow(0.97, bb)) - 6, "text-anchor": "end", style: "font-size:12px; fill:var(--ink3)" }, svg, "β " + bb); });
+    let d = ""; for (let i = 0; i <= 200; i++) { const x = i / 200; d += (i ? "L" : "M") + X(x) + " " + Y(Math.pow(x, b)); }
+    el("path", { d, fill: "none", stroke: css("--vio"), "stroke-width": 3.5 }, svg);
+    el("circle", { cx: X(s), cy: Y(Math.pow(s, b)), r: 7, fill: css("--vio"), stroke: "#fff", "stroke-width": 2 }, svg);
+    el("text", { x: 350, y: o.H - 6, "text-anchor": "middle", style: "font-size:13px" }, svg, "Humedad relativa SM/FC");
+    const R = P * Math.pow(s, b);
+    $("#hb-txt").innerHTML = "Recarga <b>" + fmt(R, 1) + " mm</b> (" + fmt(100 * R / Math.max(P, 1e-9), 0) + " % de la lluvia); el resto, <b>" + fmt(P - R, 1) + " mm</b>, humedece el suelo.";
+  }
+  ["#hb-p", "#hb-s", "#hb-b"].forEach(s => $(s).addEventListener("input", dibHbv));
+  const TAUREF = [["M1 · k", 0.0025082, css("--c-m1")], ["M2 · k₂ (L)", 0.0204502, css("--c-l")], ["M2 · k₁ (U)", 0.0484776, css("--c-u")], ["M4b · k₁ (U)", 0.1366, css("--c-m4b")]];
+  function dibTau() {
+    const k = Math.pow(10, +$("#tau-k").value), tau = -1 / Math.log(1 - k);
+    $("#tau-ko").textContent = fmt(k, 4);
+    const svg = $("#tau-chart"); svg.innerHTML = "";
+    const tmax = Math.min(Math.max(3 * tau, 30), 1200);
+    const o = { W: 700, H: 330, L: 56, R: 14, T: 12, B: 38, x0: 0, x1: tmax, y0: 0, y1: 100, xt: nice(tmax, 6), yt: [0, 25, 50, 75, 100], ylab: "S / S₀ (%)" };
+    const { X, Y } = ejes(svg, o);
+    let d = ""; for (let i = 0; i <= 300; i++) { const t = tmax * i / 300; d += (i ? "L" : "M") + X(t) + " " + Y(100 * Math.pow(1 - k, t)); }
+    el("path", { d, fill: "none", stroke: css("--sec"), "stroke-width": 3.5 }, svg);
+    el("line", { x1: X(0), x2: X(Math.min(tau, tmax)), y1: Y(36.8), y2: Y(36.8), stroke: css("--warm"), "stroke-dasharray": "5 4" }, svg);
+    if (tau <= tmax) { el("line", { x1: X(tau), x2: X(tau), y1: Y(0), y2: Y(36.8), stroke: css("--warm"), "stroke-dasharray": "5 4" }, svg); el("text", { x: X(tau) + 6, y: Y(40), style: "font-size:14px; font-weight:700; fill:var(--warm)" }, svg, "τ = " + fmt(tau, 1) + " d"); }
+    el("text", { x: 350, y: o.H - 6, "text-anchor": "middle", style: "font-size:13px" }, svg, "Días sin entradas");
+    $("#tau-ref").innerHTML = TAUREF.map(r => "<div><span><i style='display:inline-block;width:10px;height:10px;border-radius:2px;background:" + r[2] + ";margin-right:6px'></i>" + r[0] + " = " + fmt(r[1], 4) + "</span><b style='cursor:pointer' data-k='" + r[1] + "'>τ = " + fmt(-1 / Math.log(1 - r[1]), 1) + " d</b></div>").join("");
+    $$("#tau-ref b").forEach(bb => bb.onclick = () => { $("#tau-k").value = Math.log10(+bb.dataset.k); dibTau(); });
+  }
+  $("#tau-k").addEventListener("input", dibTau);
+
+  /* ---------- Calibración ---------- */
+  const CALS = [["V1_M1", "M1 · V1"], ["V1_M2", "M2 · V1"], ["V1_M4a", "M4a · V1"], ["V1_M4b", "M4b · V1"], ["V1_M2_KGE", "M2 · V1 (KGE)"], ["V2_M2", "M2 · V2"], ["V3_M2", "M2 · V3"], ["V4_M2", "M2 · V4"]];
+  let calK = "NSE";
+  function dibCal() {
+    const svg = $("#cal-chart"); svg.innerHTML = "";
+    const get = (id, p) => (D.metricas.find(r => r.id === id && r.periodo === p && r.semilla === 2026) || {})[calK];
+    const vals = CALS.flatMap(c => [get(c[0], "calibracion"), get(c[0], "validacion")]).filter(v => v !== undefined && v !== null);
+    let y0 = Math.min(0, ...vals), y1 = Math.max(...vals);
+    if (calK !== "PBIAS") { y1 = 1; y0 = Math.max(Math.min(y0, 0), -0.2); } else { y0 = Math.min(y0, -30); y1 = Math.max(y1, 5); }
+    const W = 900, H = 500, L = 60, R = 14, T = 14, B = 70;
+    const Y = v => T + (H - T - B) * (1 - (Math.max(v, y0) - y0) / (y1 - y0));
+    const step = calK === "PBIAS" ? 5 : 0.2;
+    for (let v = Math.ceil(y0 / step) * step; v <= y1 + 1e-9; v += step) { el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "grid-l" }, svg); el("text", { x: L - 8, y: Y(v) + 4, "text-anchor": "end", style: "font-size:12px; fill:var(--ink3)" }, svg, fmt(v, calK === "PBIAS" ? 0 : 1)); }
+    el("line", { x1: L, x2: W - R, y1: Y(0), y2: Y(0), stroke: css("--ink3") }, svg);
+    const g = (W - L - R) / CALS.length;
+    CALS.forEach((c, i) => {
+      ["calibracion", "validacion"].forEach((p, j) => {
+        const v = get(c[0], p); if (v === undefined || v === null) return;
+        const x = L + i * g + g * (0.14 + j * 0.36), w = g * 0.34;
+        const rr = el("rect", { x, y: Math.min(Y(v), Y(0)), width: w, height: Math.abs(Y(v) - Y(0)), rx: 3, fill: j ? css("--sec") : css("--ink3"), opacity: j ? 1 : .55 }, svg);
+        rr.addEventListener("mousemove", e => tip(svg, c[1] + " · " + (j ? "validación" : "calibración") + "<br>" + calK + " = <b>" + fmt(v, calK === "PBIAS" ? 1 : 3) + "</b>", e));
+        rr.addEventListener("mouseleave", e => tip(svg, null, e));
+        if (j) el("text", { x: x + w / 2, y: (v >= 0 ? Y(v) - 6 : Y(0) - 6), "text-anchor": "middle", style: "font-size:12px; font-weight:700; fill:var(--ink)" }, svg, fmt(v, calK === "PBIAS" ? 0 : 2));
+      });
+      el("text", { x: L + i * g + g / 2, y: H - B + 22, "text-anchor": "middle", style: "font-size:13px; fill:var(--ink)" }, svg, c[1].split(" · ")[0]);
+      el("text", { x: L + i * g + g / 2, y: H - B + 40, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink3)" }, svg, c[1].split(" · ")[1]);
+    });
+  }
+  $$("#cal-btns button").forEach(b => b.onclick = () => { $$("#cal-btns button").forEach(x => x.classList.toggle("on", x === b)); calK = b.dataset.k; dibCal(); });
+
+  /* ---------- Hidrogramas ---------- */
+  const t0 = new Date(D.inicio + "T00:00:00Z").getTime(), DIA = 864e5;
+  const idxDe = f => Math.round((new Date(f + "T00:00:00Z").getTime() - t0) / DIA);
+  const fechaDe = i => new Date(t0 + i * DIA);
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const SERIES = [["obs", "Observado", "--c-obs", true], ["M1", "M1", "--c-m1", true], ["M2", "M2", "--c-m2", true], ["M4a", "M4a", "--c-m4a", false], ["M4b", "M4b", "--c-m4b", false]];
+  const visible = {}; SERIES.forEach(s => visible[s[0]] = s[3]);
+  $("#hid-togs").innerHTML = SERIES.map(s => "<label class='tog'><input type='checkbox' data-s='" + s[0] + "'" + (s[3] ? " checked" : "") + "><i style='background:var(" + s[2] + ")'></i>" + s[1] + "</label>").join("") + "<label class='tog'><input type='checkbox' id='hid-p'> lluvia P (barras)</label>";
+  $$("#hid-togs input[data-s]").forEach(c => c.onchange = () => { visible[c.dataset.s] = c.checked; dibHid(); });
+  $("#hid-p").onchange = () => dibHid();
+  function nse(o, s) { let so = 0, n = 0; for (let i = 0; i < o.length; i++) if (o[i] !== null && s[i] !== null) { so += o[i]; n++; } const m = so / n; let a = 0, b = 0; for (let i = 0; i < o.length; i++) if (o[i] !== null && s[i] !== null) { a += (o[i] - s[i]) ** 2; b += (o[i] - m) ** 2; } return 1 - a / b; }
+  function dibHid() {
+    const y = +$("#hid-y").value; $("#hid-yo").textContent = y + "–" + String(y + 1).slice(2) + (y >= 2000 ? " · B" : " · A");
+    $$("#hid-presets button").forEach(b => b.classList.toggle("on", +b.dataset.y === y));
+    const i0 = idxDe(y + "-04-01"), i1 = Math.min(idxDe((y + 1) + "-04-01"), D.n);
+    const svg = $("#hid-chart"); svg.innerHTML = "";
+    const tramo = k => D[k].slice(i0, i1);
+    let ymax = 0; SERIES.forEach(s => { if (visible[s[0]]) tramo(s[0]).forEach(v => { if (v !== null && v > ymax) ymax = v; }); });
+    ymax = Math.max(ymax * 1.08, 1);
+    const xt = []; for (let i = i0; i < i1; i++) if (fechaDe(i).getUTCDate() === 1) xt.push(i);
+    const o = { W: 1000, H: 520, L: 58, R: 14, T: 14, B: 40, x0: i0, x1: i1 - 1, y0: 0, y1: ymax, xt, yt: nice(ymax, 6), xf: i => MESES[fechaDe(i).getUTCMonth()], yf: v => fmt(v, 1), ylab: "Caudal (mm/d)" };
+    const { X, Y } = ejes(svg, o);
+    if ($("#hid-p").checked) { const P = D.P.slice(i0, i1); const pm = Math.max(...P, 1); P.forEach((p, k) => { if (p > 0) el("rect", { x: X(i0 + k) - 1, y: o.T, width: 2.2, height: (o.H - o.T - o.B) * 0.35 * p / pm, fill: css("--acc"), opacity: .35 }, svg); }); }
+    SERIES.forEach(s => {
+      if (!visible[s[0]]) return;
+      let d = "", pen = false; tramo(s[0]).forEach((v, k) => { if (v === null) { pen = false; return; } d += (pen ? "L" : "M") + X(i0 + k).toFixed(1) + " " + Y(v).toFixed(1); pen = true; });
+      el("path", { d, fill: "none", stroke: css(s[2]), "stroke-width": s[0] === "obs" ? 2.6 : 2, opacity: s[0] === "obs" ? 1 : .92 }, svg);
+    });
+    const cursor = el("line", { y1: o.T, y2: o.H - o.B, stroke: css("--ink3"), "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+    const hit = el("rect", { x: o.L, y: o.T, width: o.W - o.L - o.R, height: o.H - o.T - o.B, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => {
+      const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      const i = Math.round(i0 + (p.x - o.L) / (o.W - o.L - o.R) * (i1 - 1 - i0)); if (i < i0 || i >= i1) return;
+      cursor.setAttribute("x1", X(i)); cursor.setAttribute("x2", X(i)); cursor.setAttribute("visibility", "visible");
+      const f = fechaDe(i); let h = "<b>" + f.getUTCDate() + " " + MESES[f.getUTCMonth()] + " " + f.getUTCFullYear() + "</b>";
+      SERIES.forEach(s => { if (visible[s[0]]) h += "<br>" + s[1] + ": " + fmt(D[s[0]][i], 2) + " mm/d"; });
+      if ($("#hid-p").checked) h += "<br>P: " + fmt(D.P[i], 1) + " mm";
+      tip(svg, h, e);
+    });
+    hit.addEventListener("mouseleave", e => { cursor.setAttribute("visibility", "hidden"); tip(svg, null, e); });
+    const ob = tramo("obs");
+    $("#hid-met").innerHTML = SERIES.slice(1).map(s => "<div><span><i style='display:inline-block;width:12px;height:4px;border-radius:2px;background:var(" + s[2] + ");margin-right:8px;vertical-align:3px'></i>" + s[1] + "</span><b>" + fmt(nse(ob, tramo(s[0])), 2) + "</b></div>").join("");
+    const txt = { 2005: "Creciente 2005–06 (episodio de A4): el pico de deshielo de enero lo sostiene L; los HBV se quedan cortos (387 frente a 472 mm).", 2011: "Recesión de otoño 2011: solo descarga L (q_r = 0); la pendiente la fija k₂ (τ = 48 d).", 2008: "Transición 2008: el año de entrada a la megasequía; el almacenamiento de M2 cambia de signo.", 1982: "1982–83, muy húmedo (P = 2312 mm): el pico observado supera a todos los modelos.", 2019: "2019–20, de los más secos: los modelos sobrestiman el estiaje relativo y adelantan la fusión." };
+    $("#hid-txt").textContent = txt[y] || "Mover el año para comparar: M1 aplana el ciclo anual; los HBV siguen el deshielo pero subestiman los picos.";
+  }
+  $("#hid-y").addEventListener("input", dibHid);
+  $$("#hid-presets button").forEach(b => b.onclick = () => { $("#hid-y").value = b.dataset.y; dibHid(); });
+
+  /* ---------- Firmas ---------- */
+  (function () {
+    const F = D.firmas, cols = [["q_medio_mm_d", "q medio", 2], ["Q5_mm_d", "Q5", 2], ["Q95_mm_d", "Q95", 2], ["BFI_ladson", "BFI", 2], ["dia_mitad_caudal_medio", "Día mitad", 0], ["q_max_anual_medio_mm_d", "q máx", 2]];
+    let h = "<tr><th>Serie (B)</th>" + cols.map(c => "<th>" + c[1] + "</th>").join("") + "</tr>";
+    F.forEach(r => { h += "<tr" + (r.serie === "Observado" ? " class='hl'" : "") + "><td>" + r.serie + "</td>" + cols.map(c => "<td>" + fmt(r[c[0]], c[2]) + "</td>").join("") + "</tr>"; });
+    $("#firmas-t").innerHTML = h;
+  })();
+
+  /* ---------- A4 almacenamientos ---------- */
+  const EP = { creciente: ["2005-10-01", "2006-04-30", "2005-12-07", "2006-02-05"], recesion: ["2011-03-01", "2011-07-31", "2011-04-20", "2011-06-05"], transicion: ["2007-10-01", "2009-03-31", "2008-01-01", "2008-12-31"], u5: null };
+  const VARS4 = [["SWE", "SWE (nieve)", "--c-swe"], ["SM", "SM (suelo)", "--c-sm"], ["U", "U (rápido)", "--c-u"], ["L", "L (lento)", "--c-l"]];
+  const VARS5 = [["SWE_U5", "SWE banda U5 (> 4000 m)", "--vio"], ["SWE", "SWE medio de la cuenca", "--c-swe"], ["L", "L (lento)", "--c-l"]];
+  let a4 = "creciente", VARS = VARS4;
+  function maxAnualU5(y) { let m = 0; for (let i = Math.max(idxDe(y + "-04-01"), 0); i < Math.min(idxDe((y + 1) + "-04-01"), D.n); i++) m = Math.max(m, D.M2_estados.SWE_U5[i] || 0); return m; }
+  function dibA4() {
+    VARS = a4 === "u5" ? VARS5 : VARS4;
+    const svg = $("#a4-chart"); svg.innerHTML = "";
+    $$("#a4-ep button").forEach(b => b.classList.toggle("on", b.dataset.ep === a4));
+    let i0, i1, e0 = null, e1 = null;
+    if (a4 === "u5") { i0 = 0; i1 = D.n; } else { const e = EP[a4]; i0 = idxDe(e[0]); i1 = idxDe(e[1]) + 1; e0 = idxDe(e[2]); e1 = idxDe(e[3]); }
+    const S = D.M2_estados, Fl = D.M2_flujos;
+    const W = 1000, H = 560, L = 62, R = 14;
+    const top = { T: 12, H: 330 }, bot = { T: 360, H: 520 };
+    let smax = 0; VARS.forEach(v => S[v[0]].slice(i0, i1).forEach(x => { if (x > smax) smax = x; }));
+    smax *= 1.06;
+    const X = i => L + (W - L - R) * (i - i0) / Math.max(i1 - 1 - i0, 1);
+    const Y1 = v => top.T + (top.H - top.T) * (1 - v / smax);
+    nice(smax, 5).forEach(v => { el("line", { x1: L, x2: W - R, y1: Y1(v), y2: Y1(v), class: "grid-l" }, svg); el("text", { x: L - 8, y: Y1(v) + 4, "text-anchor": "end", style: "font-size:12px; fill:var(--ink3)" }, svg, fmt(v, 0)); });
+    el("text", { x: 14, y: 170, transform: "rotate(-90 14 170)", "text-anchor": "middle", style: "font-size:13px" }, svg, "Almacenamiento (mm)");
+    if (e0 !== null) el("rect", { x: X(e0), y: top.T, width: X(e1) - X(e0), height: bot.H - top.T, fill: css("--sec"), opacity: .07 }, svg);
+    VARS.forEach(v => { let d = ""; S[v[0]].slice(i0, i1).forEach((x, k) => { d += (k ? "L" : "M") + X(i0 + k).toFixed(1) + " " + Y1(x).toFixed(1); }); el("path", { d, fill: "none", stroke: css(v[2]), "stroke-width": 2.4 }, svg); });
+    // caudal: q_b apilado bajo q_r, más observado
+    let qmax = 0; for (let i = i0; i < i1; i++) qmax = Math.max(qmax, (Fl.q_b[i] || 0) + (Fl.q_r[i] || 0), D.obs[i] || 0);
+    qmax *= 1.08;
+    const Y2 = v => bot.T + (bot.H - bot.T) * (1 - v / qmax);
+    nice(qmax, 3).forEach(v => { el("line", { x1: L, x2: W - R, y1: Y2(v), y2: Y2(v), class: "grid-l" }, svg); el("text", { x: L - 8, y: Y2(v) + 4, "text-anchor": "end", style: "font-size:12px; fill:var(--ink3)" }, svg, fmt(v, 0)); });
+    el("text", { x: 14, y: 440, transform: "rotate(-90 14 440)", "text-anchor": "middle", style: "font-size:13px" }, svg, "q (mm/d)");
+    let db = "M" + X(i0) + " " + Y2(0), dr = "";
+    for (let i = i0; i < i1; i++) db += "L" + X(i).toFixed(1) + " " + Y2(Fl.q_b[i] || 0).toFixed(1);
+    db += "L" + X(i1 - 1) + " " + Y2(0) + "Z";
+    let up = [], dn = []; for (let i = i0; i < i1; i++) { up.push(X(i).toFixed(1) + " " + Y2((Fl.q_b[i] || 0) + (Fl.q_r[i] || 0)).toFixed(1)); dn.unshift(X(i).toFixed(1) + " " + Y2(Fl.q_b[i] || 0).toFixed(1)); }
+    dr = "M" + up.join("L") + "L" + dn.join("L") + "Z";
+    el("path", { d: db, fill: css("--c-l"), opacity: .55 }, svg);
+    el("path", { d: dr, fill: css("--c-u"), opacity: .6 }, svg);
+    let dob = "", pen = false; for (let i = i0; i < i1; i++) { const v = D.obs[i]; if (v === null) { pen = false; continue; } dob += (pen ? "L" : "M") + X(i).toFixed(1) + " " + Y2(v).toFixed(1); pen = true; }
+    el("path", { d: dob, fill: "none", stroke: css("--c-obs"), "stroke-width": 1.8 }, svg);
+    el("line", { x1: L, x2: W - R, y1: bot.H, y2: bot.H, stroke: css("--line") }, svg);
+    // eje de fechas
+    const n = i1 - i0; for (let i = i0; i < i1; i++) { const f = fechaDe(i); const marca = n > 3000 ? (f.getUTCMonth() === 3 && f.getUTCDate() === 1 && f.getUTCFullYear() % 4 === 1) : (f.getUTCDate() === 1); if (marca) el("text", { x: X(i), y: H - 16, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink3)" }, svg, n > 3000 ? f.getUTCFullYear() : MESES[f.getUTCMonth()] + (f.getUTCMonth() === 0 ? " " + String(f.getUTCFullYear()).slice(2) : "")); }
+    $("#a4-leg").innerHTML = VARS.map(v => "<span><i style='background:var(" + v[2] + ")'></i>" + v[1] + "</span>").join("") + "<span><i style='background:var(--c-l); opacity:.55'></i>q<sub>b</sub></span><span><i style='background:var(--c-u); opacity:.6'></i>q<sub>r</sub></span><span><i style='background:var(--c-obs)'></i>q observado</span>";
+    const hit = el("rect", { x: L, y: top.T, width: W - L - R, height: bot.H - top.T, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); const i = Math.round(i0 + (p.x - L) / (W - L - R) * (i1 - 1 - i0)); if (i < i0 || i >= i1) return; const f = fechaDe(i); tip(svg, "<b>" + f.getUTCDate() + " " + MESES[f.getUTCMonth()] + " " + f.getUTCFullYear() + "</b><br>SWE " + fmt(S.SWE[i], 0) + " · SM " + fmt(S.SM[i], 0) + " · U " + fmt(S.U[i], 1) + " · L " + fmt(S.L[i], 1) + " mm<br>q<sub>r</sub> " + fmt(Fl.q_r[i], 2) + " · q<sub>b</sub> " + fmt(Fl.q_b[i], 2) + " · obs " + fmt(D.obs[i], 2) + " mm/d", e); });
+    hit.addEventListener("mouseleave", e => tip(svg, null, e));
+    // métricas del episodio
+    if (e0 !== null) {
+      const sum = (a, j0, j1) => { let s = 0; for (let i = j0; i <= j1; i++) s += a[i] || 0; return s; };
+      const qr = sum(Fl.q_r, e0, e1), qb = sum(Fl.q_b, e0, e1), ob = sum(D.obs, e0, e1);
+      const d = k => S[k][e1] - S[k][e0 - 1];
+      $("#a4-met").innerHTML = "<div><span>q simulado / observado</span><b>" + fmt(qr + qb, 0) + " / " + fmt(ob, 0) + " mm</b></div><div><span>q<sub>b</sub> / q</span><b>" + fmt(100 * qb / (qr + qb), 0) + " %</b></div>" + VARS.map(v => "<div><span>ΔS " + v[1] + "</span><b>" + sgn(d(v[0]), 1) + " mm</b></div>").join("");
+    } else {
+      $("#a4-met").innerHTML = [1981, 1987, 2000, 2010, 2019].map(y => "<div><span>SWE de U5 · máx. " + y + "–" + String(y + 1).slice(2) + "</span><b>" + fmt(maxAnualU5(y), 0) + " mm</b></div>").join("") + "<div><span>τ de L (k₂ = 0.0205)</span><b>48.4 d</b></div><div><span>τ de U (k₁ = 0.0485)</span><b>20.1 d</b></div>";
+    }
+    const T = { creciente: "<span class='pill si'>se cumplió en parte</span> La fusión inicia la creciente (el manto pierde 543 mm), pero el caudal lo sostiene L: q<sub>b</sub> es el 64 % del caudal. El modelo se queda corto: 387 frente a 472 mm.", recesion: "En la recesión de 2011 L aporta <b>todo</b> el caudal (q<sub>r</sub> = 0): los 22.2 mm que entran a U son menos que PERC y percolan a L. τ<sub>L</sub> = 48 d ≈ recesión observada (50 d).", transicion: "En 2008 empieza la megasequía: L se vacía y el almacenamiento total de M2 baja; el suelo de 794 mm casi nunca supera LP·FC.", u5: "Serie completa: en la banda U5 la nieve no se funde cada verano y se acumula por años (2592 → 3988 mm y luego se agota): un «glaciar ficticio». <i>Inferencia:</i> TT y CFMAX únicos para todas las bandas." };
+    $("#a4-txt").innerHTML = T[a4];
+  }
+  $$("#a4-ep button").forEach(b => b.onclick = () => { a4 = b.dataset.ep; dibA4(); });
+
+  /* ---------- M4 ---------- */
+  function dibM4() {
+    const svg = $("#m4-chart"); svg.innerHTML = "";
+    const m = { M2: { KGE: .838, NSE: .797, NSElog: .644, PBIAS: -6.0 }, M4a: { KGE: .867, NSE: .790, NSElog: .675, PBIAS: 0.0 } };
+    const filas = [];
+    [["NSE", "NSE"], ["KGE", "KGE"], ["NSElog", "NSE log"]].forEach(k => { filas.push({ l: k[1], v: m.M2[k[0]], c: css("--c-m2"), txt: fmt(m.M2[k[0]], 3), y0: .08, hh: .4 }); filas.push({ l: "", skipL: true, v: m.M4a[k[0]], c: css("--c-m4a"), txt: fmt(m.M4a[k[0]], 3), y0: .52, hh: .4, merge: true }); });
+    // dibujar con filas pares compartiendo fila
+    const W = 760, H = 470, L = 120, R = 60, T = 10, B = 30, X = v => L + (W - L - R) * v / 1;
+    [0, .2, .4, .6, .8, 1].forEach(v => { el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, class: "grid-l" }, svg); el("text", { x: X(v), y: H - B + 18, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink3)" }, svg, fmt(v, 1)); });
+    const h = (H - T - B) / 3;
+    [["NSE", "NSE"], ["KGE", "KGE"], ["NSElog", "NSE log"]].forEach((k, i) => {
+      el("text", { x: L - 10, y: T + i * h + h / 2 + 5, "text-anchor": "end", style: "font-size:16px; fill:var(--ink)" }, svg, k[1]);
+      ["M2", "M4a"].forEach((mm, j) => { const v = m[mm][k[0]]; const y = T + i * h + h * (0.12 + j * 0.4); el("rect", { x: X(0), y, width: X(v) - X(0), height: h * .34, rx: 3, fill: css(j ? "--c-m4a" : "--c-m2") }, svg); el("text", { x: X(v) + 6, y: y + h * .17 + 5, style: "font-size:13px; font-weight:700; fill:var(--ink)" }, svg, mm + " " + fmt(v, 3)); });
+    });
+  }
+
+  /* ---------- Unidades M4b ---------- */
+  let uK = "swe";
+  function dibU() {
+    const A = D.aporte_M4b;
+    const f = { swe: r => r.SWE_max_medio_anual_mm, vol: r => 100 * r.fraccion_del_volumen_de_q, lam: r => r.q_medio_lamina_unidad_mm_d }[uK];
+    const u = { swe: " mm", vol: " %", lam: " mm/d" }[uK];
+    barrasH($("#u-chart"), A.map(r => ({ l: r.unidad + " · " + fmt(100 * r.fraccion_area, 0) + " % área", v: f(r), c: css("--sec"), txt: fmt(f(r), uK === "lam" ? 2 : 0) + u, tt: r.nombre + "<br>SWE máx. medio " + fmt(r.SWE_max_medio_anual_mm, 0) + " mm<br>fusión " + fmt(r.fusion_media_mm_d, 2) + " mm/d · E " + fmt(r.E_media_mm_d, 2) + " mm/d<br>FC " + fmt(r.FC_U_mm, 0) + " mm" })), { L: 170, x0: 0 });
+  }
+  $$("#u-btns button").forEach(b => b.onclick = () => { $$("#u-btns button").forEach(x => x.classList.toggle("on", x === b)); uK = b.dataset.k; dibU(); });
+
+  /* ---------- Sensibilidad ---------- */
+  let sV = "dif_q_medio_mm_d_pct", sM = "M2";
+  function dibSens() {
+    const R = D.sensibilidad.filter(r => r.modelo === sM && r.factor !== "base");
+    const facs = [...new Set(R.map(r => r.factor))];
+    const filas = [];
+    facs.forEach(fc => {
+      const rs = R.filter(r => r.factor === fc); const mx = Math.max(...rs.map(r => Math.abs(r.cambio_pct)));
+      const neg = rs.find(r => r.cambio_pct === -mx), pos = rs.find(r => r.cambio_pct === mx);
+      [neg, pos].forEach((r, j) => { if (!r) return; const v = r[sV]; filas.push({ l: j ? "" : fc + " ±" + mx + " %", skipL: !!j, v, c: j ? css("--acc2") : css("--bad"), txt: sgn(v, 1) + " %", y0: j ? .5 : .08, hh: .4, tt: fc + " " + sgn(r.cambio_pct, 0) + " %: " + sgn(v, 2) + " %" }); });
+    });
+    // filas de a dos por factor
+    const svg = $("#sens-chart"); svg.innerHTML = "";
+    const W = 900, H = 470, L = 170, Rr = 80, T = 10, B = 30;
+    const lim = Math.max(5, ...filas.map(f => Math.abs(f.v))) * 1.15;
+    const X = v => L + (W - L - Rr) * (v + lim) / (2 * lim);
+    nice(lim, 4).forEach(v => [v, -v].forEach(w => { el("line", { x1: X(w), x2: X(w), y1: T, y2: H - B, class: "grid-l" }, svg); el("text", { x: X(w), y: H - B + 18, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink3)" }, svg, sgn(w, 0) + " %"); }));
+    el("line", { x1: X(0), x2: X(0), y1: T, y2: H - B, stroke: css("--ink3") }, svg);
+    const h = (H - T - B) / facs.length;
+    for (let k = 0; k < filas.length; k++) {
+      const f = filas[k], i = Math.floor(k / 2), y = T + i * h + h * (k % 2 ? .5 : .08);
+      if (!(k % 2)) el("text", { x: L - 12, y: T + i * h + h / 2 + 5, "text-anchor": "end", style: "font-size:15px; fill:var(--ink)" }, svg, f.l);
+      const r = el("rect", { x: Math.min(X(0), X(f.v)), y, width: Math.max(Math.abs(X(f.v) - X(0)), 1), height: h * .4, rx: 3, fill: f.c }, svg);
+      el("text", { x: X(f.v) + (f.v >= 0 ? 6 : -6), y: y + h * .2 + 5, "text-anchor": f.v >= 0 ? "start" : "end", style: "font-size:12px; font-weight:600; fill:var(--ink)" }, svg, f.txt);
+      r.addEventListener("mousemove", e => tip(svg, f.tt, e)); r.addEventListener("mouseleave", e => tip(svg, null, e));
+    }
+  }
+  $$("#sens-var button").forEach(b => b.onclick = () => { $$("#sens-var button").forEach(x => x.classList.toggle("on", x === b)); sV = b.dataset.k; dibSens(); });
+  $$("#sens-mod button").forEach(b => b.onclick = () => { $$("#sens-mod button").forEach(x => x.classList.toggle("on", x === b)); sM = b.dataset.k; dibSens(); });
+
+  /* ---------- Equifinalidad ---------- */
+  function dibEq() {
+    const r = D.aceptables_delta[+$("#eq-d").value];
+    $("#eq-do").textContent = fmt(r.delta_NSE, 2);
+    $("#eq-n").textContent = fmt(r.n_aceptables, 0);
+    $("#eq-u").textContent = fmt(r.umbral_NSE_A, 3);
+    $("#eq-txt").textContent = r.delta_NSE <= 0.05 ? "δ = 0.05 es el criterio del protocolo (calibracion.yaml), fijado antes de muestrear." : "δ = " + fmt(r.delta_NSE, 2) + " solo describe la muestra: se calculó después de verla.";
+  }
+  $("#eq-d").max = D.aceptables_delta.length - 1;
+  $("#eq-d").addEventListener("input", dibEq);
+
+  /* ---------- Nash ---------- */
+  function gammaLn(z) { const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7]; if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - gammaLn(1 - z); z -= 1; let x = c[0]; for (let i = 1; i < g + 2; i++) x += c[i] / (z + i); const t = z + g + 0.5; return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x); }
+  function dibNash() {
+    const n = +$("#na-n").value, k = +$("#na-k").value;
+    $("#na-no").textContent = fmt(n, 2); $("#na-ko").textContent = fmt(k, 2) + " d";
+    const h = t => t <= 0 ? (n < 1 ? 0 : (n === 1 ? 1 / k : 0)) : Math.exp((n - 1) * Math.log(t / k) - t / k - Math.log(k) - gammaLn(n));
+    const tmax = Math.max(10, Math.ceil(n * k * 4));
+    const w = []; for (let j = 0; j < tmax; j++) { let s = 0; const m = 40; for (let q = 0; q < m; q++) s += h(j + (q + 0.5) / m) / m; w.push(s); }
+    const sw = w.reduce((a, b) => a + b, 0); const wn = w.map(x => x / sw);
+    const svg = $("#na-chart"); svg.innerHTML = "";
+    const ymax = Math.max(...wn) * 1.12;
+    const o = { W: 900, H: 380, L: 56, R: 14, T: 12, B: 38, x0: 0, x1: tmax, y0: 0, y1: ymax, xt: nice(tmax, 8), yt: nice(ymax, 4), yf: v => fmt(v, 2), ylab: "Peso diario w_j" };
+    const { X, Y } = ejes(svg, o);
+    wn.forEach((v, j) => el("rect", { x: X(j) + 1, y: Y(v), width: Math.max(X(j + 1) - X(j) - 2, 1), height: Y(0) - Y(v), fill: css("--sec"), opacity: .75 }, svg));
+    let d = ""; for (let i = 0; i <= 300; i++) { const t = tmax * i / 300; d += (i ? "L" : "M") + X(t) + " " + Y(Math.min(h(t), ymax)); }
+    el("path", { d, fill: "none", stroke: css("--ink"), "stroke-width": 2 }, svg);
+    el("text", { x: 450, y: o.H - 6, "text-anchor": "middle", style: "font-size:13px" }, svg, "Días después del pulso");
+    $("#na-met").innerHTML = "<div><span>t<sub>p</sub> = (n−1)k</span><b>" + fmt(Math.max((n - 1) * k, 0), 2) + " d</b></div><div><span>t<sub>m</sub> = n·k</span><b>" + fmt(n * k, 2) + " d</b></div><div><span>peso del día 0</span><b>" + fmt(100 * wn[0], 0) + " %</b></div>";
+    $$("#na-pre button").forEach(b => b.classList.toggle("on", Math.abs(+b.dataset.n - n) < .005 && Math.abs(+b.dataset.k - k) < .005));
+  }
+  ["#na-n", "#na-k"].forEach(s => $(s).addEventListener("input", dibNash));
+  $$("#na-pre button").forEach(b => b.onclick = () => { $("#na-n").value = b.dataset.n; $("#na-k").value = b.dataset.k; dibNash(); });
+
+  /* ---------- SCS-CN ---------- */
+  let scsK = "T10_d1h_centrado";
+  function dibScs() {
+    $$("#scs-btns button").forEach(b => b.classList.toggle("on", b.dataset.k === scsK));
+    const svg = $("#scs-chart"); svg.innerHTML = "";
+    const cs = [["I", "--warm"], ["II", "--acc"], ["III", "--acc2"]];
+    let tmax = 0, qmax = 0; cs.forEach(c => { const h = D.hidrogramas_scs[scsK + "_" + c[0]]; tmax = Math.max(tmax, ...h.t); qmax = Math.max(qmax, ...h.Q); });
+    ["T10_d1h_centrado", "T100_d1h_centrado", "T10_d6h_adelantado"].forEach(k => ["I", "II", "III"].forEach(c => { qmax = Math.max(qmax, ...D.hidrogramas_scs[k + "_" + c].Q); }));
+    qmax *= 1.08; tmax = 8;
+    const o = { W: 900, H: 400, L: 58, R: 14, T: 12, B: 38, x0: 0, x1: tmax, y0: 0, y1: qmax, xt: [0, 1, 2, 3, 4, 5, 6, 7, 8], yt: nice(qmax, 5), yf: v => fmt(v, 0), ylab: "Q (m³/s)" };
+    const { X, Y } = ejes(svg, o);
+    cs.forEach(c => { const h = D.hidrogramas_scs[scsK + "_" + c[0]]; let d = ""; h.t.forEach((t, i) => { if (t <= tmax) d += (d ? "L" : "M") + X(t).toFixed(1) + " " + Y(h.Q[i]).toFixed(1); }); el("path", { d, fill: "none", stroke: css(c[1]), "stroke-width": 3 }, svg); });
+    el("text", { x: 450, y: o.H - 6, "text-anchor": "middle", style: "font-size:13px" }, svg, "Tiempo (h)");
+    const rows = D.tormentas.filter(r => r.tormenta === scsK);
+    const base = rows.find(r => r.condicion === "II");
+    $("#scs-t").innerHTML = "<tr><th>Condición</th><th>CN</th><th>I<sub>a</sub> (mm)</th><th>P (mm)</th><th>P<sub>e</sub> (mm)</th><th>Q<sub>p</sub> (m³/s)</th><th>vs II</th></tr>" + rows.map(r => "<tr" + (r.condicion === "II" ? " class='hl'" : "") + "><td>" + r.condicion + "</td><td>" + fmt(r.CN, 1) + "</td><td>" + fmt(r.Ia_mm, 1) + "</td><td>" + fmt(r.P_total_mm, 1) + "</td><td>" + fmt(r.Pe_total_mm, 1) + "</td><td>" + fmt(r.Qp_m3s, 1) + "</td><td>" + (r.condicion === "II" ? "—" : sgn(100 * (r.Qp_m3s / base.Qp_m3s - 1), 0) + " %") + "</td></tr>").join("");
+  }
+  $$("#scs-btns button").forEach(b => b.onclick = () => { scsK = b.dataset.k; dibScs(); });
+  function dibCn() {
+    const P = +$("#cn-p").value, CN = +$("#cn-c").value;
+    $("#cn-po").textContent = P; $("#cn-co").textContent = fmt(CN, 1);
+    const S = 25400 / CN - 254, Ia = 0.2 * S, Pe = P > Ia ? (P - Ia) ** 2 / (P - Ia + S) : 0;
+    $("#cn-met").innerHTML = "<div><span>S = 25400/CN − 254</span><b>" + fmt(S, 1) + " mm</b></div><div><span>I<sub>a</sub> = 0.2 S</span><b>" + fmt(Ia, 1) + " mm</b></div><div><span>P<sub>e</sub> = (P − I<sub>a</sub>)² / (P − I<sub>a</sub> + S)</span><b>" + fmt(Pe, 1) + " mm (" + fmt(100 * Pe / Math.max(P, 1e-9), 0) + " %)</b></div>";
+  }
+  ["#cn-p", "#cn-c"].forEach(s => $(s).addEventListener("input", dibCn));
+
+  /* ---------- Parametrizaciones (módulo B) ---------- */
+  function dibPar() {
+    const svg = $("#par-chart"); svg.innerHTML = "";
+    const R = D.parametrizaciones.filter(r => /^P[12]$/.test(r.caso) || r.caso === "P1 con FC de P2");
+    const W = 640, H = 260, L = 150, Rr = 20, T = 8, B = 28;
+    const tot = Math.max(...R.map(r => r.q_b_mm_anio + r.q_r_mm_anio + r.E_mm_anio)) * 1.05;
+    const X = v => L + (W - L - Rr) * v / tot;
+    const h = (H - T - B) / R.length;
+    nice(tot, 5).forEach(v => { el("line", { x1: X(v), x2: X(v), y1: T, y2: H - B, class: "grid-l" }, svg); el("text", { x: X(v), y: H - B + 16, "text-anchor": "middle", style: "font-size:11px; fill:var(--ink3)" }, svg, v); });
+    R.forEach((r, i) => {
+      const y = T + i * h + h * .18; let x0 = 0;
+      el("text", { x: L - 8, y: y + h * .32 + 5, "text-anchor": "end", style: "font-size:13px; fill:var(--ink)" }, svg, r.caso + " · FC " + fmt(r.FC_mm, 0));
+      [["q_b_mm_anio", "--acc", "q_b"], ["q_r_mm_anio", "--warm", "q_r"], ["E_mm_anio", "--ink3", "ET"]].forEach(s => { const v = r[s[0]]; const rr = el("rect", { x: X(x0), y, width: X(x0 + v) - X(x0), height: h * .64, fill: css(s[1]), opacity: .85 }, svg); rr.addEventListener("mousemove", e => tip(svg, r.caso + " · " + s[2] + ": <b>" + fmt(v, 0) + " mm/año</b><br>q_b/q = " + fmt(r.q_b_sobre_q, 2), e)); rr.addEventListener("mouseleave", e => tip(svg, null, e)); if (v > 60) el("text", { x: X(x0 + v / 2), y: y + h * .32 + 5, "text-anchor": "middle", style: "font-size:12px; font-weight:600; fill:#fff" }, svg, fmt(v, 0)); x0 += v; });
+    });
+  }
+
+  /* ---------- Navegación ---------- */
+  const DIBUJOS = { "s-balance": dibBalance, "s-hbv": () => { dibHbv(); dibTau(); }, "s-calib": dibCal, "s-hidro": dibHid, "s-a4": dibA4, "s-m4": dibM4, "s-b2": dibU, "s-sens": dibSens, "s-equi": dibEq, "s-a1": dibNash, "s-a3": () => { dibScs(); dibCn(); }, "s-suelos": dibPar };
+  function redibujar() { const s = slides[cur]; if (DIBUJOS[s.id]) DIBUJOS[s.id](); }
+  function ir(i, desdeHash) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle("active", k === cur));
+    const s = slides[cur];
+    $("#b-num").textContent = (cur + 1) + " / " + slides.length;
+    $("#b-where").textContent = s.dataset.sec + " · " + s.dataset.title;
+    $("#prog").style.width = (100 * (cur + 1) / slides.length) + "%";
+    const n = s.querySelector(".notes");
+    $("#notes-body").innerHTML = n ? n.innerHTML : "<li>Sin notas.</li>";
+    if (!desdeHash) { try { history.replaceState(null, "", "#" + (cur + 1)); } catch (e) {} }
+    $$("#tiles button").forEach((b, k) => b.classList.toggle("cur", k === cur));
+    requestAnimationFrame(redibujar);
+  }
+  const porId = id => slides.findIndex(s => s.id === id);
+  $("#b-prev").onclick = () => ir(cur - 1);
+  $("#b-next").onclick = () => ir(cur + 1);
+  $$("button.go").forEach(b => b.onclick = () => ir(porId(b.dataset.go)));
+  const tiles = $("#tiles");
+  slides.forEach((s, k) => { const b = document.createElement("button"); b.innerHTML = "<span>" + (k + 1) + " · " + s.dataset.sec + "</span>" + s.dataset.title; b.onclick = () => { ir(k); $("#overview").classList.remove("on"); }; tiles.appendChild(b); });
+  const toggle = sel => $(sel).classList.toggle("on");
+  $("#b-idx").onclick = () => toggle("#overview");
+  $("#b-notes").onclick = () => toggle("#notes");
+  function tema() {
+    const r = document.documentElement, osc = r.getAttribute("data-theme") !== "dark";
+    if (osc) r.setAttribute("data-theme", "dark"); else r.removeAttribute("data-theme");
+    try { localStorage.setItem("t3-expo-tema", osc ? "dark" : "light"); } catch (e) {}
+    redibujar();
+  }
+  try { if (localStorage.getItem("t3-expo-tema") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  $("#b-theme").onclick = tema;
+  const full = () => { if (!document.fullscreenElement) (document.documentElement.requestFullscreen || function () {}).call(document.documentElement); else document.exitFullscreen(); };
+  $("#b-full").onclick = full;
+  const lb = $("#lightbox");
+  $$("img.fig").forEach(im => im.addEventListener("click", () => { lb.querySelector("img").src = im.src; lb.classList.add("on"); }));
+  lb.onclick = () => lb.classList.remove("on");
+  // Cronómetro de 10 minutos
+  let tRest = 600, tOn = false, tInt = null;
+  const tShow = () => { const m = Math.floor(Math.abs(tRest) / 60), s = Math.abs(tRest) % 60; $("#timer").textContent = (tRest < 0 ? "+" : "") + m + ":" + String(s).padStart(2, "0"); $("#timer").classList.toggle("tarde", tRest < 0); };
+  $("#timer").onclick = () => { tOn = !tOn; if (tOn) tInt = setInterval(() => { tRest--; tShow(); }, 1000); else clearInterval(tInt); };
+  $("#timer").ondblclick = () => { clearInterval(tInt); tOn = false; tRest = 600; tShow(); };
+  document.addEventListener("keydown", e => {
+    const t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA") && e.key !== "Escape" && t.type !== "range" && t.type !== "checkbox") return;
+    if (t && t.type === "range" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) return;
+    const k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || k === " ") { e.preventDefault(); ir(cur + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); ir(cur - 1); }
+    else if (k === "Home") ir(0);
+    else if (k === "End") ir(slides.length - 1);
+    else if (k === "i" || k === "I") toggle("#overview");
+    else if (k === "n" || k === "N") toggle("#notes");
+    else if (k === "t" || k === "T") tema();
+    else if (k === "f" || k === "F") full();
+    else if (k === "?") toggle("#help");
+    else if (k === "Escape") ["#overview", "#lightbox", "#help"].forEach(s => $(s).classList.remove("on"));
+  });
+  window.addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (n) ir(n - 1, true); });
+  const h0 = parseInt(location.hash.slice(1), 10);
+  ir(h0 ? h0 - 1 : 0, true);
+  // Para imprimir a PDF: dibujar todo
+  window.addEventListener("beforeprint", () => Object.values(DIBUJOS).forEach(f => { try { f(); } catch (e) {} }));
+})();
+</script>
+</body>
+</html>
