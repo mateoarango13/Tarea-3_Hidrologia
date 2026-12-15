@@ -1,4 +1,4 @@
-# Tarea 3 · Hidrología 202602 · G02. Probado con Python 3.13.
+# Tarea 3 · Hidrología 202602 · G01. Probado con Python 3.13.
 # Instalación: python -m venv <carpeta> ; <carpeta>\Scripts\activate ; pip install -r requirements.txt
 # Consejo: crear el entorno FUERA de OneDrive (por ejemplo C:\Users\<usuario>\venvs\hidro_t3) para
 # que OneDrive no sincronice miles de archivos.

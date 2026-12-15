@@ -155,8 +155,8 @@ pide ampliar el muestreo. No se edita la hipótesis; se declara en el informe.
 **F9 · Cuaderno de predicciones.** No está en el repositorio. Cada integrante lo exporta desde la
 página de la tarea.
 
-**F10 · PDF finales.** `codigo/armar_zip.py` exige `informe/T3_202602_G02_informe.pdf` e
-`informe/T3_202602_G02_presentacion.pdf` en el commit.
+**F10 · PDF finales.** `codigo/armar_zip.py` exige `informe/T3_202602_G01_informe.pdf` e
+`informe/T3_202602_G01_presentacion.pdf` en el commit.
 
 ## F. Hechos que la discusión física no puede omitir
 

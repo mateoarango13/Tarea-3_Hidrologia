@@ -21,7 +21,7 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# LaTeX: auxiliares y borradores (el PDF que se entrega es informe/T3_202602_G02_*.pdf)
+# LaTeX: auxiliares y borradores (el PDF que se entrega es informe/T3_202602_G01_*.pdf)
 informe/*.aux
 informe/*.log
 informe/*.out

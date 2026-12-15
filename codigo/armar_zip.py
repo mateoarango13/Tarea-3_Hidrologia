@@ -1,9 +1,9 @@
 """Arma el ZIP de entrega (§7.1) desde el último commit y comprueba que corre desde cero.
 
-  T3_202602_G02_Arango_Gomez_Salazar.zip
-    └── T3_202602_G02_Arango_Gomez_Salazar/   archivos del commit actual (git archive HEAD)
+  T3_202602_G01_Arango_Gomez_Salazar.zip
+    └── T3_202602_G01_Arango_Gomez_Salazar/   archivos del commit actual (git archive HEAD)
           .git/                                historial completo (§3B.4)
-          informe/T3_202602_G02_informe.pdf    (y la presentación) deben estar en el commit
+          informe/T3_202602_G01_informe.pdf    (y la presentación) deben estar en el commit
 
 Pasos: (1) exige el árbol de trabajo limpio, para que el ZIP sea exactamente un commit; (2) revisa
 que estén los entregables obligatorios; (3) arma el ZIP fuera del repositorio; (4) lo descomprime en
@@ -22,9 +22,9 @@ import zipfile
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-NOMBRE = "T3_202602_G02_Arango_Gomez_Salazar"
+NOMBRE = "T3_202602_G01_Arango_Gomez_Salazar"
 OBLIGATORIOS = ["README.md", "requirements.txt", "codigo", "datos", "parametros", "hipotesis", "auditoria", "ia",
-                "resultados", "figuras", "informe/T3_202602_G02_informe.pdf", "informe/T3_202602_G02_presentacion.pdf"]
+                "resultados", "figuras", "informe/T3_202602_G01_informe.pdf", "informe/T3_202602_G01_presentacion.pdf"]
 
 
 def git(*args: str, cwd: Path = RAIZ) -> str:

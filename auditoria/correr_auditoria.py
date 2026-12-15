@@ -423,7 +423,7 @@ def main() -> int:
     with open(DIR / "resultados_auditoria.json", "w", encoding="utf-8") as f:
         json.dump({"fecha": datetime.now().isoformat(timespec="seconds"), "commit": commit,
                    "cambios_sin_commit": sucio, "resultados": resultados}, f, ensure_ascii=False, indent=2)
-    lineas = ["# Auditoría del agente (§3B.3) · Tarea 3 · G02", "",
+    lineas = ["# Auditoría del agente (§3B.3) · Tarea 3 · G01", "",
               f"Generado por `python auditoria/correr_auditoria.py` el {datetime.now():%Y-%m-%d %H:%M}, "
               f"commit `{commit}`{' (con cambios sin commit)' if sucio else ''}.", "",
               "PENDIENTE = depende de las calibraciones; vuelva a correr el script después de calibrar.", "",

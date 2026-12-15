@@ -1,4 +1,4 @@
-# Tarea 3 · Hidrología 202602 · Grupo G02
+# Tarea 3 · Hidrología 202602 · Grupo G01
 
 Modelación hidrológica de la cuenca del Río Maipo en El Manzano (DGA 5710001, CAMELS-CL).
 Curso del profesor Carlos David Hoyos, Universidad Nacional de Colombia, sede Medellín.
@@ -129,7 +129,7 @@ python informe/generar_tablas_y_anexos.py   # informe/tablas/*.tex e informe/ane
 cd informe; latexmk -pdf informe.tex; latexmk -pdf presentacion.tex
 ```
 
-`armar_zip.py` exige el árbol de trabajo limpio y deja `T3_202602_G02_Arango_Gomez_Salazar.zip`
+`armar_zip.py` exige el árbol de trabajo limpio y deja `T3_202602_G01_Arango_Gomez_Salazar.zip`
 en la carpeta de arriba del repositorio, con `.git` completo.
 
 ## Fuentes de datos

@@ -1,4 +1,4 @@
-# Instrucciones detalladas por persona · Tarea 3 · G02 · 14-dic
+# Instrucciones detalladas por persona · Tarea 3 · G01 · 14-dic
 
 Este archivo dice, para cada tarea pendiente, **qué archivo se edita, dónde, qué se quita y qué se pone**.
 El resumen y el porqué están en [PASO_A_PASO_T3.md](PASO_A_PASO_T3.md).
@@ -690,5 +690,5 @@ predicciones.
 - [ ] Sin «??» en el PDF.
 - [ ] `python -m pytest -q codigo/pruebas` → 101 pruebas pasan.
 - [ ] Auditoría sobre el commit final: 9/9 PASA.
-- [ ] PDF copiados como `T3_202602_G02_informe.pdf` y `T3_202602_G02_presentacion.pdf`.
+- [ ] PDF copiados como `T3_202602_G01_informe.pdf` y `T3_202602_G01_presentacion.pdf`.
 - [ ] `python codigo/armar_zip.py` → ZIP probado desde cero y subido.

@@ -1,4 +1,4 @@
-# Contribución de Tomás Gómez Zuleta · Tarea 3 (G02)
+# Contribución de Tomás Gómez Zuleta · Tarea 3 (G01)
 
 **Rol:** persona C, "Experimentos": calibración, firmas, sensibilidad y equifinalidad (`GUIA_TAREA3.md`, sección 4).
 **Periodo:** desde el 9 de diciembre de 2026.

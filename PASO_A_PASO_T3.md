@@ -1,4 +1,4 @@
-# Paso a paso de lo que falta · Tarea 3 · G02 · actualizado el lunes 14-dic
+# Paso a paso de lo que falta · Tarea 3 · G01 · actualizado el lunes 14-dic
 
 **Fecha.** La guía fija la entrega el domingo 13-dic a las 11:59 p. m. (Classroom). Si ya se subió una
 versión, confirmen con el profesor si acepta reemplazarla. La sustentación (sin IA) depende de todo lo de
@@ -173,8 +173,8 @@ No hay commits suyos en el repositorio.
    cd informe
    latexmk -pdf informe.tex
    latexmk -pdf presentacion.tex
-   cp informe.pdf T3_202602_G02_informe.pdf
-   cp presentacion.pdf T3_202602_G02_presentacion.pdf
+   cp informe.pdf T3_202602_G01_informe.pdf
+   cp presentacion.pdf T3_202602_G01_presentacion.pdf
    cd ..
    ```
 5. Commit de los PDF, push y fusión a `main`.
@@ -182,7 +182,7 @@ No hay commits suyos en el repositorio.
    ```bash
    python codigo/armar_zip.py
    ```
-   El script exige el árbol limpio y deja `T3_202602_G02_Arango_Gomez_Salazar.zip` en la carpeta de
+   El script exige el árbol limpio y deja `T3_202602_G01_Arango_Gomez_Salazar.zip` en la carpeta de
    arriba del repositorio, con `.git` completo. Luego lo descomprime en otra carpeta y corre las pruebas allí.
 7. Suba el ZIP a Classroom.
 

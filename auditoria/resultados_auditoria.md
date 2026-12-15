@@ -1,4 +1,4 @@
-# Auditoría del agente (§3B.3) · Tarea 3 · G02
+# Auditoría del agente (§3B.3) · Tarea 3 · G01
 
 Generado por `python auditoria/correr_auditoria.py` el 2026-12-14 13:39, commit `390b787`.
 

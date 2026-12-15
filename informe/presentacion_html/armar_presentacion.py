@@ -1,10 +1,10 @@
-"""Arma la exposición interactiva autocontenida informe/T3_202602_G02_presentacion.html.
+"""Arma la exposición interactiva autocontenida informe/T3_202602_G01_presentacion.html.
 
 Toma plantilla.html, incrusta cada figura {{IMG:ruta}} de figuras/ como PNG en base64 (reducida a 1600 px de
 ancho para que el archivo no pese de más) y pega datos.json (de preparar_datos.py) en {{DATOS}}.
 Uso: python informe/presentacion_html/armar_presentacion.py [--datos] [--compacta]
   --datos regenera datos.json antes; --compacta arma la versión de 10 pantallas (plantilla_compacta.html)
-  en informe/T3_202602_G02_presentacion_compacta.html.
+  en informe/T3_202602_G01_presentacion_compacta.html.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from PIL import Image
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[1]
-SALIDA = RAIZ / "informe" / "T3_202602_G02_presentacion.html"
+SALIDA = RAIZ / "informe" / "T3_202602_G01_presentacion.html"
 ANCHO_MAX = 1600
 
 
@@ -38,7 +38,7 @@ def main() -> int:
         subprocess.run([sys.executable, str(AQUI / "preparar_datos.py")], check=True)
     plantilla, salida = "plantilla.html", SALIDA
     if "--compacta" in sys.argv:
-        plantilla, salida = "plantilla_compacta.html", RAIZ / "informe" / "T3_202602_G02_presentacion_compacta.html"
+        plantilla, salida = "plantilla_compacta.html", RAIZ / "informe" / "T3_202602_G01_presentacion_compacta.html"
     html = (AQUI / plantilla).read_text(encoding="utf-8")
     html = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: imagen(m.group(1)), html)
     datos = (AQUI / "datos.json").read_text(encoding="utf-8").replace("</", "<\\/")

@@ -10,7 +10,7 @@
 
 | # | Decisión | Propuesta | Por qué |
 |---|---|---|---|
-| D0 | **Integrantes** | **3: Arango, Gómez y Salazar** (Santiago Ortega se retiró). El ZIP se llama `T3_202602_G02_Arango_Gomez_Salazar`. | Es el máximo del enunciado: el permiso para 4 ya no hace falta. Conviene avisarle al profesor del cambio. |
+| D0 | **Integrantes** | **3: Arango, Gómez y Salazar** (Santiago Ortega se retiró). El ZIP se llama `T3_202602_G01_Arango_Gomez_Salazar`. | Es el máximo del enunciado: el permiso para 4 ya no hace falta. Conviene avisarle al profesor del cambio. |
 | D1 | **Módulos** | **B (suelos y flujo subsuperficial) + C (SCS-CN y tormentas de diseño)**. **Sin bono M5.** | El enunciado pide **dos módulos** a los equipos de 3, así que el alcance no baja. B comparte datos con M4b; C reutiliza la IDF y el CN de la T2. A (Sacramento) exige código externo y una calibración más. |
 | D2 | **Rutina de nieve** | **Sí: grado-día por banda de elevación** en M2, M4a y M4b | En el Maipo, el **71 % de la precipitación cae como nieve** (`frac_snow` de CAMELS-CL) y el 7 % del área es glaciar. Sin nieve, el modelo pone el agua del invierno en el río en el momento equivocado y los parámetros compensan sin sentido físico (§3.2 lo advierte). |
 | D3 | **Regulación** | Declararla y discutirla, sin "corregirla" | `dam_index = 1` (embalse El Yeso) y derechos consuntivos ≈ 24 m³/s (IAI ≈ 20 % del caudal medio). Hay que explicar qué efecto se espera en la recesión y en el estiaje. |
@@ -35,7 +35,7 @@
 4. **Regla de oro de Git (§3B.2 y §3B.4):** cada hipótesis va en `hipotesis/` en un commit **anterior** al de sus resultados. Nunca se compacta el historial (no se hace squash).
 5. **Laboratorios y cuaderno de predicciones:** página interactiva en https://carlosdhoyos.github.io/cursos/hidrologia/tarea-3-202602.html
    - El botón **"Cuaderno"** (abajo a la derecha) guarda cada predicción y cada autoverificación **solo en ese navegador**. Si se borran los datos del navegador o se cambia de computador, se pierde.
-   - Cada uno hace los 12 laboratorios y las autoverificaciones **en su propio navegador, antes de ver los resultados** de la tarea. Debe escribir "G02 · Arango, Gómez, Salazar" en el campo del grupo y su nombre al principio. Luego descarga el cuaderno en **.md y .json** y lo sube a `anexos/cuadernos/cuaderno_<apellido>.md` y `.json`.
+   - Cada uno hace los 12 laboratorios y las autoverificaciones **en su propio navegador, antes de ver los resultados** de la tarea. Debe escribir "G01 · Arango, Gómez, Salazar" en el campo del grupo y su nombre al principio. Luego descarga el cuaderno en **.md y .json** y lo sube a `anexos/cuadernos/cuaderno_<apellido>.md` y `.json`.
    - En la sustentación el profesor puede abrir cualquier laboratorio y pedirle a cualquiera que prediga.
 
 ---
@@ -129,7 +129,7 @@ Siguiendo §3A.1: el paso diario va separado de la simulación, la simulación d
 ### Fase 11 · Informe, presentación y ZIP (§7), días 9 a 11
 - Informe en PDF de ≤ 35 páginas: introducción (módulos elegidos, hipótesis), datos y métodos, resultados y discusión física, conclusiones y uso de IA, con los 2 ejemplos de razonamiento socrático de §3A.6.
 - Anexos: hipótesis, cuaderno de predicciones, auditoría y tablas proceso–ecuación–código (§3A.5) con el seguimiento manual de 2 días de HBV.
-- ZIP `T3_202602_G02_<Apellido1>_<Apellido2>_<Apellido3>/`. **Descomprimirlo en otra carpeta y correrlo desde cero** antes de subirlo.
+- ZIP `T3_202602_G01_<Apellido1>_<Apellido2>_<Apellido3>/`. **Descomprimirlo en otra carpeta y correrlo desde cero** antes de subirlo.
 
 ---
 
