@@ -2,7 +2,9 @@
 
 Toma plantilla.html, incrusta cada figura {{IMG:ruta}} de figuras/ como PNG en base64 (reducida a 1600 px de
 ancho para que el archivo no pese de más) y pega datos.json (de preparar_datos.py) en {{DATOS}}.
-Uso: python informe/presentacion_html/armar_presentacion.py [--datos]   (--datos regenera datos.json antes)
+Uso: python informe/presentacion_html/armar_presentacion.py [--datos] [--compacta]
+  --datos regenera datos.json antes; --compacta arma la versión de 10 pantallas (plantilla_compacta.html)
+  en informe/T3_202602_G02_presentacion_compacta.html.
 """
 from __future__ import annotations
 
@@ -34,13 +36,17 @@ def imagen(ruta: str) -> str:
 def main() -> int:
     if "--datos" in sys.argv:
         subprocess.run([sys.executable, str(AQUI / "preparar_datos.py")], check=True)
-    html = (AQUI / "plantilla.html").read_text(encoding="utf-8")
+    plantilla, salida = "plantilla.html", SALIDA
+    if "--compacta" in sys.argv:
+        plantilla, salida = "plantilla_compacta.html", RAIZ / "informe" / "T3_202602_G02_presentacion_compacta.html"
+    html = (AQUI / plantilla).read_text(encoding="utf-8")
     html = re.sub(r"\{\{IMG:([^}]+)\}\}", lambda m: imagen(m.group(1)), html)
     datos = (AQUI / "datos.json").read_text(encoding="utf-8").replace("</", "<\\/")
     html = html.replace("{{DATOS}}", datos)
     assert "{{" not in html, "quedó un marcador sin reemplazar"
-    SALIDA.write_text(html, encoding="utf-8", newline="\n")
-    print(f"{SALIDA.relative_to(RAIZ)}: {SALIDA.stat().st_size / 1e6:.1f} MB")
+    with open(salida, "w", encoding="utf-8", newline="\n") as f:
+        f.write(html)
+    print(f"{salida.relative_to(RAIZ)}: {salida.stat().st_size / 1e6:.1f} MB")
     return 0
 
 
