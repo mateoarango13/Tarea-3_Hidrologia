@@ -127,6 +127,7 @@ details p { font-size: 15px; margin-top: 5px; }
 .nube { animation: flota 7s ease-in-out infinite; }
 .mapa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; }
 .mapa .card h3 { font-size: 21px; margin-bottom: 8px; }
+.mapa .card h3 .hint { display: block; font-size: 13px; font-weight: 500; margin-top: 2px; }
 .mapa button.go { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 9px 13px; border-radius: 8px; border: 1px solid var(--line); background: var(--stage); color: var(--ink); font: 15px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 .mapa button.go:hover { border-color: var(--sec); background: var(--sec-soft); }
 .mapa button.go span { color: var(--ink3); font-size: 12px; margin-right: 8px; font-family: Consolas, monospace; }
@@ -229,36 +230,36 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
       <div class="card"><h3>4 · Heterogeneidad</h3><p>¿Mejora el modelo al distribuir el forzamiento por elevación y usar la información de suelos (M4a, M4b)?</p></div>
     </div>
     <div class="mapa" style="grid-template-columns: 1fr 1fr 1fr;">
-      <div class="card"><h3>Mateo · A</h3>
-        <button class="go" data-go="s-balance"><span>01</span>Balance</button>
-        <button class="go" data-go="s-modelos"><span>02</span>Modelos M1 y M2</button>
-        <button class="go" data-go="s-hbv"><span>02</span>Física de HBV</button>
-        <button class="go" data-go="s-a2"><span>A2</span>M1 frente a M2</button>
-        <button class="go" data-go="s-a4"><span>A4</span>Almacenamientos</button>
-        <button class="go" data-go="s-a1"><span>A1</span>Nash</button>
-        <button class="go" data-go="s-a3"><span>A3</span>Tormentas SCS-CN</button></div>
-      <div class="card"><h3>Tomás · C</h3>
-        <button class="go" data-go="s-protocolo"><span>03</span>Protocolo y verificación</button>
-        <button class="go" data-go="s-calib"><span>C1</span>Calibración V1–V4</button>
-        <button class="go" data-go="s-firmas"><span>04</span>Firmas</button>
-        <button class="go" data-go="s-sens"><span>C2</span>Sensibilidad</button>
-        <button class="go" data-go="s-equi"><span>C2</span>Equifinalidad</button></div>
-      <div class="card"><h3>Bryan · B</h3>
-        <button class="go" data-go="s-modelos"><span>05</span>Modelos M4a y M4b</button>
-        <button class="go" data-go="s-m4"><span>B1</span>M4a y M4b</button>
-        <button class="go" data-go="s-b2"><span>B2</span>M4b por unidad</button>
-        <button class="go" data-go="s-suelos"><span>B3</span>Módulo B: suelos</button>
-        <h3 style="margin-top:14px">Los tres</h3>
-        <button class="go" data-go="s-concl"><span>06</span>Conclusiones</button>
-        <button class="go" data-go="s-ia"><span>07</span>IA y auditoría</button>
-        <button class="go" data-go="s-preg"><span>08</span>Preguntas probables</button></div>
+      <div class="card"><h3>1 · Mateo <span class="hint">diap. 3–9 · ~3.5 min</span></h3>
+        <button class="go" data-go="s-balance"><span>03</span>Datos y balance</button>
+        <button class="go" data-go="s-modelos"><span>04</span>Modelos</button>
+        <button class="go" data-go="s-hbv"><span>05</span>Física de HBV</button>
+        <button class="go" data-go="s-a2"><span>06</span>A2 · M1 frente a M2</button>
+        <button class="go" data-go="s-a4"><span>07</span>A4 · Almacenamientos</button>
+        <button class="go" data-go="s-a1"><span>08</span>A1 · Nash</button>
+        <button class="go" data-go="s-a3"><span>09</span>A3 · Tormentas SCS-CN</button></div>
+      <div class="card"><h3>2 · Tomás <span class="hint">diap. 10–14 · ~3 min</span></h3>
+        <button class="go" data-go="s-protocolo"><span>10</span>Protocolo y verificación</button>
+        <button class="go" data-go="s-calib"><span>11</span>C1 · Calibración V1–V4</button>
+        <button class="go" data-go="s-firmas"><span>12</span>Firmas</button>
+        <button class="go" data-go="s-sens"><span>13</span>C2 · Sensibilidad</button>
+        <button class="go" data-go="s-equi"><span>14</span>C2 · Equifinalidad</button></div>
+      <div class="card"><h3>3 · Bryan <span class="hint">diap. 15–18 · ~3 min</span></h3>
+        <button class="go" data-go="s-m4"><span>15</span>B1 · M4a y M4b</button>
+        <button class="go" data-go="s-b2"><span>16</span>B2 · M4b por unidad</button>
+        <button class="go" data-go="s-suelos"><span>17</span>B3 · Módulo B: suelos</button>
+        <button class="go" data-go="s-concl"><span>18</span>Conclusiones</button>
+        <h3 style="margin-top:14px">Apoyo para preguntas</h3>
+        <button class="go" data-go="s-hidro"><span>19</span>Hidrogramas año a año</button>
+        <button class="go" data-go="s-ia"><span>20</span>IA y auditoría</button>
+        <button class="go" data-go="s-preg"><span>21</span>Preguntas probables</button></div>
     </div>
   </div>
-  <div class="notes"><li>10 minutos de exposición: ~3 min por persona. Las diapositivas marcadas «apoyo» son para preguntas.</li><li>Las hipótesis (Anexo A del informe) se registraron en Git antes de correr cada experimento.</li></div>
+  <div class="notes"><li>10 minutos en tres bloques seguidos: Mateo (3–9), Tomás (10–14) y Bryan (15–18). Las diapositivas 19–21 son de apoyo para preguntas.</li><li>Las hipótesis (Anexo A del informe) se registraron en Git antes de correr cada experimento.</li></div>
 </section>
 
 <!-- ============================ BALANCE ============================ -->
-<section class="slide s-cuenca" id="s-balance" data-title="Datos y balance de largo plazo" data-sec="Cuenca y datos">
+<section class="slide s-cuenca" id="s-balance" data-title="Datos y balance de largo plazo" data-sec="Mateo">
   <div class="kicker">Cuenca y datos <span class="who">Mateo</span></div>
   <h2>Con CR2MET v2.5 el balance cierra: P − q = 312 mm/año cae dentro de los productos de ET; con v2.0 sería físicamente imposible</h2>
   <div class="grid">
@@ -289,8 +290,8 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ MODELOS ============================ -->
-<section class="slide s-modelos" id="s-modelos" data-title="Modelos" data-sec="Modelos">
-  <div class="kicker">Modelos <span class="who">Mateo · Bryan</span></div>
+<section class="slide s-modelos" id="s-modelos" data-title="Modelos" data-sec="Mateo">
+  <div class="kicker">Modelos <span class="who">Mateo</span></div>
   <h2>Cinco configuraciones, el mismo simulador para calibrar, validar y experimentar</h2>
   <div class="grid">
     <div class="figbox"><img class="fig" src="{{IMG:esquemas/esquemas_modelos.png}}" alt="Esquemas de compartimentos de los modelos"><div class="src">figuras/esquemas/esquemas_modelos.png</div></div>
@@ -306,7 +307,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ FÍSICA HBV (interactivo) ============================ -->
-<section class="slide s-modelos" id="s-hbv" data-title="Física de HBV (interactivo)" data-sec="Modelos">
+<section class="slide s-modelos" id="s-hbv" data-title="Física de HBV (interactivo)" data-sec="Mateo">
   <div class="kicker">Modelos · interactivo <span class="who">Mateo</span></div>
   <h2>Dos números explican casi todo: cuánto recarga el suelo y cuánto tarda en vaciarse cada depósito</h2>
   <div class="grid even">
@@ -329,8 +330,98 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   <div class="notes"><li>Con β = 0.5 (el óptimo de M2) la recarga es alta aun con el suelo seco: el modelo deja pasar mucha agua y evapora poco.</li><li>Los marcadores del τ son los parámetros calibrados en V1 (semilla 2026).</li></div>
 </section>
 
+<!-- ============================ A2 ============================ -->
+<section class="slide s-nucleo" id="s-a2" data-title="A2 · M1 frente a M2" data-sec="Mateo">
+  <div class="kicker">Contraste A2 <span class="who">Mateo</span></div>
+  <h2>Sin nieve, M1 solo puede retrasar el agua con un depósito enorme, y la pierde por ET</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:comparaciones/M1_vs_M2.png}}" alt="M1 frente a M2"><div class="src">figuras/comparaciones/M1_vs_M2.png</div></div>
+    <div class="col">
+      <div class="card"><div class="metrics">
+        <div><span>NSE en B · M1 / M2</span><b>−0.06 / 0.80</b></div>
+        <div><span>PBIAS en B · M1 / M2</span><b>−25 % / −6 %</b></div>
+        <div><span>τ del depósito de M1 (k = 0.0025)</span><b>≈ 400 d</b></div>
+        <div><span>Día de la mitad del caudal · obs / M1</span><b>238 / 175</b></div>
+        <div><span>ET simulada · M1 / M2</span><b>499 / 366 mm/año</b></div>
+      </div></div>
+      <div class="take"><span class="pill si">se cumplió</span> M2 supera con claridad a M1. El proceso que más aporta es la <b>nieve</b>: traslada el agua del invierno al verano sin exponerla a la ET.</div>
+      <div class="warn">M1 calibró S<sub>c</sub> en el borde (≈ 1000 mm) y k en 0.0025: retiene el agua más de un año y la mitad del caudal llega dos meses antes.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Mostrar en la diapositiva de hidrogramas cómo M1 aplana el ciclo anual.</li></div>
+</section>
+
+<!-- ============================ A4 almacenamientos ============================ -->
+<section class="slide s-nucleo" id="s-a4" data-title="A4 · Almacenamientos de M2 (interactivo)" data-sec="Mateo">
+  <div class="kicker">Contraste A4 · interactivo <span class="who">Mateo</span></div>
+  <h2>La fusión arranca la creciente, pero quien la sostiene es el reservorio lento L, no U</h2>
+  <div class="grid" style="grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <div class="btns" id="a4-ep"><button data-ep="creciente" class="on">Creciente 2005-12-07 a 2006-02-05</button><button data-ep="recesion">Recesión 2011-04-20 a 06-05</button><button data-ep="transicion">Transición 2008</button><button data-ep="u5">U5 · 1981–2020</button></div>
+      </div>
+      <div class="chartbox"><svg class="chart" id="a4-chart" viewBox="0 0 1000 560"></svg><div class="tooltip"></div></div>
+      <div class="legend" id="a4-leg"></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="metrics" id="a4-met"></div></div>
+      <div class="take" id="a4-txt"></div>
+    </div>
+  </div>
+  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li><li>U5: el SWE crece de 2592 mm (1981) a 3988 mm (1987) y se agota hacia 2020: un «glaciar ficticio» (inferencia: TT y CFMAX únicos para todas las bandas).</li></div>
+</section>
+
+<!-- ============================ A1 NASH ============================ -->
+<section class="slide s-modulos" id="s-a1" data-title="A1 · Tránsito de Nash (interactivo)" data-sec="Mateo">
+  <div class="kicker">Contraste A1 · interactivo <span class="who">Mateo</span></div>
+  <h2>A escala diaria, Nash sobra: calibrado colapsa a k = 0.1 d y el NSE no cambia</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <h3>Hidrograma unitario de Nash: h(t) = (t/k)<sup>n−1</sup> e<sup>−t/k</sup> / [k Γ(n)] · pesos diarios integrados</h3>
+      <div class="ctrl"><label>Embalses n</label><input type="range" id="na-n" min="1" max="6" step="0.01" value="1.26"><output id="na-no"></output></div>
+      <div class="ctrl"><label>Constante k (d)</label><input type="range" id="na-k" min="0.1" max="8" step="0.01" value="3.86"><output id="na-ko"></output></div>
+      <div class="btns" id="na-pre"><button data-n="1.03" data-k="0.10">Calibrado en A (n 1.03, k 0.10)</button><button data-n="1.26" data-k="3.86" class="on">Eventos de A (n 1.26, k 3.86)</button></div>
+      <div class="chartbox"><svg class="chart" id="na-chart" viewBox="0 0 900 380"></svg></div>
+      <div class="metrics" id="na-met" style="grid-template-columns:1fr 1fr 1fr; gap:0 20px;"></div>
+    </div>
+    <div class="col">
+      <div class="card"><table class="t"><tr><th>Configuración</th><th>NSE B</th><th>KGE B</th></tr>
+        <tr><td>M2 sin tránsito</td><td>0.797</td><td>0.838</td></tr>
+        <tr class="hl"><td>M2 + Nash calibrado</td><td>0.797</td><td>0.838</td></tr>
+        <tr><td>M2 + Nash de eventos de A</td><td>0.785</td><td>0.835</td></tr></table></div>
+      <div class="take"><span class="pill si">se cumplió</span> «Nash aporta poco a escala diaria». Es redundante con U (τ<sub>U</sub> = 20 d), y el 94 % del caudal sale de L.</div>
+      <div class="warn">Con los parámetros de eventos (t<sub>p</sub> = 1 d, t<sub>m</sub> = 4.9 d) empeora: suaviza dos veces un caudal que ya viene amortiguado.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Pesos integrados por día (no muestras puntuales), cola truncada y normalizados; el flujo base no se transita.</li></div>
+</section>
+
+<!-- ============================ A3 SCS ============================ -->
+<section class="slide s-modulos" id="s-a3" data-title="A3 · Tormentas SCS-CN (interactivo)" data-sec="Mateo">
+  <div class="kicker">Módulo C · contraste A3 · interactivo <span class="who">Mateo</span></div>
+  <h2>La humedad antecedente cambia el pico de −71 % a +70 %, y la tormenta de 6 h dio un pico 53 % mayor de lo que predije</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="btns" id="scs-btns"><button data-k="T10_d1h_centrado" class="on">T = 10 años · 1 h centrada</button><button data-k="T100_d1h_centrado">T = 100 años · 1 h</button><button data-k="T10_d6h_adelantado">T = 10 años · 6 h adelantada</button></div>
+      <div class="chartbox"><svg class="chart" id="scs-chart" viewBox="0 0 900 400"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--warm)"></i>Condición I (seca)</span><span><i style="background:var(--acc)"></i>II (normal)</span><span><i style="background:var(--acc2)"></i>III (húmeda)</span><span class="hint">· microcuenca urbana de la Tarea 2 · hidrograma triangular (T<sub>b</sub> = 2.67 T<sub>p</sub>)</span></div>
+      <table class="t" id="scs-t" style="margin-top:6px"></table>
+    </div>
+    <div class="col">
+      <div class="card"><h3>Calculadora SCS-CN</h3>
+        <div class="ctrl" style="grid-template-columns: 120px 1fr 70px;"><label>P (mm)</label><input type="range" id="cn-p" min="0" max="150" step="1" value="63"><output id="cn-po"></output></div>
+        <div class="ctrl" style="grid-template-columns: 120px 1fr 70px;"><label>CN</label><input type="range" id="cn-c" min="40" max="98" step="0.1" value="80.4"><output id="cn-co"></output></div>
+        <div class="metrics" id="cn-met"></div>
+        <p class="hint">CN(II) = 80.4: 51 % construido (CN 90), 47 % árboles (CN 70), 2 % pasto (79–86); grupo C supuesto.</p>
+      </div>
+      <div class="take"><span class="pill no">falló</span> la tormenta de 6 h adelantada dio un pico 53 % <b>mayor</b> que la de 1 h (22.0 frente a 14.4 m³/s): cuando llega el bloque intenso, la lluvia previa ya satisfizo I<sub>a</sub> y redujo S.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Ejemplo socrático 1 del informe: la IA cuestionó el reparto uniforme y pidió contrastar I<sub>a</sub> y S; se comprobó con la tabla de tormentas.</li><li>Volumen del hidrograma = volumen de P<sub>e</sub> (1.000): error corregido del muestreo del triángulo (0.988).</li></div>
+</section>
+
 <!-- ============================ PROTOCOLO ============================ -->
-<section class="slide s-nucleo" id="s-protocolo" data-title="Protocolo y verificación" data-sec="Núcleo">
+<section class="slide s-nucleo" id="s-protocolo" data-title="Protocolo y verificación" data-sec="Tomás">
   <div class="kicker">Protocolo <span class="who">Tomás</span></div>
   <h2>Bloques A (1981–2000) y B (2000–2020), calentamiento de 3 ciclos y verificación antes de interpretar</h2>
   <div class="grid">
@@ -355,7 +446,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ CALIBRACIÓN ============================ -->
-<section class="slide s-nucleo" id="s-calib" data-title="Calibración y validación V1–V4" data-sec="Núcleo">
+<section class="slide s-nucleo" id="s-calib" data-title="Calibración y validación V1–V4" data-sec="Tomás">
   <div class="kicker">Calibración · C1 <span class="who">Tomás</span></div>
   <h2>M2 valida con NSE 0.80 en la megasequía; la transferencia de años húmedos a secos (V3) es la que falla</h2>
   <div class="grid">
@@ -380,28 +471,8 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   <div class="notes"><li>V3 es la más difícil, como se predijo en C1: NSElog −0.05 en validación.</li><li>Con KGE como criterio, M2 llega a KGE 0.884 en B.</li></div>
 </section>
 
-<!-- ============================ HIDROGRAMA INTERACTIVO ============================ -->
-<section class="slide s-nucleo" id="s-hidro" data-title="Hidrogramas año a año (interactivo)" data-sec="Núcleo">
-  <div class="kicker">Núcleo · interactivo <span class="who">apoyo</span></div>
-  <h2 id="hid-h2">Hidrograma observado y simulado, año hidrológico a año hidrológico</h2>
-  <div class="grid" style="grid-template-columns: minmax(0,2.4fr) minmax(0,1fr);">
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div class="ctrl" style="grid-template-columns: 150px 1fr 120px;"><label>Año hidrológico</label><input type="range" id="hid-y" min="1981" max="2019" step="1" value="2005"><output id="hid-yo"></output></div>
-      <div id="hid-togs"></div>
-      <div class="chartbox"><svg class="chart" id="hid-chart" viewBox="0 0 1000 520"></svg><div class="tooltip"></div></div>
-      <div class="src">Simulaciones V1 (semilla 2026) con el mismo simulador de la calibración · informe/presentacion_html/preparar_datos.py</div>
-    </div>
-    <div class="col">
-      <div class="card"><h3>NSE del año elegido</h3><div class="metrics" id="hid-met"></div></div>
-      <div class="btns" id="hid-presets"><button data-y="2005">Creciente 2005–06</button><button data-y="2011">Recesión 2011</button><button data-y="2008">Transición 2008</button><button data-y="1982">Año húmedo 1982</button><button data-y="2019">Seco 2019</button></div>
-      <div class="take" id="hid-txt">M1 aplana todo el año; los HBV siguen la forma del deshielo pero se quedan cortos en el pico.</div>
-    </div>
-  </div>
-  <div class="notes"><li>Útil para responder «¿y en tal año?» durante las preguntas.</li><li>El año hidrológico va de abril a marzo.</li></div>
-</section>
-
 <!-- ============================ FIRMAS ============================ -->
-<section class="slide s-nucleo" id="s-firmas" data-title="Firmas en validación" data-sec="Núcleo">
+<section class="slide s-nucleo" id="s-firmas" data-title="Firmas en validación" data-sec="Tomás">
   <div class="kicker">Firmas <span class="who">Tomás</span></div>
   <h2>Los HBV reproducen el volumen y la recesión de invierno, pero subestiman los picos y adelantan el deshielo</h2>
   <div class="grid">
@@ -415,93 +486,8 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   <div class="notes"><li>Día de la mitad del caudal: observado 238, HBV 225–229, M1 175 (dos meses antes).</li></div>
 </section>
 
-<!-- ============================ A2 ============================ -->
-<section class="slide s-nucleo" id="s-a2" data-title="A2 · M1 frente a M2" data-sec="Núcleo">
-  <div class="kicker">Contraste A2 <span class="who">Mateo</span></div>
-  <h2>Sin nieve, M1 solo puede retrasar el agua con un depósito enorme, y la pierde por ET</h2>
-  <div class="grid">
-    <div class="figbox"><img class="fig" src="{{IMG:comparaciones/M1_vs_M2.png}}" alt="M1 frente a M2"><div class="src">figuras/comparaciones/M1_vs_M2.png</div></div>
-    <div class="col">
-      <div class="card"><div class="metrics">
-        <div><span>NSE en B · M1 / M2</span><b>−0.06 / 0.80</b></div>
-        <div><span>PBIAS en B · M1 / M2</span><b>−25 % / −6 %</b></div>
-        <div><span>τ del depósito de M1 (k = 0.0025)</span><b>≈ 400 d</b></div>
-        <div><span>Día de la mitad del caudal · obs / M1</span><b>238 / 175</b></div>
-        <div><span>ET simulada · M1 / M2</span><b>499 / 366 mm/año</b></div>
-      </div></div>
-      <div class="take"><span class="pill si">se cumplió</span> M2 supera con claridad a M1. El proceso que más aporta es la <b>nieve</b>: traslada el agua del invierno al verano sin exponerla a la ET.</div>
-      <div class="warn">M1 calibró S<sub>c</sub> en el borde (≈ 1000 mm) y k en 0.0025: retiene el agua más de un año y la mitad del caudal llega dos meses antes.</div>
-    </div>
-  </div>
-  <div class="notes"><li>Mostrar en la diapositiva de hidrogramas cómo M1 aplana el ciclo anual.</li></div>
-</section>
-
-<!-- ============================ A4 almacenamientos ============================ -->
-<section class="slide s-nucleo" id="s-a4" data-title="A4 · Almacenamientos de M2 (interactivo)" data-sec="Núcleo">
-  <div class="kicker">Contraste A4 · interactivo <span class="who">Mateo</span></div>
-  <h2>La fusión arranca la creciente, pero quien la sostiene es el reservorio lento L, no U</h2>
-  <div class="grid" style="grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);">
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-        <div class="btns" id="a4-ep"><button data-ep="creciente" class="on">Creciente 2005-12-07 a 2006-02-05</button><button data-ep="recesion">Recesión 2011-04-20 a 06-05</button><button data-ep="transicion">Transición 2008</button><button data-ep="u5">U5 · 1981–2020</button></div>
-      </div>
-      <div class="chartbox"><svg class="chart" id="a4-chart" viewBox="0 0 1000 560"></svg><div class="tooltip"></div></div>
-      <div class="legend" id="a4-leg"></div>
-    </div>
-    <div class="col">
-      <div class="card"><div class="metrics" id="a4-met"></div></div>
-      <div class="take" id="a4-txt"></div>
-    </div>
-  </div>
-  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li><li>U5: el SWE crece de 2592 mm (1981) a 3988 mm (1987) y se agota hacia 2020: un «glaciar ficticio» (inferencia: TT y CFMAX únicos para todas las bandas).</li></div>
-</section>
-
-<!-- ============================ M4 B1 ============================ -->
-<section class="slide s-nucleo" id="s-m4" data-title="B1 · M2, M4a y M4b" data-sec="Núcleo">
-  <div class="kicker">Contraste B1 <span class="who">Bryan</span></div>
-  <h2>Distribuir el forzamiento por elevación no sube el NSE, pero corrige el volumen, los caudales bajos y la ET</h2>
-  <div class="grid even">
-    <div class="card" style="display:flex; flex-direction:column;">
-      <h3>Validación (bloque B) · M2 frente a M4a</h3>
-      <div class="chartbox"><svg class="chart" id="m4-chart" viewBox="0 0 760 470"></svg><div class="tooltip"></div></div>
-      <div class="legend"><span><i style="background:var(--c-m2)"></i>M2</span><span><i style="background:var(--c-m4a)"></i>M4a (= M4b)</span><span class="hint">· mejor = barra más cerca del ideal</span></div>
-    </div>
-    <div class="col">
-      <div class="card"><table class="t"><tr><th>Métrica (B)</th><th>M2</th><th>M4a</th><th>Ideal</th></tr>
-        <tr><td>NSE</td><td>0.797</td><td>0.790</td><td>1</td></tr>
-        <tr class="hl"><td>KGE</td><td>0.838</td><td>0.867</td><td>1</td></tr>
-        <tr class="hl"><td>PBIAS</td><td>−6.0 %</td><td>0.0 %</td><td>0</td></tr>
-        <tr class="hl"><td>NSE log</td><td>0.644</td><td>0.675</td><td>1</td></tr>
-        <tr class="hl"><td>Q<sub>95</sub> (obs 0.68 mm/d)</td><td>0.49</td><td>0.53</td><td>0.68</td></tr>
-        <tr class="hl"><td>ET (cierre 312 mm/año)</td><td>366</td><td>331</td><td>≤ 312</td></tr></table></div>
-      <div class="take"><span class="pill no">no se cumplió</span> el aumento de NSE predicho (+0.02 a +0.08). Al recalibrar, FC cae de 794 a 122 mm: en M4a el desfase de la nieve por banda hace el trabajo del suelo enorme de M2.</div>
-      <div class="hint">M4b = M4a homogéneo con FC = Σ w<sub>i</sub>λAWC<sub>i</sub>: la AWC casi no varía entre unidades (266–288 mm), así que los suelos no aportan. B1 se subió 9 min después de las calibraciones de M4; Bryan declara que no revisó esas métricas antes.</div>
-    </div>
-  </div>
-  <div class="notes"><li>El NSE está dominado por los picos de deshielo; las mejoras de M4a están en volumen y bajos.</li></div>
-</section>
-
-<!-- ============================ B2 ============================ -->
-<section class="slide s-nucleo" id="s-b2" data-title="B2 · M4b por unidad" data-sec="Núcleo">
-  <div class="kicker">Contraste B2 <span class="who">Bryan</span></div>
-  <h2>Gradiente altitudinal claro: U1 casi sin nieve, U5 con acumulación multianual</h2>
-  <div class="grid">
-    <div class="figbox"><img class="fig" src="{{IMG:analisis_profundo/M4b_unidades_bloque_B.png}}" alt="M4b por unidades"><div class="src">figuras/analisis_profundo/M4b_unidades_bloque_B.png</div></div>
-    <div class="col">
-      <div class="card" style="display:flex; flex-direction:column; height:330px;">
-        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Por unidad de elevación</h3>
-        <div class="btns" id="u-btns"><button data-k="swe" class="on">SWE máx.</button><button data-k="vol">% del caudal</button><button data-k="lam">Lámina</button></div></div>
-        <div class="chartbox"><svg class="chart" id="u-chart" viewBox="0 0 560 260"></svg><div class="tooltip"></div></div>
-      </div>
-      <div class="take">SM/FC: U1 llega a 0.73 en julio (lluvia de invierno); U5 es mínima en octubre (0.14, bajo la nieve) y máxima en enero–marzo (0.56, con la fusión).</div>
-      <div class="warn">La creciente no mejora (385 mm frente a 387 de M2 y 472 observados): el caudal no distingue los dos arreglos internos. Harían falta balances nivométricos y de humedad por banda.</div>
-    </div>
-  </div>
-  <div class="notes"><li>U5: máximo anual 2785 mm en 1981, 4664 mm en 1987 y 290 mm en 2019.</li></div>
-</section>
-
 <!-- ============================ SENSIBILIDAD ============================ -->
-<section class="slide s-nucleo" id="s-sens" data-title="C2 · Sensibilidad (interactivo)" data-sec="Núcleo">
+<section class="slide s-nucleo" id="s-sens" data-title="C2 · Sensibilidad (interactivo)" data-sec="Tomás">
   <div class="kicker">Contraste C2 · interactivo <span class="who">Tomás</span></div>
   <h2>El caudal es unas 5 veces más sensible a P que a ETp; k₂ domina el estiaje y FC casi no importa</h2>
   <div class="grid">
@@ -528,7 +514,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ EQUIFINALIDAD ============================ -->
-<section class="slide s-nucleo" id="s-equi" data-title="C2 · Equifinalidad" data-sec="Núcleo">
+<section class="slide s-nucleo" id="s-equi" data-title="C2 · Equifinalidad" data-sec="Tomás">
   <div class="kicker">Contraste C2 <span class="who">Tomás</span></div>
   <h2>Con el δ del protocolo no hubo ningún conjunto aceptable en 50 000: el óptimo vive en una esquina estrecha</h2>
   <div class="grid">
@@ -546,57 +532,52 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   <div class="notes"><li>Hipótesis C2: 30 a 250 aceptables con 5000 muestras; resultado: 0 con 5000 y con 50 000.</li><li>Lo que haríamos: muestreo dirigido alrededor del óptimo con el mismo δ.</li></div>
 </section>
 
-<!-- ============================ A1 NASH ============================ -->
-<section class="slide s-modulos" id="s-a1" data-title="A1 · Tránsito de Nash (interactivo)" data-sec="Módulos">
-  <div class="kicker">Contraste A1 · interactivo <span class="who">Mateo</span></div>
-  <h2>A escala diaria, Nash sobra: calibrado colapsa a k = 0.1 d y el NSE no cambia</h2>
-  <div class="grid">
+<!-- ============================ M4 B1 ============================ -->
+<section class="slide s-nucleo" id="s-m4" data-title="B1 · M2, M4a y M4b" data-sec="Bryan">
+  <div class="kicker">Contraste B1 <span class="who">Bryan</span></div>
+  <h2>Distribuir el forzamiento por elevación no sube el NSE, pero corrige el volumen, los caudales bajos y la ET</h2>
+  <div class="grid even">
     <div class="card" style="display:flex; flex-direction:column;">
-      <h3>Hidrograma unitario de Nash: h(t) = (t/k)<sup>n−1</sup> e<sup>−t/k</sup> / [k Γ(n)] · pesos diarios integrados</h3>
-      <div class="ctrl"><label>Embalses n</label><input type="range" id="na-n" min="1" max="6" step="0.01" value="1.26"><output id="na-no"></output></div>
-      <div class="ctrl"><label>Constante k (d)</label><input type="range" id="na-k" min="0.1" max="8" step="0.01" value="3.86"><output id="na-ko"></output></div>
-      <div class="btns" id="na-pre"><button data-n="1.03" data-k="0.10">Calibrado en A (n 1.03, k 0.10)</button><button data-n="1.26" data-k="3.86" class="on">Eventos de A (n 1.26, k 3.86)</button></div>
-      <div class="chartbox"><svg class="chart" id="na-chart" viewBox="0 0 900 380"></svg></div>
-      <div class="metrics" id="na-met" style="grid-template-columns:1fr 1fr 1fr; gap:0 20px;"></div>
+      <h3>Validación (bloque B) · M2 frente a M4a</h3>
+      <div class="chartbox"><svg class="chart" id="m4-chart" viewBox="0 0 760 470"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--c-m2)"></i>M2</span><span><i style="background:var(--c-m4a)"></i>M4a (= M4b)</span><span class="hint">· mejor = barra más cerca del ideal</span></div>
     </div>
     <div class="col">
-      <div class="card"><table class="t"><tr><th>Configuración</th><th>NSE B</th><th>KGE B</th></tr>
-        <tr><td>M2 sin tránsito</td><td>0.797</td><td>0.838</td></tr>
-        <tr class="hl"><td>M2 + Nash calibrado</td><td>0.797</td><td>0.838</td></tr>
-        <tr><td>M2 + Nash de eventos de A</td><td>0.785</td><td>0.835</td></tr></table></div>
-      <div class="take"><span class="pill si">se cumplió</span> «Nash aporta poco a escala diaria». Es redundante con U (τ<sub>U</sub> = 20 d), y el 94 % del caudal sale de L.</div>
-      <div class="warn">Con los parámetros de eventos (t<sub>p</sub> = 1 d, t<sub>m</sub> = 4.9 d) empeora: suaviza dos veces un caudal que ya viene amortiguado.</div>
+      <div class="card"><table class="t"><tr><th>Métrica (B)</th><th>M2</th><th>M4a</th><th>Ideal</th></tr>
+        <tr><td>NSE</td><td>0.797</td><td>0.790</td><td>1</td></tr>
+        <tr class="hl"><td>KGE</td><td>0.838</td><td>0.867</td><td>1</td></tr>
+        <tr class="hl"><td>PBIAS</td><td>−6.0 %</td><td>0.0 %</td><td>0</td></tr>
+        <tr class="hl"><td>NSE log</td><td>0.644</td><td>0.675</td><td>1</td></tr>
+        <tr class="hl"><td>Q<sub>95</sub> (obs 0.68 mm/d)</td><td>0.49</td><td>0.53</td><td>0.68</td></tr>
+        <tr class="hl"><td>ET (cierre 312 mm/año)</td><td>366</td><td>331</td><td>≤ 312</td></tr></table></div>
+      <div class="take"><span class="pill no">no se cumplió</span> el aumento de NSE predicho (+0.02 a +0.08). Al recalibrar, FC cae de 794 a 122 mm: en M4a el desfase de la nieve por banda hace el trabajo del suelo enorme de M2.</div>
+      <div class="hint">M4b = M4a homogéneo con FC = Σ w<sub>i</sub>λAWC<sub>i</sub>: la AWC casi no varía entre unidades (266–288 mm), así que los suelos no aportan. B1 se subió 9 min después de las calibraciones de M4; Bryan declara que no revisó esas métricas antes.</div>
     </div>
   </div>
-  <div class="notes"><li>Pesos integrados por día (no muestras puntuales), cola truncada y normalizados; el flujo base no se transita.</li></div>
+  <div class="notes"><li>El NSE está dominado por los picos de deshielo; las mejoras de M4a están en volumen y bajos.</li></div>
 </section>
 
-<!-- ============================ A3 SCS ============================ -->
-<section class="slide s-modulos" id="s-a3" data-title="A3 · Tormentas SCS-CN (interactivo)" data-sec="Módulos">
-  <div class="kicker">Módulo C · contraste A3 · interactivo <span class="who">Mateo</span></div>
-  <h2>La humedad antecedente cambia el pico de −71 % a +70 %, y la tormenta de 6 h dio un pico 53 % mayor de lo que predije</h2>
+<!-- ============================ B2 ============================ -->
+<section class="slide s-nucleo" id="s-b2" data-title="B2 · M4b por unidad" data-sec="Bryan">
+  <div class="kicker">Contraste B2 <span class="who">Bryan</span></div>
+  <h2>Gradiente altitudinal claro: U1 casi sin nieve, U5 con acumulación multianual</h2>
   <div class="grid">
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div class="btns" id="scs-btns"><button data-k="T10_d1h_centrado" class="on">T = 10 años · 1 h centrada</button><button data-k="T100_d1h_centrado">T = 100 años · 1 h</button><button data-k="T10_d6h_adelantado">T = 10 años · 6 h adelantada</button></div>
-      <div class="chartbox"><svg class="chart" id="scs-chart" viewBox="0 0 900 400"></svg><div class="tooltip"></div></div>
-      <div class="legend"><span><i style="background:var(--warm)"></i>Condición I (seca)</span><span><i style="background:var(--acc)"></i>II (normal)</span><span><i style="background:var(--acc2)"></i>III (húmeda)</span><span class="hint">· microcuenca urbana de la Tarea 2 · hidrograma triangular (T<sub>b</sub> = 2.67 T<sub>p</sub>)</span></div>
-      <table class="t" id="scs-t" style="margin-top:6px"></table>
-    </div>
+    <div class="figbox"><img class="fig" src="{{IMG:analisis_profundo/M4b_unidades_bloque_B.png}}" alt="M4b por unidades"><div class="src">figuras/analisis_profundo/M4b_unidades_bloque_B.png</div></div>
     <div class="col">
-      <div class="card"><h3>Calculadora SCS-CN</h3>
-        <div class="ctrl" style="grid-template-columns: 120px 1fr 70px;"><label>P (mm)</label><input type="range" id="cn-p" min="0" max="150" step="1" value="63"><output id="cn-po"></output></div>
-        <div class="ctrl" style="grid-template-columns: 120px 1fr 70px;"><label>CN</label><input type="range" id="cn-c" min="40" max="98" step="0.1" value="80.4"><output id="cn-co"></output></div>
-        <div class="metrics" id="cn-met"></div>
-        <p class="hint">CN(II) = 80.4: 51 % construido (CN 90), 47 % árboles (CN 70), 2 % pasto (79–86); grupo C supuesto.</p>
+      <div class="card" style="display:flex; flex-direction:column; height:330px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;"><h3>Por unidad de elevación</h3>
+        <div class="btns" id="u-btns"><button data-k="swe" class="on">SWE máx.</button><button data-k="vol">% del caudal</button><button data-k="lam">Lámina</button></div></div>
+        <div class="chartbox"><svg class="chart" id="u-chart" viewBox="0 0 560 260"></svg><div class="tooltip"></div></div>
       </div>
-      <div class="take"><span class="pill no">falló</span> la tormenta de 6 h adelantada dio un pico 53 % <b>mayor</b> que la de 1 h (22.0 frente a 14.4 m³/s): cuando llega el bloque intenso, la lluvia previa ya satisfizo I<sub>a</sub> y redujo S.</div>
+      <div class="take">SM/FC: U1 llega a 0.73 en julio (lluvia de invierno); U5 es mínima en octubre (0.14, bajo la nieve) y máxima en enero–marzo (0.56, con la fusión).</div>
+      <div class="warn">La creciente no mejora (385 mm frente a 387 de M2 y 472 observados): el caudal no distingue los dos arreglos internos. Harían falta balances nivométricos y de humedad por banda.</div>
     </div>
   </div>
-  <div class="notes"><li>Ejemplo socrático 1 del informe: la IA cuestionó el reparto uniforme y pidió contrastar I<sub>a</sub> y S; se comprobó con la tabla de tormentas.</li><li>Volumen del hidrograma = volumen de P<sub>e</sub> (1.000): error corregido del muestreo del triángulo (0.988).</li></div>
+  <div class="notes"><li>U5: máximo anual 2785 mm en 1981, 4664 mm en 1987 y 290 mm en 2019.</li></div>
 </section>
 
 <!-- ============================ MÓDULO B ============================ -->
-<section class="slide s-modulos" id="s-suelos" data-title="B3 · Módulo B: suelos" data-sec="Módulos">
+<section class="slide s-modulos" id="s-suelos" data-title="B3 · Módulo B: suelos" data-sec="Bryan">
   <div class="kicker">Módulo B · contraste B3 <span class="who">Bryan</span></div>
   <h2>FC cambia el balance; PERC solo traslada agua entre flujo rápido y lento, y no es una conductividad</h2>
   <div class="grid even">
@@ -615,8 +596,8 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ CONCLUSIONES ============================ -->
-<section class="slide s-cierre" id="s-concl" data-title="Conclusiones" data-sec="Cierre">
-  <div class="kicker">Cierre <span class="who">los tres</span></div>
+<section class="slide s-cierre" id="s-concl" data-title="Conclusiones" data-sec="Bryan">
+  <div class="kicker">Cierre <span class="who">Bryan</span></div>
   <h2>Respuestas a las cuatro preguntas</h2>
   <div class="grid even">
     <div class="col">
@@ -632,8 +613,28 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   <div class="notes"><li>Cerrar con la limitación principal: TT y CFMAX únicos y sin glaciares.</li></div>
 </section>
 
+<!-- ============================ HIDROGRAMA INTERACTIVO ============================ -->
+<section class="slide s-nucleo" id="s-hidro" data-title="Hidrogramas año a año (interactivo)" data-sec="Apoyo">
+  <div class="kicker">Núcleo · interactivo <span class="who">apoyo</span></div>
+  <h2 id="hid-h2">Hidrograma observado y simulado, año hidrológico a año hidrológico</h2>
+  <div class="grid" style="grid-template-columns: minmax(0,2.4fr) minmax(0,1fr);">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div class="ctrl" style="grid-template-columns: 150px 1fr 120px;"><label>Año hidrológico</label><input type="range" id="hid-y" min="1981" max="2019" step="1" value="2005"><output id="hid-yo"></output></div>
+      <div id="hid-togs"></div>
+      <div class="chartbox"><svg class="chart" id="hid-chart" viewBox="0 0 1000 520"></svg><div class="tooltip"></div></div>
+      <div class="src">Simulaciones V1 (semilla 2026) con el mismo simulador de la calibración · informe/presentacion_html/preparar_datos.py</div>
+    </div>
+    <div class="col">
+      <div class="card"><h3>NSE del año elegido</h3><div class="metrics" id="hid-met"></div></div>
+      <div class="btns" id="hid-presets"><button data-y="2005">Creciente 2005–06</button><button data-y="2011">Recesión 2011</button><button data-y="2008">Transición 2008</button><button data-y="1982">Año húmedo 1982</button><button data-y="2019">Seco 2019</button></div>
+      <div class="take" id="hid-txt">M1 aplana todo el año; los HBV siguen la forma del deshielo pero se quedan cortos en el pico.</div>
+    </div>
+  </div>
+  <div class="notes"><li>Útil para responder «¿y en tal año?» durante las preguntas.</li><li>El año hidrológico va de abril a marzo.</li></div>
+</section>
+
 <!-- ============================ IA Y AUDITORÍA ============================ -->
-<section class="slide s-cierre" id="s-ia" data-title="Uso de IA y auditoría" data-sec="Cierre">
+<section class="slide s-cierre" id="s-ia" data-title="Uso de IA y auditoría" data-sec="Apoyo">
   <div class="kicker">Cierre <span class="who">apoyo</span></div>
   <h2>La IA produjo código y borradores; las hipótesis, rangos y decisiones son del equipo, y todo se auditó</h2>
   <div class="grid even">
@@ -665,7 +666,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ PREGUNTAS ============================ -->
-<section class="slide s-cierre" id="s-preg" data-title="Preguntas probables" data-sec="Cierre">
+<section class="slide s-cierre" id="s-preg" data-title="Preguntas probables" data-sec="Apoyo">
   <div class="kicker">Cierre <span class="who">apoyo</span></div>
   <h2>Preguntas probables (respóndanlas sin mirar)</h2>
   <div class="grid even">
