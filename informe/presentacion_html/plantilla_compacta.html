@@ -16,6 +16,7 @@
   --acc: #257de0; --acc2: #00b894; --warm: #f47230; --gold: #f2a600; --bad: #ec4647; --vio: #6a4ce2;
   --c-obs: #0f172a; --c-m1: #f47230; --c-m2: #257de0; --c-m4a: #00b894; --c-m4b: #f2a600;
   --c-swe: #257de0; --c-sm: #f47230; --c-u: #00b894; --c-l: #f2a600;
+  --u1: #257de0; --u2: #f47230; --u3: #00b894; --u4: #f2a600; --u5: #ee7fac;
   --fig-bg: #ffffff; --shadow: 0 12px 40px rgba(15,23,42,.14);
   --sans: "Fira Sans", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --mono: "Fira Code", Consolas, "Cascadia Mono", monospace;
@@ -27,6 +28,7 @@
   --acc: #338ced; --acc2: #00a888; --warm: #e76624; --gold: #d28e05; --bad: #eb6263; --vio: #9887ef;
   --c-obs: #f1f5f9; --c-m1: #e76624; --c-m2: #338ced; --c-m4a: #00a888; --c-m4b: #d28e05;
   --c-swe: #338ced; --c-sm: #e76624; --c-u: #00a888; --c-l: #d28e05;
+  --u1: #338ced; --u2: #e76624; --u3: #00a888; --u4: #d28e05; --u5: #e24d8b;
   --fig-bg: #ffffff; --shadow: 0 12px 40px rgba(0,0,0,.6);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -228,7 +230,8 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
     <div class="col">
       <div class="mods" id="mod-btns"><button data-m="M1" class="on">M1<small>2 parám.</small></button><button data-m="M2">M2<small>HBV + nieve</small></button><button data-m="M2N">M2N<small>+ Nash</small></button><button data-m="M4a">M4a<small>5 unidades</small></button><button data-m="M4b">M4b<small>+ suelos</small></button></div>
       <div class="card" id="mod-txt" style="min-height:168px"></div>
-      <div class="figbox"><img class="fig" src="{{IMG:esquemas/esquemas_modelos.png}}" alt="Esquemas de compartimentos de los modelos"></div>
+      <div class="card flex grow"><div class="row"><h3>Compartimentos y flujos</h3><span class="hint">pasar el cursor por cada caja</span></div>
+        <div class="chartbox"><svg class="chart" id="esq-chart" viewBox="0 0 760 420"></svg><div class="tooltip"></div></div></div>
     </div>
     <div class="col">
       <div class="card flex grow">
@@ -288,7 +291,8 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
   <h2>La nieve explica casi toda la mejora (NSE −0.06 → 0.80); Nash no aporta y distribuir por elevación corrige el volumen</h2>
   <div class="tabs" data-tabs="est"><button data-pane="m1m2" class="on">M1 frente a M2</button><button data-pane="firmas">Firmas</button><button data-pane="nash">Tránsito de Nash</button><button data-pane="m4">M4a y M4b</button></div>
   <div class="pane on grid" data-pane="m1m2">
-    <div class="figbox"><img class="fig" src="{{IMG:comparaciones/M1_vs_M2.png}}" alt="M1 frente a M2"></div>
+    <div class="card flex"><div class="row"><h3>Ciclo mensual medio · bloque B (2000–2020)</h3><div id="ciclo-togs"></div></div>
+      <div class="chartbox"><svg class="chart" id="ciclo-chart" viewBox="0 0 900 470"></svg><div class="tooltip"></div></div></div>
     <div class="col">
       <div class="card"><div class="metrics">
         <div><span>NSE en B · M1 / M2</span><b>−0.06 / 0.80</b></div>
@@ -301,7 +305,8 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
     </div>
   </div>
   <div class="pane grid" data-pane="firmas">
-    <div class="figbox"><img class="fig" src="{{IMG:tabla_final/cdc_y_ciclo_mensual_B.png}}" alt="Curva de duración y ciclo mensual, bloque B"></div>
+    <div class="card flex"><div class="row"><h3>Curva de duración · bloque B</h3><div id="cdc-togs"></div></div>
+      <div class="chartbox"><svg class="chart" id="cdc-chart" viewBox="0 0 900 470"></svg><div class="tooltip"></div></div></div>
     <div class="col">
       <div class="card"><table class="t" id="firmas-t"></table></div>
       <div class="take">Los HBV reproducen el volumen y la recesión de invierno (48–52 frente a 50 d), pero subestiman los picos y adelantan el deshielo.</div>
@@ -371,7 +376,8 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
   <h2>La nieve sigue un gradiente claro con la elevación; los suelos casi no cambian el caudal: FC mueve el balance y PERC solo reparte</h2>
   <div class="tabs" data-tabs="uni"><button data-pane="unid" class="on">Por unidad de elevación</button><button data-pane="suelos">Suelos y parametrizaciones</button></div>
   <div class="pane on grid" data-pane="unid">
-    <div class="figbox"><img class="fig" src="{{IMG:analisis_profundo/M4b_unidades_bloque_B.png}}" alt="M4b por unidades"></div>
+    <div class="card flex"><div class="row"><h3>Nieve y humedad por unidad · bloque B</h3><div id="uni-togs"></div></div>
+      <div class="chartbox"><svg class="chart" id="uni-chart" viewBox="0 0 900 520"></svg><div class="tooltip"></div></div></div>
     <div class="col">
       <div class="card flex grow">
         <div class="row"><h3>Por unidad</h3><div class="btns" id="u-btns"><button data-k="swe" class="on">SWE máx.</button><button data-k="vol">% del caudal</button><button data-k="lam">Lámina</button></div></div>
@@ -382,7 +388,9 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
     </div>
   </div>
   <div class="pane grid even" data-pane="suelos">
-    <div class="figbox"><img class="fig" src="{{IMG:suelos/curvas_retencion_conductividad.png}}" alt="Curvas de retención y conductividad"></div>
+    <div class="card flex"><h3>Curvas de van Genuchten–Mualem por perfil</h3>
+      <div class="chartbox"><svg class="chart" id="vg-chart" viewBox="0 0 900 360"></svg><div class="tooltip"></div></div>
+      <div class="legend" id="vg-leg"></div><p class="hint">Línea punteada: clases de referencia (Carsel y Parrish, 1988). Cursor sobre la curva de retención: θ y K a esa succión.</p></div>
     <div class="col">
       <div class="card flex" style="height:300px;">
         <h3>Parametrizaciones P1 y P2 (mm/año)</h3>
@@ -412,7 +420,9 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
       </div>
     </div>
     <div class="col">
-      <div class="figbox"><img class="fig" src="{{IMG:equifinalidad/puntos_nse_dos_umbrales.png}}" alt="NSE en A de la muestra LHS"></div>
+      <div class="card flex grow"><div class="btns" id="lhs-btns"><button data-p="FC">FC</button><button data-p="beta" class="on">β</button><button data-p="LP">LP</button><button data-p="PERC">PERC</button><button data-p="k1">k₁</button><button data-p="k2">k₂</button><button data-p="TT">TT</button><button data-p="CFMAX">CFMAX</button></div>
+        <div class="chartbox"><svg class="chart" id="lhs-chart" viewBox="0 0 700 400"></svg><div class="tooltip"></div></div>
+        <p class="hint" id="lhs-txt"></p></div>
       <div class="card">
         <div class="ctrl" style="grid-template-columns: 110px 1fr 70px;"><label>Tolerancia δ</label><input type="range" id="eq-d" min="0" max="5" step="1" value="0"><output id="eq-do"></output></div>
         <div class="kpis" style="grid-template-columns: 1fr 1fr; margin-top:6px"><div class="kpi"><div class="n" id="eq-n">0</div><div class="l">conjuntos aceptables de 42 804 válidos</div></div><div class="kpi"><div class="n" id="eq-u">0.769</div><div class="l">umbral de NSE en A</div></div></div>
@@ -633,7 +643,7 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
     M4a: "<h3>M4a · HBV semidistribuido en 5 unidades de elevación</h3><p>Cada unidad (U1 &lt; 2000 m … U5 &gt; 4000 m) recibe su P, T y ETp y tiene sus estados; los parámetros son comunes. El caudal es la suma ponderada por área.</p><p style='margin-top:8px'>V1: FC = 122 mm (frente a 794 de M2): el desfase de la nieve por banda reemplaza al suelo enorme.</p>",
     M4b: "<h3>M4b · M4a con suelos: FC<sub>i</sub> = λ·AWC<sub>i</sub></h3><p>AWC por unidad desde HiHydroSoil y OpenLandMap (van Genuchten). λ = 0.454 calibrado → FC<sub>i</sub> de 121 a 131 mm.</p><p style='margin-top:8px'>Idéntico a M4a homogéneo con FC = Σ w<sub>i</sub>λAWC<sub>i</sub>: la AWC casi no varía (266–288 mm).</p>"
   };
-  $$("#mod-btns button").forEach(b => b.onclick = () => { $$("#mod-btns button").forEach(x => x.classList.toggle("on", x === b)); $("#mod-txt").innerHTML = MODS[b.dataset.m]; });
+  $$("#mod-btns button").forEach(b => b.onclick = () => { $$("#mod-btns button").forEach(x => x.classList.toggle("on", x === b)); $("#mod-txt").innerHTML = MODS[b.dataset.m]; esqM = b.dataset.m; dibEsq(); });
   $("#mod-txt").innerHTML = MODS.M1;
 
   /* ---------- Física de HBV ---------- */
@@ -939,8 +949,211 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
     });
   }
 
+  /* ---------- Gráficas que reemplazan figuras PNG ---------- */
+  const ptSvg = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  function linea(svg, xs, ys, X, Y, at) {
+    let d = "", pen = false;
+    for (let k = 0; k < xs.length; k++) { const v = ys[k]; if (v === null || v === undefined || !isFinite(v)) { pen = false; continue; } d += (pen ? "L" : "M") + X(xs[k]).toFixed(1) + " " + Y(v).toFixed(1); pen = true; }
+    return el("path", Object.assign({ d, fill: "none", "stroke-width": 2, "stroke-linejoin": "round" }, at), svg);
+  }
+  const logTicks = (a, b) => [0.001, 0.01, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100].filter(v => v >= a - 1e-12 && v <= b + 1e-12);
+  const togsHtml = (lista, vis, attr) => lista.map(s => "<label class='tog'><input type='checkbox' " + attr + "='" + s[0] + "'" + (vis[s[0]] ? " checked" : "") + "><i style='background:var(" + s[2] + ")'></i>" + s[1] + "</label>").join("");
+
+  /* Esquema de compartimentos del modelo elegido */
+  let esqM = "M1";
+  function dibEsq() {
+    const svg = $("#esq-chart"); if (!svg) return; svg.innerHTML = "";
+    const defs = el("defs", {}, svg), mk = el("marker", { id: "fl", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0 0 L10 5 L0 10 z", fill: css("--ink3") }, mk);
+    const caja = (x, y, w, h, t1, t2, cv, tt) => {
+      const g = el("g", { style: "cursor:default" }, svg);
+      el("rect", { x, y, width: w, height: h, rx: 9, fill: css(cv), "fill-opacity": .13, stroke: css(cv), "stroke-width": 2 }, g);
+      el("text", { x: x + w / 2, y: y + (t2 ? h / 2 - 3 : h / 2 + 5), "text-anchor": "middle", style: "font-size:15px; font-weight:700; fill:var(--ink)" }, g, t1);
+      if (t2) el("text", { x: x + w / 2, y: y + h / 2 + 16, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink2); font-family:var(--mono)" }, g, t2);
+      if (tt) { g.addEventListener("mousemove", e => tip(svg, tt, e)); g.addEventListener("mouseleave", e => tip(svg, null, e)); }
+    };
+    const flecha = (pts, lab, lx, ly, anchor) => {
+      el("path", { d: "M" + pts.map(p => p.join(" ")).join(" L"), fill: "none", stroke: css("--ink3"), "stroke-width": 1.6, "marker-end": "url(#fl)" }, svg);
+      if (lab) el("text", { x: lx, y: ly, "text-anchor": anchor || "start", style: "font-size:12.5px; fill:var(--ink2)" }, svg, lab);
+    };
+    const salida = (x, y, t) => { el("circle", { cx: x, cy: y, r: 26, fill: css("--c-obs"), "fill-opacity": .08, stroke: css("--ink2"), "stroke-width": 2 }, svg); el("text", { x, y: y + 6, "text-anchor": "middle", style: "font-size:17px; font-weight:700; fill:var(--ink)" }, svg, t); };
+    el("text", { x: 380, y: 24, "text-anchor": "middle", style: "font-size:15px; font-weight:700; fill:var(--ink)" }, svg, "P, T, ETp");
+    if (esqM === "M1") {
+      caja(250, 130, 260, 110, "S · depósito único", "Sc ≈ 1000 mm · k = 0.0025", "--c-m1", "Un solo depósito, sin nieve ni umbral.<br>τ = −1/ln(1 − k) ≈ 400 d: retiene el agua más de un año.");
+      flecha([[380, 32], [380, 128]], "P (lluvia y nieve juntas)", 390, 90);
+      flecha([[510, 165], [640, 120]], "E = min[W, ETp·min(1, W/Sc)]", 520, 128);
+      flecha([[380, 242], [380, 330]], "q = k (W − E) · τ ≈ 400 d", 392, 292);
+      salida(380, 360, "q");
+      return;
+    }
+    if (esqM === "M4a" || esqM === "M4b") {
+      const A = D.aporte_M4b;
+      A.forEach((r, i) => {
+        const x = 22 + i * 146, w = 128;
+        el("text", { x: x + w / 2, y: 58, "text-anchor": "middle", style: "font-size:14px; font-weight:700; fill:var(--ink)" }, svg, r.unidad + " · " + fmt(100 * r.fraccion_area, 0) + " %");
+        flecha([[x + w / 2, 30], [x + w / 2, 42]]);
+        const fc = esqM === "M4a" ? "FC 122 (común)" : "FC " + fmt(r.FC_U_mm, 0) + " = λ·AWC";
+        [["SWE", "máx. " + fmt(r.SWE_max_medio_anual_mm, 0) + " mm", "--c-swe"], ["SM", fc, "--c-sm"], ["U", "k₁ común", "--c-u"], ["L", "k₂ común", "--c-l"]].forEach((c, j) => {
+          caja(x, 68 + j * 70, w, 52, c[0], c[1], c[2], r.nombre + "<br>SWE máx. medio " + fmt(r.SWE_max_medio_anual_mm, 0) + " mm · fusión " + fmt(r.fusion_media_mm_d, 2) + " mm/d<br>E " + fmt(r.E_media_mm_d, 2) + " mm/d · aporta " + fmt(100 * r.fraccion_del_volumen_de_q, 0) + " % del caudal");
+          if (j < 3) flecha([[x + w / 2, 120 + j * 70], [x + w / 2, 138 + j * 70]]);
+        });
+        flecha([[x + w / 2, 330], [380, 366]]);
+      });
+      salida(380, 392, "q");
+      el("text", { x: 420, y: 398, style: "font-size:13px; fill:var(--ink2)" }, svg, "q = Σ wᵢ qᵢ (ponderado por área)");
+      return;
+    }
+    caja(40, 70, 210, 64, "SWE · nieve", "TT 1.78 °C · CFMAX 3.71", "--c-swe", "Nieve acumulada (mm de agua).<br>Nieva si T &lt; TT; funde CFMAX·(T − TT).");
+    caja(280, 160, 210, 64, "SM · suelo", "FC 794 · β 0.50 · LP 1.00", "--c-sm", "Humedad del suelo.<br>ET = ETp·min(1, SM/(LP·FC)).");
+    caja(280, 258, 210, 60, "U · rápido", "k₁ 0.0485 · τ 20 d", "--c-u", "Depósito superior: q_r = k₁·U.");
+    caja(280, 346, 210, 60, "L · lento", "k₂ 0.0205 · τ 48 d", "--c-l", "Depósito inferior: q_b = k₂·L.<br>Da el 94 % del caudal simulado.");
+    flecha([[360, 32], [160, 68]], "nevada (T < TT)", 190, 46, "end");
+    flecha([[400, 32], [400, 158]], "lluvia", 410, 100);
+    flecha([[250, 110], [300, 158]], "fusión", 282, 128);
+    flecha([[490, 178], [630, 140]], "ET", 560, 150);
+    flecha([[385, 226], [385, 256]], "recarga R = P(SM/FC)^β", 395, 246);
+    flecha([[385, 320], [385, 344]], "percolación ≤ PERC 4.8", 395, 337);
+    if (esqM === "M2N") {
+      caja(530, 258, 118, 60, "Nash", "n 1.03 · k 0.10", "--vio", "Cascada de n embalses (k en días) sobre q_r.<br>Calibrado se apaga: k = 0.1 d.");
+      flecha([[490, 288], [528, 288]]);
+      flecha([[648, 288], [690, 312]], "q_r", 660, 284);
+    } else flecha([[490, 288], [690, 312]], "q_r", 600, 284);
+    flecha([[490, 376], [690, 344]], "q_b", 600, 378);
+    salida(716, 328, "q");
+  }
+
+  /* Bloque B: ciclo mensual y curva de duración */
+  const iB0 = idxDe("2000-04-01"), iB1 = Math.min(idxDe("2020-04-01"), D.n);
+  const MODSER = [["obs", "Observado", "--c-obs"], ["M1", "M1", "--c-m1"], ["M2", "M2", "--c-m2"], ["M4a", "M4a", "--c-m4a"], ["M4b", "M4b", "--c-m4b"]];
+  const MES_HID = [3, 4, 5, 6, 7, 8, 9, 10, 11, 0, 1, 2].map(m => MESES[m]);
+  const CICLO = {}, CDC = {};
+  MODSER.forEach(s => {
+    const k = s[0], sm = Array(12).fill(0), c = Array(12).fill(0), v = [];
+    for (let i = iB0; i < iB1; i++) { if (D.obs[i] === null || D[k][i] === null) continue; const m = (fechaDe(i).getUTCMonth() + 9) % 12; sm[m] += D[k][i]; c[m]++; v.push(D[k][i]); }
+    CICLO[k] = sm.map((x, m) => c[m] ? x / c[m] : null);
+    v.sort((a, b) => b - a); CDC[k] = []; for (let j = 0; j <= 200; j++) CDC[k].push(Math.max(v[Math.min(v.length - 1, Math.round(j / 200 * (v.length - 1)))], 0.05));
+  });
+  const visCiclo = { obs: true, M1: true, M2: true, M4a: false, M4b: false };
+  function dibCiclo() {
+    const svg = $("#ciclo-chart"); if (!svg) return; svg.innerHTML = "";
+    let ymax = 0; MODSER.forEach(s => { if (visCiclo[s[0]]) CICLO[s[0]].forEach(v => { if (v > ymax) ymax = v; }); });
+    ymax = Math.max(ymax * 1.1, 1);
+    const o = { W: 900, H: 470, L: 58, R: 20, T: 14, B: 40, x0: 0, x1: 11, y0: 0, y1: ymax, xt: [...Array(12).keys()], yt: nice(ymax, 6), xf: m => MES_HID[m], yf: v => fmt(v, 1), ylab: "Caudal medio mensual (mm/d)" };
+    const { X, Y } = ejes(svg, o);
+    const xs = [...Array(12).keys()];
+    MODSER.forEach(s => { if (!visCiclo[s[0]]) return; linea(svg, xs, CICLO[s[0]], X, Y, { stroke: css(s[2]), "stroke-width": s[0] === "obs" ? 2.6 : 2 }); xs.forEach(m => el("circle", { cx: X(m), cy: Y(CICLO[s[0]][m]), r: 4, fill: css(s[2]), stroke: css("--panel"), "stroke-width": 1.5 }, svg)); });
+    const cur = el("line", { y1: o.T, y2: o.H - o.B, stroke: css("--ink3"), "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+    const hit = el("rect", { x: o.L, y: o.T, width: o.W - o.L - o.R, height: o.H - o.T - o.B, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => { const m = Math.max(0, Math.min(11, Math.round((ptSvg(svg, e).x - o.L) / (o.W - o.L - o.R) * 11))); cur.setAttribute("x1", X(m)); cur.setAttribute("x2", X(m)); cur.setAttribute("visibility", "visible"); tip(svg, "<b>" + MES_HID[m] + " · bloque B</b>" + MODSER.filter(s => visCiclo[s[0]]).map(s => "<br>" + s[1] + ": " + fmt(CICLO[s[0]][m], 2) + " mm/d").join(""), e); });
+    hit.addEventListener("mouseleave", e => { cur.setAttribute("visibility", "hidden"); tip(svg, null, e); });
+  }
+  $("#ciclo-togs").innerHTML = togsHtml(MODSER, visCiclo, "data-s");
+  $$("#ciclo-togs input").forEach(c => c.onchange = () => { visCiclo[c.dataset.s] = c.checked; dibCiclo(); });
+  const visCdc = { obs: true, M1: true, M2: true, M4a: true, M4b: false };
+  function dibCdc() {
+    const svg = $("#cdc-chart"); if (!svg) return; svg.innerHTML = "";
+    const y0 = 0.1, y1 = 20, ly = v => Math.log10(Math.max(v, y0));
+    const o = { W: 900, H: 470, L: 58, R: 20, T: 14, B: 40, x0: 0, x1: 100, y0: ly(y0), y1: ly(y1), xt: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100], yt: logTicks(y0, y1).map(Math.log10), xf: v => v + " %", yf: v => fmt(Math.pow(10, v), Math.pow(10, v) < 1 ? 1 : 0), ylab: "Caudal (mm/d, escala log)" };
+    const { X, Y } = ejes(svg, o);
+    const xs = [...Array(201).keys()].map(j => j / 2);
+    [5, 95].forEach(p => { el("line", { x1: X(p), x2: X(p), y1: o.T, y2: o.H - o.B, stroke: css("--line2"), "stroke-dasharray": "4 4" }, svg); el("text", { x: X(p) + (p === 5 ? 4 : -4), y: o.T + 12, "text-anchor": p === 5 ? "start" : "end", style: "font-size:12px; fill:var(--ink3)" }, svg, p === 5 ? "Q5 (altos)" : "Q95 (estiaje)"); });
+    MODSER.forEach(s => { if (visCdc[s[0]]) linea(svg, xs, CDC[s[0]].map(ly), X, Y, { stroke: css(s[2]), "stroke-width": s[0] === "obs" ? 2.6 : 2 }); });
+    const cur = el("line", { y1: o.T, y2: o.H - o.B, stroke: css("--ink3"), "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+    const hit = el("rect", { x: o.L, y: o.T, width: o.W - o.L - o.R, height: o.H - o.T - o.B, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => { const j = Math.max(0, Math.min(200, Math.round((ptSvg(svg, e).x - o.L) / (o.W - o.L - o.R) * 200))); cur.setAttribute("x1", X(j / 2)); cur.setAttribute("x2", X(j / 2)); cur.setAttribute("visibility", "visible"); tip(svg, "<b>Excedido el " + fmt(j / 2, 1) + " % del tiempo</b>" + MODSER.filter(s => visCdc[s[0]]).map(s => "<br>" + s[1] + ": " + fmt(CDC[s[0]][j], 2) + " mm/d").join(""), e); });
+    hit.addEventListener("mouseleave", e => { cur.setAttribute("visibility", "hidden"); tip(svg, null, e); });
+  }
+  $("#cdc-togs").innerHTML = togsHtml(MODSER, visCdc, "data-s");
+  $$("#cdc-togs input").forEach(c => c.onchange = () => { visCdc[c.dataset.s] = c.checked; dibCdc(); });
+
+  /* M4b por unidad: SWE y SM/FC (bloque B, promedios de 5 días) */
+  const UNI = D.M4b_unidades, UCOL = ["--u1", "--u2", "--u3", "--u4", "--u5"];
+  const visU = [true, true, true, true, true];
+  const tU0 = new Date(UNI.inicio + "T00:00:00Z").getTime();
+  function dibUni() {
+    const svg = $("#uni-chart"); if (!svg) return; svg.innerHTML = "";
+    const n = UNI.SWE[0].length, W = 900, H = 520, L = 62, R = 16;
+    const top = { T: 12, B: 250 }, bot = { T: 290, B: 488 };
+    let smax = 0; UNI.SWE.forEach((s, u) => { if (visU[u]) s.forEach(v => { if (v > smax) smax = v; }); }); smax = Math.max(smax * 1.06, 10);
+    const X = k => L + (W - L - R) * k / (n - 1);
+    const Y1 = v => top.B - (top.B - top.T) * v / smax, Y2 = v => bot.B - (bot.B - bot.T) * v;
+    nice(smax, 5).forEach(v => { el("line", { x1: L, x2: W - R, y1: Y1(v), y2: Y1(v), class: "grid-l" }, svg); el("text", { x: L - 8, y: Y1(v) + 4, "text-anchor": "end", style: "font-size:12px; fill:var(--ink3); font-family:var(--mono)" }, svg, fmt(v, 0)); });
+    [0, .25, .5, .75, 1].forEach(v => { el("line", { x1: L, x2: W - R, y1: Y2(v), y2: Y2(v), class: "grid-l" }, svg); el("text", { x: L - 8, y: Y2(v) + 4, "text-anchor": "end", style: "font-size:12px; fill:var(--ink3); font-family:var(--mono)" }, svg, fmt(v, 2)); });
+    el("text", { x: 14, y: 131, transform: "rotate(-90 14 131)", "text-anchor": "middle", style: "font-size:13px" }, svg, "SWE por unidad (mm)");
+    el("text", { x: 14, y: 389, transform: "rotate(-90 14 389)", "text-anchor": "middle", style: "font-size:13px" }, svg, "SM / FC (−)");
+    const xs = [...Array(n).keys()];
+    UNI.SWE.forEach((s, u) => { if (visU[u]) linea(svg, xs, s, X, Y1, { stroke: css(UCOL[u]), "stroke-width": 1.8 }); });
+    UNI.SMrel.forEach((s, u) => { if (visU[u]) linea(svg, xs, s, X, Y2, { stroke: css(UCOL[u]), "stroke-width": 1.5 }); });
+    const fe = k => new Date(tU0 + k * UNI.paso_d * DIA);
+    xs.forEach(k => { const f = fe(k), f0 = k ? fe(k - 1) : null; if (f.getUTCFullYear() % 4 === 0 && (!f0 || f0.getUTCFullYear() !== f.getUTCFullYear())) el("text", { x: X(k), y: H - 12, "text-anchor": "middle", style: "font-size:12px; fill:var(--ink3); font-family:var(--mono)" }, svg, f.getUTCFullYear()); });
+    const cur = el("line", { y1: top.T, y2: bot.B, stroke: css("--ink3"), "stroke-dasharray": "3 3", visibility: "hidden" }, svg);
+    const hit = el("rect", { x: L, y: top.T, width: W - L - R, height: bot.B - top.T, fill: "transparent" }, svg);
+    hit.addEventListener("mousemove", e => { const k = Math.max(0, Math.min(n - 1, Math.round((ptSvg(svg, e).x - L) / (W - L - R) * (n - 1)))); cur.setAttribute("x1", X(k)); cur.setAttribute("x2", X(k)); cur.setAttribute("visibility", "visible"); const f = fe(k); tip(svg, "<b>" + f.getUTCDate() + " " + MESES[f.getUTCMonth()] + " " + f.getUTCFullYear() + "</b> (media de 5 d)" + [0, 1, 2, 3, 4].filter(u => visU[u]).map(u => "<br>U" + (u + 1) + ": SWE " + fmt(UNI.SWE[u][k], 0) + " mm · SM/FC " + fmt(UNI.SMrel[u][k], 2)).join(""), e); });
+    hit.addEventListener("mouseleave", e => { cur.setAttribute("visibility", "hidden"); tip(svg, null, e); });
+  }
+  $("#uni-togs").innerHTML = [0, 1, 2, 3, 4].map(u => "<label class='tog'><input type='checkbox' data-u='" + u + "' checked><i style='background:var(" + UCOL[u] + ")'></i>U" + (u + 1) + "</label>").join("");
+  $$("#uni-togs input").forEach(c => c.onchange = () => { visU[+c.dataset.u] = c.checked; dibUni(); });
+
+  /* Curvas de retención y conductividad (van Genuchten–Mualem) */
+  const VG = D.van_genuchten, PCOL = ["--u1", "--u2", "--u3", "--u4", "--u5"];
+  const vgSe = (psi, a, n) => Math.pow(1 + Math.pow(a * psi, n), -(1 - 1 / n));
+  const vgK = (Se, Ks, n) => { const m = 1 - 1 / n; return Ks * Math.sqrt(Se) * Math.pow(1 - Math.pow(1 - Math.pow(Se, 1 / m), m), 2); };
+  function dibVg() {
+    const svg = $("#vg-chart"); if (!svg) return; svg.innerHTML = "";
+    const psis = []; for (let i = 0; i <= 200; i++) psis.push(Math.pow(10, 5 * i / 200));
+    const o1 = { W: 445, H: 360, L: 58, R: 10, T: 26, B: 40, x0: 0, x1: 0.6, y0: 0, y1: 5, xt: [0, .1, .2, .3, .4, .5, .6], yt: [0, 1, 2, 3, 4, 5], xf: v => fmt(v, 1), yf: v => "10" + "⁰¹²³⁴⁵"[v], ylab: "Succión |ψ| (cm)" };
+    const g1 = el("g", {}, svg), g2 = el("g", { transform: "translate(455 0)" }, svg);
+    const a1 = ejes(g1, o1);
+    const o2 = { W: 445, H: 360, L: 58, R: 10, T: 26, B: 40, x0: 0, x1: 0.6, y0: -8, y1: 3, xt: [0, .1, .2, .3, .4, .5, .6], yt: [-8, -6, -4, -2, 0, 2], xf: v => fmt(v, 1), yf: v => "10^" + v, ylab: "K (cm/d)" };
+    const a2 = ejes(g2, o2);
+    el("text", { x: 250, y: 16, "text-anchor": "middle", style: "font-size:14px; font-weight:700; fill:var(--ink)" }, g1, "Retención θ(ψ)");
+    el("text", { x: 250, y: 16, "text-anchor": "middle", style: "font-size:14px; font-weight:700; fill:var(--ink)" }, g2, "Conductividad K(θ)");
+    [[100, "pF 2.0"], [330, "pF 2.5"], [15000, "pF 4.2"]].forEach(p => { const y = a1.Y(Math.log10(p[0])); el("line", { x1: o1.L, x2: o1.W - o1.R, y1: y, y2: y, stroke: css("--line2"), "stroke-dasharray": "4 4" }, g1); el("text", { x: o1.W - o1.R - 4, y: y - 4, "text-anchor": "end", style: "font-size:11px; fill:var(--ink3)" }, g1, p[1]); });
+    VG.forEach((r, i) => {
+      const th = psis.map(p => r.theta_r + (r.theta_s - r.theta_r) * vgSe(p, r.alpha_1_cm, r.n));
+      const dash = /Carsel/.test(r.fuente) ? "6 4" : null, at = { stroke: css(PCOL[i]), "stroke-width": 2.2 }; if (dash) at["stroke-dasharray"] = dash;
+      linea(g1, th, psis.map(Math.log10), a1.X, a1.Y, at);
+      linea(g2, th, psis.map(p => Math.max(Math.log10(Math.max(vgK(vgSe(p, r.alpha_1_cm, r.n), r.Ks_cm_d, r.n), 1e-12)), -8)), a2.X, a2.Y, at);
+    });
+    el("text", { x: 250, y: o1.H - 6, "text-anchor": "middle", style: "font-size:13px" }, g1, "θ (m³/m³)");
+    el("text", { x: 250, y: o2.H - 6, "text-anchor": "middle", style: "font-size:13px" }, g2, "θ (m³/m³)");
+    const cur = el("line", { x1: o1.L, x2: o1.W - o1.R, stroke: css("--ink3"), "stroke-dasharray": "3 3", visibility: "hidden" }, g1);
+    const hit = el("rect", { x: o1.L, y: o1.T, width: o1.W - o1.L - o1.R, height: o1.H - o1.T - o1.B, fill: "transparent" }, g1);
+    hit.addEventListener("mousemove", e => { const p = ptSvg(svg, e); const lp = 5 * (1 - (p.y - o1.T) / (o1.H - o1.T - o1.B)); const psi = Math.pow(10, Math.max(0, Math.min(5, lp))); cur.setAttribute("y1", a1.Y(Math.log10(psi))); cur.setAttribute("y2", a1.Y(Math.log10(psi))); cur.setAttribute("visibility", "visible"); tip(svg, "<b>|ψ| = " + fmt(psi, psi < 10 ? 1 : 0) + " cm</b>" + VG.map(r => { const Se = vgSe(psi, r.alpha_1_cm, r.n); return "<br>" + r.perfil + ": θ " + fmt(r.theta_r + (r.theta_s - r.theta_r) * Se, 3) + " · K " + vgK(Se, r.Ks_cm_d, r.n).toExponential(1) + " cm/d"; }).join(""), e); });
+    hit.addEventListener("mouseleave", e => { cur.setAttribute("visibility", "hidden"); tip(svg, null, e); });
+  }
+  $("#vg-leg").innerHTML = VG.map((r, i) => "<span><i style='background:var(" + PCOL[i] + ")" + (/Carsel/.test(r.fuente) ? "; opacity:.55" : "") + "'></i>" + r.perfil + "</span>").join("");
+
+  /* Equifinalidad: muestra LHS frente a NSE en A */
+  const LHS = D.lhs, OPT = D.optimo_M2;
+  const PUNI = { FC: "mm", beta: "", LP: "", PERC: "mm/d", k1: "1/d", k2: "1/d", TT: "°C", CFMAX: "mm/(°C·d)" };
+  let lhsP = "beta";
+  function dibLhs() {
+    const svg = $("#lhs-chart"); if (!svg) return; svg.innerHTML = "";
+    $$("#lhs-btns button").forEach(b => b.classList.toggle("on", b.dataset.p === lhsP));
+    const j = LHS.param.indexOf(lhsP), xsAll = LHS.X[j];
+    const um = D.aceptables_delta[+$("#eq-d").value].umbral_NSE_A;
+    let x0 = Math.min(...xsAll), x1 = Math.max(...xsAll); x0 = Math.min(x0, OPT[lhsP]); x1 = Math.max(x1, OPT[lhsP]);
+    const y0 = 0, y1 = 0.88;
+    const tks = []; for (let k = 0; k <= 5; k++) tks.push(x0 + (x1 - x0) * k / 5);
+    const o = { W: 700, H: 400, L: 56, R: 14, T: 12, B: 40, x0, x1, y0, y1, xt: tks, yt: [0, 0.2, 0.4, 0.6, 0.8], xf: v => fmt(v, Math.abs(x1 - x0) < 2 ? 2 : (Math.abs(x1 - x0) < 20 ? 1 : 0)), yf: v => fmt(v, 1), ylab: "NSE en A" };
+    const { X, Y } = ejes(svg, o);
+    const gris = css("--ink3"), azul = css("--acc");
+    let nAcc = 0, nFuera = 0;
+    for (let k = 0; k < xsAll.length; k++) { const y = LHS.NSE_A[k]; if (y < y0) { nFuera++; continue; } if (y >= um) continue; el("circle", { cx: X(xsAll[k]).toFixed(1), cy: Y(y).toFixed(1), r: 1.8, fill: gris, "fill-opacity": .28 }, svg); }
+    for (let k = 0; k < xsAll.length; k++) { const y = LHS.NSE_A[k]; if (y < um) continue; nAcc++; const c = el("circle", { cx: X(xsAll[k]), cy: Y(y), r: 5, fill: azul, stroke: css("--panel"), "stroke-width": 1.5 }, svg); c.addEventListener("mousemove", e => tip(svg, "<b>NSE A = " + fmt(y, 3) + "</b>" + LHS.param.map((p, q) => "<br>" + p + " " + fmt(LHS.X[q][k], 3)).join(""), e)); c.addEventListener("mouseleave", e => tip(svg, null, e)); }
+    [[0.769, "umbral del protocolo (δ = 0.05)", "--amber"], [um, "umbral con δ = " + fmt(D.aceptables_delta[+$("#eq-d").value].delta_NSE, 2), "--acc"]].forEach((u, q) => { if (q && Math.abs(um - 0.769) < 1e-3) return; el("line", { x1: o.L, x2: o.W - o.R, y1: Y(u[0]), y2: Y(u[0]), stroke: css(u[2]), "stroke-width": 1.5, "stroke-dasharray": "6 4" }, svg); el("text", { x: o.L + 6, y: Y(u[0]) - 5, style: "font-size:12px; fill:var(--ink2)" }, svg, u[1]); });
+    const xo = X(OPT[lhsP]), yo = Y(OPT.NSE_A);
+    const st = el("path", { d: "M" + xo + " " + (yo - 9) + " L" + (xo + 8) + " " + yo + " L" + xo + " " + (yo + 9) + " L" + (xo - 8) + " " + yo + "Z", fill: css("--amber"), stroke: css("--panel"), "stroke-width": 1.5 }, svg);
+    st.addEventListener("mousemove", e => tip(svg, "<b>Óptimo V1 de M2</b><br>NSE A = 0.819 · " + lhsP + " = " + fmt(OPT[lhsP], 3), e)); st.addEventListener("mouseleave", e => tip(svg, null, e));
+    el("text", { x: 350, y: o.H - 6, "text-anchor": "middle", style: "font-size:13px" }, svg, lhsP + (PUNI[lhsP] ? " (" + PUNI[lhsP] + ")" : ""));
+    $("#lhs-txt").textContent = "Se dibujan " + fmt(LHS.n_mostrados, 0) + " de " + fmt(LHS.n_validos, 0) + " conjuntos válidos (todos los de NSE ≥ 0.52 y 4000 al azar); " + nFuera + " tienen NSE negativo y no se dibujan. Puntos azules: aceptables con el δ elegido (" + nAcc + "). Rombo: óptimo calibrado.";
+  }
+  $$("#lhs-btns button").forEach(b => b.onclick = () => { lhsP = b.dataset.p; dibLhs(); });
+  $("#eq-d").addEventListener("input", dibLhs);
+
   /* ---------- Navegación ---------- */
-  const DIBUJOS = { "s-balance": dibBalance, "s-modelos": () => { dibHbv(); dibTau(); }, "s-calib": () => { dibCal(); dibHid(); }, "s-estructuras": () => { dibNash(); dibM4(); }, "s-dentro": dibA4, "s-unidades": () => { dibU(); dibPar(); }, "s-sens": () => { dibSens(); dibEq(); }, "s-scs": () => { dibScs(); dibCn(); } };
+  const DIBUJOS = { "s-balance": dibBalance, "s-modelos": () => { dibEsq(); dibHbv(); dibTau(); }, "s-calib": () => { dibCal(); dibHid(); }, "s-estructuras": () => { dibCiclo(); dibCdc(); dibNash(); dibM4(); }, "s-dentro": dibA4, "s-unidades": () => { dibUni(); dibU(); dibVg(); dibPar(); }, "s-sens": () => { dibSens(); dibEq(); dibLhs(); }, "s-scs": () => { dibScs(); dibCn(); } };
   function redibujar() { const s = slides[cur]; if (DIBUJOS[s.id]) DIBUJOS[s.id](); }
   function ir(i, desdeHash) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
