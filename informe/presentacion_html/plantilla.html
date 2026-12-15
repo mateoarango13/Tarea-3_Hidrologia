@@ -470,7 +470,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   <div class="grid" style="grid-template-columns: minmax(0,2.2fr) minmax(0,1fr);">
     <div class="card" style="display:flex; flex-direction:column;">
       <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-        <div class="btns" id="a4-ep"><button data-ep="creciente" class="on">Creciente 2005-12-07 a 2006-02-05</button><button data-ep="recesion">Recesión 2011-04-20 a 06-05</button><button data-ep="transicion">Transición 2008</button><button data-ep="u5">U5 · 1981–2020</button></div>
+        <div class="btns" id="a4-ep"><button data-ep="creciente" class="on">Creciente 2005-12-07 a 2006-02-05</button><button data-ep="recesion">Recesión 2011-04-20 a 06-05</button><button data-ep="transicion">Transición 2008</button></div>
       </div>
       <div class="chartbox"><svg class="chart" id="a4-chart" viewBox="0 0 1000 560"></svg><div class="tooltip"></div></div>
       <div class="legend" id="a4-leg"></div>
@@ -480,7 +480,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
       <div class="take" id="a4-txt"></div>
     </div>
   </div>
-  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li><li>U5: el SWE crece de 2592 mm (1981) a 3988 mm (1987) y se agota hacia 2020: un «glaciar ficticio» (inferencia: TT y CFMAX únicos para todas las bandas).</li></div>
+  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li></div>
 </section>
 
 <!-- ============================ A1 NASH ============================ -->
@@ -917,17 +917,13 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
   })();
 
   /* ---------- A4 almacenamientos ---------- */
-  const EP = { creciente: ["2005-10-01", "2006-04-30", "2005-12-07", "2006-02-05"], recesion: ["2011-03-01", "2011-07-31", "2011-04-20", "2011-06-05"], transicion: ["2007-10-01", "2009-03-31", "2008-01-01", "2008-12-31"], u5: null };
-  const VARS4 = [["SWE", "SWE (nieve)", "--c-swe"], ["SM", "SM (suelo)", "--c-sm"], ["U", "U (rápido)", "--c-u"], ["L", "L (lento)", "--c-l"]];
-  const VARS5 = [["SWE_U5", "SWE banda U5 (> 4000 m)", "--vio"], ["SWE", "SWE medio de la cuenca", "--c-swe"], ["L", "L (lento)", "--c-l"]];
-  let a4 = "creciente", VARS = VARS4;
-  function maxAnualU5(y) { let m = 0; for (let i = Math.max(idxDe(y + "-04-01"), 0); i < Math.min(idxDe((y + 1) + "-04-01"), D.n); i++) m = Math.max(m, D.M2_estados.SWE_U5[i] || 0); return m; }
+  const EP = { creciente: ["2005-10-01", "2006-04-30", "2005-12-07", "2006-02-05"], recesion: ["2011-03-01", "2011-07-31", "2011-04-20", "2011-06-05"], transicion: ["2007-10-01", "2009-03-31", "2008-01-01", "2008-12-31"] };
+  const VARS = [["SWE", "SWE (nieve)", "--c-swe"], ["SM", "SM (suelo)", "--c-sm"], ["U", "U (rápido)", "--c-u"], ["L", "L (lento)", "--c-l"]];
+  let a4 = "creciente";
   function dibA4() {
-    VARS = a4 === "u5" ? VARS5 : VARS4;
     const svg = $("#a4-chart"); svg.innerHTML = "";
     $$("#a4-ep button").forEach(b => b.classList.toggle("on", b.dataset.ep === a4));
-    let i0, i1, e0 = null, e1 = null;
-    if (a4 === "u5") { i0 = 0; i1 = D.n; } else { const e = EP[a4]; i0 = idxDe(e[0]); i1 = idxDe(e[1]) + 1; e0 = idxDe(e[2]); e1 = idxDe(e[3]); }
+    const e = EP[a4], i0 = idxDe(e[0]), i1 = idxDe(e[1]) + 1, e0 = idxDe(e[2]), e1 = idxDe(e[3]);
     const S = D.M2_estados, Fl = D.M2_flujos;
     const W = 1000, H = 560, L = 62, R = 14;
     const top = { T: 12, H: 330 }, bot = { T: 360, H: 520 };
@@ -962,15 +958,11 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
     hit.addEventListener("mousemove", e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse()); const i = Math.round(i0 + (p.x - L) / (W - L - R) * (i1 - 1 - i0)); if (i < i0 || i >= i1) return; const f = fechaDe(i); tip(svg, "<b>" + f.getUTCDate() + " " + MESES[f.getUTCMonth()] + " " + f.getUTCFullYear() + "</b><br>SWE " + fmt(S.SWE[i], 0) + " · SM " + fmt(S.SM[i], 0) + " · U " + fmt(S.U[i], 1) + " · L " + fmt(S.L[i], 1) + " mm<br>q<sub>r</sub> " + fmt(Fl.q_r[i], 2) + " · q<sub>b</sub> " + fmt(Fl.q_b[i], 2) + " · obs " + fmt(D.obs[i], 2) + " mm/d", e); });
     hit.addEventListener("mouseleave", e => tip(svg, null, e));
     // métricas del episodio
-    if (e0 !== null) {
-      const sum = (a, j0, j1) => { let s = 0; for (let i = j0; i <= j1; i++) s += a[i] || 0; return s; };
-      const qr = sum(Fl.q_r, e0, e1), qb = sum(Fl.q_b, e0, e1), ob = sum(D.obs, e0, e1);
-      const d = k => S[k][e1] - S[k][e0 - 1];
-      $("#a4-met").innerHTML = "<div><span>q simulado / observado</span><b>" + fmt(qr + qb, 0) + " / " + fmt(ob, 0) + " mm</b></div><div><span>q<sub>b</sub> / q</span><b>" + fmt(100 * qb / (qr + qb), 0) + " %</b></div>" + VARS.map(v => "<div><span>ΔS " + v[1] + "</span><b>" + sgn(d(v[0]), 1) + " mm</b></div>").join("");
-    } else {
-      $("#a4-met").innerHTML = [1981, 1987, 2000, 2010, 2019].map(y => "<div><span>SWE de U5 · máx. " + y + "–" + String(y + 1).slice(2) + "</span><b>" + fmt(maxAnualU5(y), 0) + " mm</b></div>").join("") + "<div><span>τ de L (k₂ = 0.0205)</span><b>48.4 d</b></div><div><span>τ de U (k₁ = 0.0485)</span><b>20.1 d</b></div>";
-    }
-    const T = { creciente: "<span class='pill si'>se cumplió en parte</span> La fusión inicia la creciente (el manto pierde 543 mm), pero el caudal lo sostiene L: q<sub>b</sub> es el 64 % del caudal. El modelo se queda corto: 387 frente a 472 mm.", recesion: "En la recesión de 2011 L aporta <b>todo</b> el caudal (q<sub>r</sub> = 0): los 22.2 mm que entran a U son menos que PERC y percolan a L. τ<sub>L</sub> = 48 d ≈ recesión observada (50 d).", transicion: "En 2008 empieza la megasequía: L se vacía y el almacenamiento total de M2 baja; el suelo de 794 mm casi nunca supera LP·FC.", u5: "Serie completa: en la banda U5 la nieve no se funde cada verano y se acumula por años (2592 → 3988 mm y luego se agota): un «glaciar ficticio». <i>Inferencia:</i> TT y CFMAX únicos para todas las bandas." };
+    const sum = (a, j0, j1) => { let s = 0; for (let i = j0; i <= j1; i++) s += a[i] || 0; return s; };
+    const qr = sum(Fl.q_r, e0, e1), qb = sum(Fl.q_b, e0, e1), ob = sum(D.obs, e0, e1);
+    const d = k => S[k][e1] - S[k][e0 - 1];
+    $("#a4-met").innerHTML = "<div><span>q simulado / observado</span><b>" + fmt(qr + qb, 0) + " / " + fmt(ob, 0) + " mm</b></div><div><span>q<sub>b</sub> / q</span><b>" + fmt(100 * qb / (qr + qb), 0) + " %</b></div>" + VARS.map(v => "<div><span>ΔS " + v[1] + "</span><b>" + sgn(d(v[0]), 1) + " mm</b></div>").join("");
+    const T = { creciente: "<span class='pill si'>se cumplió en parte</span> La fusión inicia la creciente (el manto pierde 543 mm), pero el caudal lo sostiene L: q<sub>b</sub> es el 64 % del caudal. El modelo se queda corto: 387 frente a 472 mm.", recesion: "En la recesión de 2011 L aporta <b>todo</b> el caudal (q<sub>r</sub> = 0): los 22.2 mm que entran a U son menos que PERC y percolan a L. τ<sub>L</sub> = 48 d ≈ recesión observada (50 d).", transicion: "En 2008 empieza la megasequía: L se vacía y el almacenamiento total de M2 baja; el suelo de 794 mm casi nunca supera LP·FC." };
     $("#a4-txt").innerHTML = T[a4];
   }
   $$("#a4-ep button").forEach(b => b.onclick = () => { a4 = b.dataset.ep; dibA4(); });
