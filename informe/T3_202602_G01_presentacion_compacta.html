@@ -158,6 +158,33 @@ details p { font-size: 14.5px; margin-top: 4px; }
 #help { position: fixed; left: 16px; bottom: 16px; z-index: 30; background: var(--panel); border: 1px solid var(--line2); border-radius: 10px; padding: 12px 16px; box-shadow: var(--shadow); display: none; font-size: 14px; color: var(--ink2); line-height: 1.7; }
 #help.on { display: block; }
 kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--stage); color: var(--ink); }
+
+/* Paisaje de montañas de fondo: una paleta distinta por pantalla (amanecer, mañana, valle, tarde, atardecer, glaciar) */
+.slide[data-pal="amanecer"]  { --pc-c1: #fcd9bd; --pc-c2: #fbf1e8; --pc-m1: #d9c2dc; --pc-m2: #9c8bbb; --pc-m3: #6b6096; --pc-sol: #f6a96b; }
+.slide[data-pal="manana"]    { --pc-c1: #c6e2f6; --pc-c2: #f3f8fc; --pc-m1: #bccfe2; --pc-m2: #7f9cbb; --pc-m3: #4d6a88; --pc-sol: #ffd66b; }
+.slide[data-pal="valle"]     { --pc-c1: #cdeedf; --pc-c2: #f3faf6; --pc-m1: #b4d6c6; --pc-m2: #73a894; --pc-m3: #3f7766; --pc-sol: #fff1a8; }
+.slide[data-pal="tarde"]     { --pc-c1: #f8e2b3; --pc-c2: #fcf7ec; --pc-m1: #e3cba3; --pc-m2: #bb956b; --pc-m3: #7f6044; --pc-sol: #f7b733; }
+.slide[data-pal="atardecer"] { --pc-c1: #f4c9d6; --pc-c2: #f9f2f7; --pc-m1: #d3bde2; --pc-m2: #9a83c2; --pc-m3: #5d4f8f; --pc-sol: #f2877a; }
+.slide[data-pal="glaciar"]   { --pc-c1: #c9eef2; --pc-c2: #f2fbfc; --pc-m1: #a9d8df; --pc-m2: #6aabb7; --pc-m3: #3a7884; --pc-sol: #ffffff; }
+.slide { --cielo1: var(--pc-c1); --cielo2: var(--pc-c2); --mo1: var(--pc-m1); --mo2: var(--pc-m2); --mo3: var(--pc-m3); --astro: var(--pc-sol); --nieve-c: #ffffff;
+  background: linear-gradient(180deg, var(--cielo1) 0%, var(--cielo2) 55%, var(--cielo2) 100%); }
+:root[data-theme="dark"] .slide { --cielo1: color-mix(in srgb, var(--pc-m3) 45%, #030712); --cielo2: #0b1220;
+  --mo1: color-mix(in srgb, var(--pc-m1) 28%, #0b1220); --mo2: color-mix(in srgb, var(--pc-m2) 30%, #0b1220); --mo3: color-mix(in srgb, var(--pc-m3) 35%, #070d1a);
+  --astro: #e8eefc; --nieve-c: #c7d2e6; }
+.slide > .paisaje { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: .62; }
+.slide.scene > .paisaje { opacity: 1; }
+.slide > :not(.paisaje) { position: relative; z-index: 1; }
+.paisaje .m1 { fill: var(--mo1); } .paisaje .m2 { fill: var(--mo2); } .paisaje .m3 { fill: var(--mo3); }
+.paisaje .nv { fill: var(--nieve-c); opacity: .9; } .paisaje .astro { fill: var(--astro); opacity: .8; }
+.paisaje .rio { fill: none; stroke: #5fb4e6; stroke-width: 10; stroke-linecap: round; stroke-dasharray: 14 16; animation: corre 2.2s linear infinite; }
+.paisaje .copo { fill: #fff; animation: nieva 7s linear infinite; }
+@keyframes corre { to { stroke-dashoffset: -30; } }
+@keyframes nieva { from { transform: translateY(-40px); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(420px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .paisaje .rio, .paisaje .copo { animation: none; } }
+.card, .kpi { box-shadow: 0 6px 22px rgba(15,23,42,.08); }
+.scene .card, .scene .kpi { background: color-mix(in srgb, var(--panel) 80%, transparent); backdrop-filter: blur(6px); }
+.note { background: color-mix(in srgb, var(--panel) 78%, transparent); border-radius: 0 8px 8px 0; }
+.eyebrow { text-shadow: 0 1px 0 color-mix(in srgb, var(--stage) 60%, transparent); }
 @media print {
   @page { size: 1600px 900px; margin: 0; }
   html, body { height: auto; overflow: visible; background: var(--stage); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -561,6 +588,24 @@ kbd { font: 600 12px var(--mono); border: 1px solid var(--line2); border-bottom-
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const D = JSON.parse($("#datos").textContent);
   const slides = $$(".slide");
+
+  /* Paisaje de fondo: montañas con nieve en cada pantalla; la portada lleva además río y nevada */
+  const PALETAS = ["amanecer", "manana", "valle", "tarde", "atardecer", "glaciar"];
+  const NIEVE = "M400 210 L436 255 L418 251 L400 268 L382 251 L360 258Z M640 250 L670 286 L654 283 L640 296 L626 283 L612 288Z M900 280 L928 314 L913 311 L900 323 L887 311 L874 315Z M1180 300 L1206 332 L1192 329 L1180 340 L1168 329 L1156 333Z";
+  function paisaje(portada) {
+    let h = "<svg class='paisaje' viewBox='0 0 1600 806' preserveAspectRatio='xMidYMax slice' aria-hidden='true'>"
+      + "<circle class='astro' cx='1330' cy='130' r='" + (portada ? 58 : 44) + "'/>"
+      + "<path class='m1' d='M0 470 L140 330 L250 390 L400 210 L520 320 L640 250 L780 380 L900 280 L1040 400 L1180 300 L1320 420 L1460 320 L1600 400 L1600 806 L0 806Z'/>"
+      + "<path class='nv' d='" + NIEVE + "'/>"
+      + "<path class='m2' d='M0 580 L110 470 L230 520 L350 410 L480 500 L600 440 L730 540 L860 470 L1010 560 L1150 470 L1290 550 L1440 460 L1600 540 L1600 806 L0 806Z'/>"
+      + "<path class='m3' d='M0 690 C 260 640 520 680 800 660 S 1340 640 1600 680 L1600 806 L0 806Z'/>";
+    if (portada) {
+      h += "<path class='rio' d='M1180 470 C 1150 560, 1250 610, 1180 680 S 1080 760, 1120 806'/>";
+      [[300, 150, -1], [420, 110, -3], [530, 170, -2], [650, 100, -4.5], [760, 160, -.5], [880, 130, -5], [1000, 180, -3.7], [1110, 140, -2.6], [1220, 200, -6], [180, 190, -4]].forEach(c => { h += "<circle class='copo' cx='" + c[0] + "' cy='" + c[1] + "' r='3.5' style='animation-delay:" + c[2] + "s'/>"; });
+    }
+    return h + "</svg>";
+  }
+  slides.forEach((sl, k) => { sl.dataset.pal = PALETAS[k % PALETAS.length]; sl.insertAdjacentHTML("afterbegin", paisaje(sl.id === "s-inicio")); if (sl.id === "s-inicio") sl.classList.add("scene"); });
   let cur = 0;
   const NS = "http://www.w3.org/2000/svg";
   function el(tag, at, padre, texto) {
