@@ -230,20 +230,20 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
       <div class="card"><h3>4 · Heterogeneidad</h3><p>¿Mejora el modelo al distribuir el forzamiento por elevación y usar la información de suelos (M4a, M4b)?</p></div>
     </div>
     <div class="mapa" style="grid-template-columns: 1fr 1fr 1fr;">
-      <div class="card"><h3>1 · Mateo <span class="hint">diap. 3–9 · ~3.5 min</span></h3>
+      <div class="card"><h3>1 · Tomás <span class="hint">diap. 3–9 · ~3.5 min</span></h3>
         <button class="go" data-go="s-balance"><span>03</span>Datos y balance</button>
         <button class="go" data-go="s-modelos"><span>04</span>Modelos</button>
-        <button class="go" data-go="s-hbv"><span>05</span>Física de HBV</button>
-        <button class="go" data-go="s-a2"><span>06</span>A2 · M1 frente a M2</button>
-        <button class="go" data-go="s-a4"><span>07</span>A4 · Almacenamientos</button>
-        <button class="go" data-go="s-a1"><span>08</span>A1 · Nash</button>
-        <button class="go" data-go="s-a3"><span>09</span>A3 · Tormentas SCS-CN</button></div>
-      <div class="card"><h3>2 · Tomás <span class="hint">diap. 10–14 · ~3 min</span></h3>
-        <button class="go" data-go="s-protocolo"><span>10</span>Protocolo y verificación</button>
-        <button class="go" data-go="s-calib"><span>11</span>C1 · Calibración V1–V4</button>
-        <button class="go" data-go="s-firmas"><span>12</span>Firmas</button>
-        <button class="go" data-go="s-sens"><span>13</span>C2 · Sensibilidad</button>
-        <button class="go" data-go="s-equi"><span>14</span>C2 · Equifinalidad</button></div>
+        <button class="go" data-go="s-protocolo"><span>05</span>Protocolo y verificación</button>
+        <button class="go" data-go="s-calib"><span>06</span>C1 · Calibración V1–V4</button>
+        <button class="go" data-go="s-firmas"><span>07</span>Firmas</button>
+        <button class="go" data-go="s-sens"><span>08</span>C2 · Sensibilidad</button>
+        <button class="go" data-go="s-equi"><span>09</span>C2 · Equifinalidad</button></div>
+      <div class="card"><h3>2 · Mateo <span class="hint">diap. 10–14 · ~3 min</span></h3>
+        <button class="go" data-go="s-hbv"><span>10</span>Física de HBV</button>
+        <button class="go" data-go="s-a2"><span>11</span>A2 · M1 frente a M2</button>
+        <button class="go" data-go="s-a4"><span>12</span>A4 · Almacenamientos</button>
+        <button class="go" data-go="s-a1"><span>13</span>A1 · Nash</button>
+        <button class="go" data-go="s-a3"><span>14</span>A3 · Tormentas SCS-CN</button></div>
       <div class="card"><h3>3 · Bryan <span class="hint">diap. 15–18 · ~3 min</span></h3>
         <button class="go" data-go="s-m4"><span>15</span>B1 · M4a y M4b</button>
         <button class="go" data-go="s-b2"><span>16</span>B2 · M4b por unidad</button>
@@ -255,12 +255,12 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
         <button class="go" data-go="s-preg"><span>21</span>Preguntas probables</button></div>
     </div>
   </div>
-  <div class="notes"><li>10 minutos en tres bloques seguidos: Mateo (3–9), Tomás (10–14) y Bryan (15–18). Las diapositivas 19–21 son de apoyo para preguntas.</li><li>Las hipótesis (Anexo A del informe) se registraron en Git antes de correr cada experimento.</li></div>
+  <div class="notes"><li>10 minutos en tres bloques seguidos: Tomás (3–9), Mateo (10–14) y Bryan (15–18). Las diapositivas 19–21 son de apoyo para preguntas.</li><li>Las hipótesis (Anexo A del informe) se registraron en Git antes de correr cada experimento.</li></div>
 </section>
 
 <!-- ============================ BALANCE ============================ -->
-<section class="slide s-cuenca" id="s-balance" data-title="Datos y balance de largo plazo" data-sec="Mateo">
-  <div class="kicker">Cuenca y datos <span class="who">Mateo</span></div>
+<section class="slide s-cuenca" id="s-balance" data-title="Datos y balance de largo plazo" data-sec="Tomás">
+  <div class="kicker">Cuenca y datos <span class="who">Tomás</span></div>
   <h2>Con CR2MET v2.5 el balance cierra: P − q = 312 mm/año cae dentro de los productos de ET; con v2.0 sería físicamente imposible</h2>
   <div class="grid">
     <div class="col">
@@ -290,8 +290,8 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
 </section>
 
 <!-- ============================ MODELOS ============================ -->
-<section class="slide s-modelos" id="s-modelos" data-title="Modelos" data-sec="Mateo">
-  <div class="kicker">Modelos <span class="who">Mateo</span></div>
+<section class="slide s-modelos" id="s-modelos" data-title="Modelos" data-sec="Tomás">
+  <div class="kicker">Modelos <span class="who">Tomás</span></div>
   <h2>Cinco configuraciones, el mismo simulador para calibrar, validar y experimentar</h2>
   <div class="grid">
     <div class="figbox"><img class="fig" src="{{IMG:esquemas/esquemas_modelos.png}}" alt="Esquemas de compartimentos de los modelos"><div class="src">figuras/esquemas/esquemas_modelos.png</div></div>
@@ -304,6 +304,118 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
     </div>
   </div>
   <div class="notes"><li>Clic en cada modelo para ver sus ecuaciones y parámetros.</li><li>Orden de operaciones del enunciado: primero ET, luego descarga.</li></div>
+</section>
+
+<!-- ============================ PROTOCOLO ============================ -->
+<section class="slide s-nucleo" id="s-protocolo" data-title="Protocolo y verificación" data-sec="Tomás">
+  <div class="kicker">Protocolo <span class="who">Tomás</span></div>
+  <h2>Bloques A (1981–2000) y B (2000–2020), calentamiento de 3 ciclos y verificación antes de interpretar</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:protocolo/anios_bloques_terciles.png}}" alt="Años hidrológicos por bloque y tercil"><div class="src">figuras/protocolo/anios_bloques_terciles.png</div></div>
+    <div class="col">
+      <div class="chips">
+        <div class="chip"><div class="n">101</div><div class="l">pruebas automáticas</div></div>
+        <div class="chip"><div class="n">9/9</div><div class="l">riesgos de la auditoría</div></div>
+        <div class="chip"><div class="n">90/90</div><div class="l">valores HBV a mano</div></div>
+        <div class="chip"><div class="n">99.3 %</div><div class="l">conjuntos que olvidan su estado inicial</div></div>
+      </div>
+      <div class="card"><ul class="l">
+        <li><b>V1</b> calibra en A y valida en B; <b>V2</b> al revés.</li>
+        <li><b>V3</b> húmedos → secos; <b>V4</b> secos → húmedos (terciles de P).</li>
+        <li>Evolución diferencial de SciPy, semillas 2026–2028, rangos fijados en Git <b>antes</b> de calibrar.</li>
+        <li>Máscara común de días válidos; ninguna superposición entre calibración, validación y calentamiento.</li>
+      </ul></div>
+      <div class="warn"><b>Error corregido:</b> sin ciclos previos, el 27 % de los conjuntos de M2 no olvidaba su estado inicial (FC de 794 mm tarda años en llenarse). Con 3 ciclos de 1980 llega al 99.3 %.</div>
+    </div>
+  </div>
+  <div class="notes"><li>La auditoría corre sola: python auditoria/correr_auditoria.py.</li><li>Seguimiento manual de dos días de HBV: 90 de 90 valores coinciden con el código dentro de 0.01 mm.</li></div>
+</section>
+
+<!-- ============================ CALIBRACIÓN ============================ -->
+<section class="slide s-nucleo" id="s-calib" data-title="Calibración y validación V1–V4" data-sec="Tomás">
+  <div class="kicker">Calibración · C1 <span class="who">Tomás</span></div>
+  <h2>M2 valida con NSE 0.80 en la megasequía; la transferencia de años húmedos a secos (V3) es la que falla</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>Métrica en calibración y validación</h3>
+        <div class="btns" id="cal-btns"><button data-k="NSE" class="on">NSE</button><button data-k="KGE">KGE</button><button data-k="NSElog">NSE log</button><button data-k="PBIAS">PBIAS %</button></div>
+      </div>
+      <div class="chartbox"><svg class="chart" id="cal-chart" viewBox="0 0 900 500"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--ink3)"></i>Calibración</span><span><i style="background:var(--sec)"></i>Validación</span><span class="hint">· semilla 2026 · resultados/calibracion/metricas_calibraciones.csv</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><table class="t"><tr><th>Exp.</th><th>Calibra → valida</th><th>NSE</th><th>PBIAS</th></tr>
+        <tr class="hl"><td>V1</td><td>A → B</td><td>0.819 → 0.797</td><td>−6.0 %</td></tr>
+        <tr><td>V2</td><td>B → A</td><td>0.823 → 0.809</td><td>−4.7 %</td></tr>
+        <tr><td>V3</td><td>húmedos → secos</td><td>0.822 → 0.367</td><td>−10.3 %</td></tr>
+        <tr><td>V4</td><td>secos → húmedos</td><td>0.597 → 0.793</td><td>−10.5 %</td></tr></table></div>
+      <div class="take">B tiene 16 % menos P: la varianza del caudal baja y cualquier error pesa más en el NSE. El PBIAS negativo indica que el modelo subestima el agua de los años secos (sin glaciares).</div>
+      <div class="card"><p style="font-size:16px"><b>Parámetros en bordes:</b> LP = 1, β = 0.5 y PERC cerca de 5 reducen la ET y suben el caudal: el modelo compensa una ETp alta y la falta de glaciares. Las semillas 2026–2028 llegan al mismo NSE con TT y CFMAX distintos.</p></div>
+    </div>
+  </div>
+  <div class="notes"><li>V3 es la más difícil, como se predijo en C1: NSElog −0.05 en validación.</li><li>Con KGE como criterio, M2 llega a KGE 0.884 en B.</li></div>
+</section>
+
+<!-- ============================ FIRMAS ============================ -->
+<section class="slide s-nucleo" id="s-firmas" data-title="Firmas en validación" data-sec="Tomás">
+  <div class="kicker">Firmas <span class="who">Tomás</span></div>
+  <h2>Los HBV reproducen el volumen y la recesión de invierno, pero subestiman los picos y adelantan el deshielo</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:tabla_final/cdc_y_ciclo_mensual_B.png}}" alt="Curva de duración y ciclo mensual, bloque B"><div class="src">figuras/tabla_final/cdc_y_ciclo_mensual_B.png</div></div>
+    <div class="col">
+      <div class="card"><table class="t" id="firmas-t"></table></div>
+      <div class="take">El reservorio lento replica la recesión invernal (48–52 frente a 50 d), pero duplica la estival (61–70 frente a 29 d): la fusión persistente la sostiene.</div>
+      <div class="hint">q<sub>b</sub>/q (0.91–0.94) es una partición interna: no se puede contrastar con el BFI observado (0.79).</div>
+    </div>
+  </div>
+  <div class="notes"><li>Día de la mitad del caudal: observado 238, HBV 225–229, M1 175 (dos meses antes).</li></div>
+</section>
+
+<!-- ============================ SENSIBILIDAD ============================ -->
+<section class="slide s-nucleo" id="s-sens" data-title="C2 · Sensibilidad (interactivo)" data-sec="Tomás">
+  <div class="kicker">Contraste C2 · interactivo <span class="who">Tomás</span></div>
+  <h2>El caudal es unas 5 veces más sensible a P que a ETp; k₂ domina el estiaje y FC casi no importa</h2>
+  <div class="grid">
+    <div class="card" style="display:flex; flex-direction:column;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div class="btns" id="sens-var"><button data-k="dif_q_medio_mm_d_pct" class="on">q medio</button><button data-k="dif_Q5_mm_d_pct">Q5 (altos)</button><button data-k="dif_Q95_mm_d_pct">Q95 (estiaje)</button><button data-k="dif_ET_real_mm_d_pct">ET real</button><button data-k="dif_almacenamiento_medio_mm_pct">Almacenamiento</button></div>
+        <div class="btns" id="sens-mod"><button data-k="M2" class="on">M2</button><button data-k="M1">M1</button></div>
+      </div>
+      <div class="chartbox"><svg class="chart" id="sens-chart" viewBox="0 0 900 470"></svg><div class="tooltip"></div></div>
+      <div class="legend"><span><i style="background:var(--bad)"></i>factor reducido</span><span><i style="background:var(--acc2)"></i>factor aumentado</span><span class="hint">· cambio de la salida (%) frente a la corrida base, bloque B</span></div>
+    </div>
+    <div class="col">
+      <div class="card"><div class="metrics">
+        <div><span>Elasticidad de q a P (M2)</span><b>1.24 – 1.27</b></div>
+        <div><span>Elasticidad de q a ETp (M2)</span><b>−0.23 a −0.27</b></div>
+        <div><span>Q<sub>95</sub> con k₂ −50 %</span><b>+38.5 %</b></div>
+        <div><span>q con FC ±50 %</span><b>&lt; 1 %</b></div>
+      </div></div>
+      <div class="take"><span class="pill si">se cumplió</span> elasticidad a P entre 1.15 y 1.35 y 3–5 veces la de ETp. <span class="pill no">falló</span> FC: el suelo casi nunca supera LP·FC, así que su tamaño no limita.</div>
+      <div class="card"><p style="font-size:16px"><b>Humedad antecedente</b> (evento de M2): con SM inicial 10 / 50 / 90 % de FC el caudal del evento es 95 / 146 / 186 mm, cóncavo: +51.5 y luego +39.6 mm.</p></div>
+    </div>
+  </div>
+  <div class="notes"><li>Cambiar la salida con los botones: Q95 muestra el dominio de k₂ en el estiaje.</li></div>
+</section>
+
+<!-- ============================ EQUIFINALIDAD ============================ -->
+<section class="slide s-nucleo" id="s-equi" data-title="C2 · Equifinalidad" data-sec="Tomás">
+  <div class="kicker">Contraste C2 <span class="who">Tomás</span></div>
+  <h2>Con el δ del protocolo no hubo ningún conjunto aceptable en 50 000: el óptimo vive en una esquina estrecha</h2>
+  <div class="grid">
+    <div class="figbox"><img class="fig" src="{{IMG:equifinalidad/puntos_nse_dos_umbrales.png}}" alt="NSE en A de la muestra LHS"><div class="src">figuras/equifinalidad/puntos_nse_dos_umbrales.png</div></div>
+    <div class="col">
+      <div class="card">
+        <div class="ctrl" style="grid-template-columns: 110px 1fr 70px;"><label>Tolerancia δ</label><input type="range" id="eq-d" min="0" max="5" step="1" value="0"><output id="eq-do"></output></div>
+        <div style="display:flex; gap:20px; align-items:baseline; margin-top:6px;"><div class="chip" style="flex:1"><div class="n" id="eq-n">0</div><div class="l">conjuntos aceptables de 42 804 válidos</div></div><div class="chip" style="flex:1"><div class="n" id="eq-u">0.769</div><div class="l">umbral de NSE en A</div></div></div>
+        <p class="hint" id="eq-txt" style="margin-top:8px"></p>
+      </div>
+      <div class="take">El mejor de la muestra llega a NSE 0.760 frente a 0.819 del óptimo, que está en bordes (β y LP). El producto de fracciones del rango predice ≈ 1.5 aceptables en 50 000: coherente con 0.</div>
+      <div class="warn">δ = 0.20 (37 conjuntos) se eligió <b>después</b> de ver la muestra: es un análisis complementario, no el criterio del protocolo. Aun así muestra que TT y CFMAX se compensan (ρ = 0.66).</div>
+    </div>
+  </div>
+  <div class="notes"><li>Hipótesis C2: 30 a 250 aceptables con 5000 muestras; resultado: 0 con 5000 y con 50 000.</li><li>Lo que haríamos: muestreo dirigido alrededor del óptimo con el mismo δ.</li></div>
 </section>
 
 <!-- ============================ FÍSICA HBV (interactivo) ============================ -->
@@ -418,118 +530,6 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
     </div>
   </div>
   <div class="notes"><li>Ejemplo socrático 1 del informe: la IA cuestionó el reparto uniforme y pidió contrastar I<sub>a</sub> y S; se comprobó con la tabla de tormentas.</li><li>Volumen del hidrograma = volumen de P<sub>e</sub> (1.000): error corregido del muestreo del triángulo (0.988).</li></div>
-</section>
-
-<!-- ============================ PROTOCOLO ============================ -->
-<section class="slide s-nucleo" id="s-protocolo" data-title="Protocolo y verificación" data-sec="Tomás">
-  <div class="kicker">Protocolo <span class="who">Tomás</span></div>
-  <h2>Bloques A (1981–2000) y B (2000–2020), calentamiento de 3 ciclos y verificación antes de interpretar</h2>
-  <div class="grid">
-    <div class="figbox"><img class="fig" src="{{IMG:protocolo/anios_bloques_terciles.png}}" alt="Años hidrológicos por bloque y tercil"><div class="src">figuras/protocolo/anios_bloques_terciles.png</div></div>
-    <div class="col">
-      <div class="chips">
-        <div class="chip"><div class="n">101</div><div class="l">pruebas automáticas</div></div>
-        <div class="chip"><div class="n">9/9</div><div class="l">riesgos de la auditoría</div></div>
-        <div class="chip"><div class="n">90/90</div><div class="l">valores HBV a mano</div></div>
-        <div class="chip"><div class="n">99.3 %</div><div class="l">conjuntos que olvidan su estado inicial</div></div>
-      </div>
-      <div class="card"><ul class="l">
-        <li><b>V1</b> calibra en A y valida en B; <b>V2</b> al revés.</li>
-        <li><b>V3</b> húmedos → secos; <b>V4</b> secos → húmedos (terciles de P).</li>
-        <li>Evolución diferencial de SciPy, semillas 2026–2028, rangos fijados en Git <b>antes</b> de calibrar.</li>
-        <li>Máscara común de días válidos; ninguna superposición entre calibración, validación y calentamiento.</li>
-      </ul></div>
-      <div class="warn"><b>Error corregido:</b> sin ciclos previos, el 27 % de los conjuntos de M2 no olvidaba su estado inicial (FC de 794 mm tarda años en llenarse). Con 3 ciclos de 1980 llega al 99.3 %.</div>
-    </div>
-  </div>
-  <div class="notes"><li>La auditoría corre sola: python auditoria/correr_auditoria.py.</li><li>Seguimiento manual de dos días de HBV: 90 de 90 valores coinciden con el código dentro de 0.01 mm.</li></div>
-</section>
-
-<!-- ============================ CALIBRACIÓN ============================ -->
-<section class="slide s-nucleo" id="s-calib" data-title="Calibración y validación V1–V4" data-sec="Tomás">
-  <div class="kicker">Calibración · C1 <span class="who">Tomás</span></div>
-  <h2>M2 valida con NSE 0.80 en la megasequía; la transferencia de años húmedos a secos (V3) es la que falla</h2>
-  <div class="grid">
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>Métrica en calibración y validación</h3>
-        <div class="btns" id="cal-btns"><button data-k="NSE" class="on">NSE</button><button data-k="KGE">KGE</button><button data-k="NSElog">NSE log</button><button data-k="PBIAS">PBIAS %</button></div>
-      </div>
-      <div class="chartbox"><svg class="chart" id="cal-chart" viewBox="0 0 900 500"></svg><div class="tooltip"></div></div>
-      <div class="legend"><span><i style="background:var(--ink3)"></i>Calibración</span><span><i style="background:var(--sec)"></i>Validación</span><span class="hint">· semilla 2026 · resultados/calibracion/metricas_calibraciones.csv</span></div>
-    </div>
-    <div class="col">
-      <div class="card"><table class="t"><tr><th>Exp.</th><th>Calibra → valida</th><th>NSE</th><th>PBIAS</th></tr>
-        <tr class="hl"><td>V1</td><td>A → B</td><td>0.819 → 0.797</td><td>−6.0 %</td></tr>
-        <tr><td>V2</td><td>B → A</td><td>0.823 → 0.809</td><td>−4.7 %</td></tr>
-        <tr><td>V3</td><td>húmedos → secos</td><td>0.822 → 0.367</td><td>−10.3 %</td></tr>
-        <tr><td>V4</td><td>secos → húmedos</td><td>0.597 → 0.793</td><td>−10.5 %</td></tr></table></div>
-      <div class="take">B tiene 16 % menos P: la varianza del caudal baja y cualquier error pesa más en el NSE. El PBIAS negativo indica que el modelo subestima el agua de los años secos (sin glaciares).</div>
-      <div class="card"><p style="font-size:16px"><b>Parámetros en bordes:</b> LP = 1, β = 0.5 y PERC cerca de 5 reducen la ET y suben el caudal: el modelo compensa una ETp alta y la falta de glaciares. Las semillas 2026–2028 llegan al mismo NSE con TT y CFMAX distintos.</p></div>
-    </div>
-  </div>
-  <div class="notes"><li>V3 es la más difícil, como se predijo en C1: NSElog −0.05 en validación.</li><li>Con KGE como criterio, M2 llega a KGE 0.884 en B.</li></div>
-</section>
-
-<!-- ============================ FIRMAS ============================ -->
-<section class="slide s-nucleo" id="s-firmas" data-title="Firmas en validación" data-sec="Tomás">
-  <div class="kicker">Firmas <span class="who">Tomás</span></div>
-  <h2>Los HBV reproducen el volumen y la recesión de invierno, pero subestiman los picos y adelantan el deshielo</h2>
-  <div class="grid">
-    <div class="figbox"><img class="fig" src="{{IMG:tabla_final/cdc_y_ciclo_mensual_B.png}}" alt="Curva de duración y ciclo mensual, bloque B"><div class="src">figuras/tabla_final/cdc_y_ciclo_mensual_B.png</div></div>
-    <div class="col">
-      <div class="card"><table class="t" id="firmas-t"></table></div>
-      <div class="take">El reservorio lento replica la recesión invernal (48–52 frente a 50 d), pero duplica la estival (61–70 frente a 29 d): la fusión persistente la sostiene.</div>
-      <div class="hint">q<sub>b</sub>/q (0.91–0.94) es una partición interna: no se puede contrastar con el BFI observado (0.79).</div>
-    </div>
-  </div>
-  <div class="notes"><li>Día de la mitad del caudal: observado 238, HBV 225–229, M1 175 (dos meses antes).</li></div>
-</section>
-
-<!-- ============================ SENSIBILIDAD ============================ -->
-<section class="slide s-nucleo" id="s-sens" data-title="C2 · Sensibilidad (interactivo)" data-sec="Tomás">
-  <div class="kicker">Contraste C2 · interactivo <span class="who">Tomás</span></div>
-  <h2>El caudal es unas 5 veces más sensible a P que a ETp; k₂ domina el estiaje y FC casi no importa</h2>
-  <div class="grid">
-    <div class="card" style="display:flex; flex-direction:column;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <div class="btns" id="sens-var"><button data-k="dif_q_medio_mm_d_pct" class="on">q medio</button><button data-k="dif_Q5_mm_d_pct">Q5 (altos)</button><button data-k="dif_Q95_mm_d_pct">Q95 (estiaje)</button><button data-k="dif_ET_real_mm_d_pct">ET real</button><button data-k="dif_almacenamiento_medio_mm_pct">Almacenamiento</button></div>
-        <div class="btns" id="sens-mod"><button data-k="M2" class="on">M2</button><button data-k="M1">M1</button></div>
-      </div>
-      <div class="chartbox"><svg class="chart" id="sens-chart" viewBox="0 0 900 470"></svg><div class="tooltip"></div></div>
-      <div class="legend"><span><i style="background:var(--bad)"></i>factor reducido</span><span><i style="background:var(--acc2)"></i>factor aumentado</span><span class="hint">· cambio de la salida (%) frente a la corrida base, bloque B</span></div>
-    </div>
-    <div class="col">
-      <div class="card"><div class="metrics">
-        <div><span>Elasticidad de q a P (M2)</span><b>1.24 – 1.27</b></div>
-        <div><span>Elasticidad de q a ETp (M2)</span><b>−0.23 a −0.27</b></div>
-        <div><span>Q<sub>95</sub> con k₂ −50 %</span><b>+38.5 %</b></div>
-        <div><span>q con FC ±50 %</span><b>&lt; 1 %</b></div>
-      </div></div>
-      <div class="take"><span class="pill si">se cumplió</span> elasticidad a P entre 1.15 y 1.35 y 3–5 veces la de ETp. <span class="pill no">falló</span> FC: el suelo casi nunca supera LP·FC, así que su tamaño no limita.</div>
-      <div class="card"><p style="font-size:16px"><b>Humedad antecedente</b> (evento de M2): con SM inicial 10 / 50 / 90 % de FC el caudal del evento es 95 / 146 / 186 mm, cóncavo: +51.5 y luego +39.6 mm.</p></div>
-    </div>
-  </div>
-  <div class="notes"><li>Cambiar la salida con los botones: Q95 muestra el dominio de k₂ en el estiaje.</li></div>
-</section>
-
-<!-- ============================ EQUIFINALIDAD ============================ -->
-<section class="slide s-nucleo" id="s-equi" data-title="C2 · Equifinalidad" data-sec="Tomás">
-  <div class="kicker">Contraste C2 <span class="who">Tomás</span></div>
-  <h2>Con el δ del protocolo no hubo ningún conjunto aceptable en 50 000: el óptimo vive en una esquina estrecha</h2>
-  <div class="grid">
-    <div class="figbox"><img class="fig" src="{{IMG:equifinalidad/puntos_nse_dos_umbrales.png}}" alt="NSE en A de la muestra LHS"><div class="src">figuras/equifinalidad/puntos_nse_dos_umbrales.png</div></div>
-    <div class="col">
-      <div class="card">
-        <div class="ctrl" style="grid-template-columns: 110px 1fr 70px;"><label>Tolerancia δ</label><input type="range" id="eq-d" min="0" max="5" step="1" value="0"><output id="eq-do"></output></div>
-        <div style="display:flex; gap:20px; align-items:baseline; margin-top:6px;"><div class="chip" style="flex:1"><div class="n" id="eq-n">0</div><div class="l">conjuntos aceptables de 42 804 válidos</div></div><div class="chip" style="flex:1"><div class="n" id="eq-u">0.769</div><div class="l">umbral de NSE en A</div></div></div>
-        <p class="hint" id="eq-txt" style="margin-top:8px"></p>
-      </div>
-      <div class="take">El mejor de la muestra llega a NSE 0.760 frente a 0.819 del óptimo, que está en bordes (β y LP). El producto de fracciones del rango predice ≈ 1.5 aceptables en 50 000: coherente con 0.</div>
-      <div class="warn">δ = 0.20 (37 conjuntos) se eligió <b>después</b> de ver la muestra: es un análisis complementario, no el criterio del protocolo. Aun así muestra que TT y CFMAX se compensan (ρ = 0.66).</div>
-    </div>
-  </div>
-  <div class="notes"><li>Hipótesis C2: 30 a 250 aceptables con 5000 muestras; resultado: 0 con 5000 y con 50 000.</li><li>Lo que haríamos: muestreo dirigido alrededor del óptimo con el mismo δ.</li></div>
 </section>
 
 <!-- ============================ M4 B1 ============================ -->
