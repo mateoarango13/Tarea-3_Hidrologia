@@ -480,7 +480,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
       <div class="take" id="a4-txt"></div>
     </div>
   </div>
-  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li></div>
+  <div class="notes"><li>Creciente: el manto pierde 543 mm, q<sub>b</sub> es el 64 % del caudal; simula 387 mm frente a 472 observados.</li><li>Recesión 2011: L aporta todo el caudal (q<sub>r</sub> = 0); los 22.2 mm que entran a U percolan a L.</li><li>Transición 2008: SWE → SM → L, como se predijo; ΔS = +221 mm (L +86, SWE +79). El caudal simulado pasa de 0.9 a 4.6 mm/d (observado 1.4 a 5.1) con 5–6 meses de desfase, más que los 3–5 previstos.</li></div>
 </section>
 
 <!-- ============================ A1 NASH ============================ -->
@@ -962,7 +962,7 @@ kbd { font: 600 12px Consolas, monospace; border: 1px solid var(--line); border-
     const qr = sum(Fl.q_r, e0, e1), qb = sum(Fl.q_b, e0, e1), ob = sum(D.obs, e0, e1);
     const d = k => S[k][e1] - S[k][e0 - 1];
     $("#a4-met").innerHTML = "<div><span>q simulado / observado</span><b>" + fmt(qr + qb, 0) + " / " + fmt(ob, 0) + " mm</b></div><div><span>q<sub>b</sub> / q</span><b>" + fmt(100 * qb / (qr + qb), 0) + " %</b></div>" + VARS.map(v => "<div><span>ΔS " + v[1] + "</span><b>" + sgn(d(v[0]), 1) + " mm</b></div>").join("");
-    const T = { creciente: "<span class='pill si'>se cumplió en parte</span> La fusión inicia la creciente (el manto pierde 543 mm), pero el caudal lo sostiene L: q<sub>b</sub> es el 64 % del caudal. El modelo se queda corto: 387 frente a 472 mm.", recesion: "En la recesión de 2011 L aporta <b>todo</b> el caudal (q<sub>r</sub> = 0): los 22.2 mm que entran a U son menos que PERC y percolan a L. τ<sub>L</sub> = 48 d ≈ recesión observada (50 d).", transicion: "En 2008 empieza la megasequía: L se vacía y el almacenamiento total de M2 baja; el suelo de 794 mm casi nunca supera LP·FC." };
+    const T = { creciente: "<span class='pill si'>se cumplió en parte</span> La fusión inicia la creciente (el manto pierde 543 mm), pero el caudal lo sostiene L: q<sub>b</sub> es el 64 % del caudal. El modelo se queda corto: 387 frente a 472 mm.", recesion: "En la recesión de 2011 L aporta <b>todo</b> el caudal (q<sub>r</sub> = 0): los 22.2 mm que entran a U son menos que PERC y percolan a L. τ<sub>L</sub> = 48 d ≈ recesión observada (50 d).", transicion: "<span class='pill si'>se cumplió en parte</span> Año seco → húmedo: primero se acumula la nieve (de 4 a 857 mm entre mayo y septiembre), luego crece el suelo y al final L (de 42 mm en agosto a 186 en diciembre). La cuenca gana 221 mm. El orden fue el previsto, pero el caudal tardó 5–6 meses en reaccionar, no 3–5." };
     $("#a4-txt").innerHTML = T[a4];
   }
   $$("#a4-ep button").forEach(b => b.onclick = () => { a4 = b.dataset.ep; dibA4(); });
