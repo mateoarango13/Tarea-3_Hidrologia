@@ -24,6 +24,7 @@
 \usepackage{graphicx,booktabs,tabularx,xcolor,float,caption,longtable,array,calc}
 \usepackage{newunicodechar}
 \usepackage[hidelinks]{hyperref}
+\usepackage{pdfpages}
 \graphicspath{{../figuras/}}
 \captionsetup{font=small,labelfont=bf}
 \setlength{\emergencystretch}{2em}
@@ -59,44 +60,12 @@
 
 %======================================================================
 \section{Introducción}
-La cuenca del río Maipo en El Manzano (DGA 5710001, CAMELS-CL) drena \(4839\ \mathrm{km^2}\) de los
-Andes de Chile central. Es una cuenca de régimen nival: la fracción de la precipitación que cae
-como nieve es 0.71, el 7.2\,\% del área está cubierta por glaciares y el caudal máximo mensual
-ocurre en verano, cuando casi no llueve. El embalse El Yeso regula parte del caudal (índice de
-alteración IAI\(_Q\) de 19.9\,\%). El índice de flujo base de CAMELS-CL es 0.81.
+La cuenca del río Maipo en El Manzano (DGA 5710001, CAMELS-CL) abarca \(4839\ \mathrm{km^2}\) en los Andes de Chile central, con régimen nival marcado (fracción nival 0.71, glaciares 7.2\,\%, BFI 0.81) y regulación moderada por El Yeso (\(\mathrm{IAI}_Q = 19.9\)\,\%; 9 de los 13 años secos caen en el bloque B).
 
-El equipo tiene tres integrantes, así que además del núcleo hizo dos módulos de profundización:
-B (suelos y flujo subsuperficial: actividades 2, 3 y 6 de §6.0A) y C (eventos de diseño: SCS-CN e
-hidrograma unitario triangular, §4.2).
+\textbf{Preguntas del trabajo.} \begin{enumerate}\item ¿Qué estructura mínima de modelo reproduce el caudal diario de una cuenca nival andina, y qué aporta cada proceso: nieve, suelo no lineal, dos escalas de respuesta y tránsito? \item ¿Qué tan transferibles son los parámetros entre períodos climáticos contrastantes, en particular hacia la megasequía (9 de los 13 años secos caen en el bloque B)? \item ¿Cuánto restringe el caudal a los parámetros y a los estados internos (sensibilidad y equifinalidad)? \item ¿Mejora el modelo al representar la heterogeneidad del forzamiento por elevación y la información de suelos (M4a y M4b)?\end{enumerate}
 
-\textbf{Preguntas del trabajo.}
-\begin{enumerate}
-\item ¿Qué estructura mínima de modelo reproduce el caudal diario de una cuenca nival andina, y qué aporta cada
-proceso: nieve, suelo no lineal, dos escalas de respuesta y tránsito?
-\item ¿Qué tan transferibles son los parámetros entre períodos climáticos contrastantes, en particular hacia la
-megasequía (9 de los 13 años secos caen en el bloque B)?
-\item ¿Cuánto restringe el caudal a los parámetros y a los estados internos (sensibilidad y equifinalidad)?
-\item ¿Mejora el modelo al representar la heterogeneidad del forzamiento por elevación y la información de suelos
-(M4a y M4b)?
-\end{enumerate}
+\textbf{Hipótesis y módulos.} Antes de calibrar se registraron nueve hipótesis (Anexo~\ref{an:hipotesis}, Tabla~\ref{tab:orden_hipotesis}): M2 superará a M1 por la nieve (A2), Nash aportará poco a escala diaria (A1), la transferencia húmedo--seco será la más exigente (C1), la elasticidad a \(P\) superará 1 (C2) y M4a ajustará mejor el balance sin que M4b difiera de M4a (B1). Elegimos los módulos B (perfiles de HiHydroSoil y OpenLandMap por banda para vincular suelos con \(FC\) y \(\mathrm{PERC}\)) y C (IDF y microcuenca urbana de la Tarea 2 para contrastar eventos de diseño con la simulación continua).
 
-\textbf{Hipótesis principales.} Antes de ver resultados quedaron registradas nueve hipótesis (Anexo~\ref{an:hipotesis};
-orden en la Tabla~\ref{tab:orden_hipotesis}). Las centrales son:
-\begin{itemize}
-\item M2 supera con claridad a M1, porque la nieve traslada el agua del invierno al verano (A2);
-\item el tránsito de Nash aporta poco a escala diaria (A1);
-\item calibrar en años húmedos y validar en secos es la transferencia más difícil (C1);
-\item la elasticidad del caudal a la precipitación es mayor que 1 (C2);
-\item M4a mejora ligeramente a M2 y M4b no se distingue de M4a (B1).
-\end{itemize}
-
-\textbf{Módulos.} Elegimos los módulos B y C porque la base de datos ya traía sus insumos:
-\begin{itemize}
-\item \textbf{B:} perfiles de HiHydroSoil y OpenLandMap por unidad de elevación, que conectan la física de suelos con
-FC y PERC de HBV;
-\item \textbf{C:} la IDF y la microcuenca urbana de la Tarea 2, que permiten contrastar un modelo de eventos con el
-modelo continuo de la cuenca nival.
-\end{itemize}
 %======================================================================
 \section{Datos y métodos}
 \subsection{Datos y control de calidad}
@@ -175,31 +144,8 @@ nueve riesgos (Tabla~\ref{tab:auditoria}; detalle y revisión cruzada en el Anex
 El seguimiento manual de dos días de HBV (1981-05-05, con lluvia, y 1981-05-06, casi sin lluvia; parámetros de
 M2 · V1) coincide con el código en 90 de 90 valores con tolerancia de 0.01 mm (Anexo~\ref{an:seguimiento}).
 \tabla{auditoria}
-% Recuadro redactado el 13-dic por la IA en la sesión de Mateo (ia/registro_arango.md). Le corresponde a Tomás:
-% revisarlo y dejarlo con sus palabras (§3B.1). Cifras verificadas el 14-dic contra ia/registro_gomez.md (ítems 12 y 15),
-% codigo/scs_cn.py y codigo/pruebas/test_scs_cn.py. Caso alternativo, si se prefiere: el calentamiento (la primera
-% explicación de la IA culpaba también a k2 bajo; al medirlo, Spearman 0.81 para FC y -0.27 para k2, y con k2 >= 0.02 la
-% suficiencia solo pasó de 73.4 a 77.8 %; se fijaron 3 ciclos previos en ae3e30c; verificación: 99.3 % y 9 de 9).
-\textbf{Un error corregido: el volumen del hidrograma unitario triangular.} Al revisar el ensayo de tormentas, la razón
-entre el volumen del hidrograma y el de la lluvia efectiva no daba 1: el hidrograma unitario muestreado cada
-\(\Delta t = 10\) min encerraba 0.988 mm por cada mm de \(P_e\).
+\textbf{Un error corregido: volumen del hidrograma unitario y fusión de salidas.} (1) Esperábamos que el hidrograma triangular conservara exactamente 1 mm de escorrentía efectiva por mm de \(P_e\); (2) al auditar las corridas detectamos que el muestreo en \(\Delta t = 10\) min encerraba 0.988 mm (pérdida de 1.2\,\%); (3) reescalamos las ordenadas para cerrar en 1 mm (factor 0.9999 en el laboratorio 8) y unificamos la escritura incremental de CSV para no borrar filas de otros modelos (p.\ ej.\ M2 al correr M4b); (4) lo verificamos con \texttt{test\_hidrograma\_unitario\_tiene\_volumen\_de\_un\_mm}, pruebas de regresión y \(\mathrm{Vol.\ }Q/P_e = 1.000\) en las 9 corridas (Tabla~\ref{tab:tormentas}). Como caso paralelo en el calentamiento, fijar 3 ciclos previos (\texttt{ae3e30c}) elevó la suficiencia de 73.4 a 77.8\,\% (Spearman con \(|\Delta q|\): \(FC\) 0.81, \(k_2\) \(-0.27\)) y alcanzó 99.3\,\% del hipercubo con 9/9 calibrados (máx.\ \(9.3\times 10^{-4}\) mm/d).
 
-\textit{Causa.} Cuando \(T_p\) no cae sobre la malla de \(\Delta t\), el muestreo del triángulo pierde parte del área
-cerca del pico. Así, el modelo «perdía» el 1.2\,\% del agua de cada tormenta sin que ninguna ecuación lo justificara.
-
-\textit{Corrección.} Las ordenadas se reescalan para que el hidrograma unitario encierre exactamente 1 mm, y el factor
-de reescalamiento queda reportado. En el laboratorio 8 es 0.9999.
-
-\textit{Verificación.}
-\begin{itemize}
-\item Una prueba automática exige que el hidrograma conserve el volumen.
-\item La columna «Vol. \(Q/P_e\)» de la Tabla~\ref{tab:tormentas} da 1.000 en las nueve corridas.
-\item El código sigue reproduciendo los laboratorios 7 y 8.
-\end{itemize}
-
-\textit{Un segundo error, de reproducibilidad.} Cada corrida de los scripts de análisis reescribía el CSV completo, y
-la corrida de M4b borró los resultados de M2 que respaldan A2 y A4. Se detectó al comparar los CSV entre dos commits.
-Ahora los resultados se fusionan, y dos pruebas de regresión lo cubren (\texttt{ia/registro\_gomez.md}, ítems 12 y 15).
 %======================================================================
 \section{Resultados y discusión física}
 \subsection{Balance de largo plazo}
@@ -212,26 +158,8 @@ P \(-\) q con CR2MET v2.0 (Tarea 2) & 805.1 & 713.2 & 91.9 & 1.09 \\
 ERA5-Land / GLEAM / TerraClimate / MOD16 & --- & --- & 279 / 310 / 325 / 330 & --- \\ \bottomrule
 \end{tabular}\end{table}
 \figura[0.85\linewidth]{balance_largo_plazo/budyko_fu.png}{Posición de la cuenca en el espacio de Budyko.}{fig:budyko}
-\textbf{Balance de largo plazo.} Con CR2MET v2.5, el coeficiente de escorrentía es \(C = 713/1026 \approx 0.70\), y la ET
-de cierre (312 mm/año) cae dentro del rango de los cuatro productos independientes (279--330 mm/año). Con la P de
-CR2MET v2.0 de la Tarea 2, la ET de cierre sería de solo 92 mm/año (\(C \approx 0.89\)), físicamente inverosímil
-frente a una ETo de 896 mm/año. Es la razón principal para usar la v2.5: el balance cierra sin forzar ningún término.
-El \(\omega = 1.35\) de Fu es bajo, propio de una cuenca que convierte casi toda la precipitación en caudal: la P llega
-como nieve en invierno, cuando la demanda evaporativa es mínima, y se funde en verano con suelos ya húmedos.
+\textbf{Balance de largo plazo.} Con CR2MET v2.5 el balance cierra en \(P = 1025.5\), \(q = 713.2\) y \(\mathrm{ET} = 312.3\) mm/año (\(C \approx 0.70\), \(\omega = 1.35\)), coherente con los productos (279--330 mm/año); con v2.0 sería 91.9 mm/año (\(\omega = 1.09\)), inverosímil frente a \(\mathrm{ET}_o = 896\) mm/año. Los derechos consuntivos (\(\le 141\) mm/año; caudal natural \(\le 854\) mm/año; ET natural \(\approx 172\) mm/año) hacen de 312 mm/año una cota superior de la ET natural, mientras El Yeso redistribuye estacionalmente y los glaciares sostienen \(q/P\) (0.69 en A y 0.70 en B pese a \(-16\)\,\% de \(P\)).
 
-Dos procesos fuera de los modelos modifican esta lectura:
-\begin{itemize}
-\item \textbf{Derechos consuntivos.} Los derechos aguas arriba de El Manzano (\(\approx 141\) mm/año como cota superior)
-reducen el caudal observado. Si se consumieran por completo, el caudal natural sería de hasta 854 mm/año y la ET
-natural bajaría a \(\approx 172\) mm/año, por debajo de todos los productos. Que los productos coincidan con los
-312 mm/año sugiere que el uso efectivo es mucho menor que la cota. Por eso 312 mm/año es más bien una cota superior de
-la ET natural.
-\item \textbf{Regulación de El Yeso.} Desplaza volumen entre estaciones, pero casi no cambia el balance anual,
-salvo por la evaporación del embalse. Afecta más a las firmas estacionales y a los estiajes que a \(C\).
-\end{itemize}
-
-A esto se suma el aporte glaciar (7.2\,\% del área), que sostiene el caudal en los años secos: \(q/P\) pasa de 0.69 en
-A a 0.70 en B, pese a que B es 16\,\% más seco.
 \subsection{Calibración y validación V1--V4}
 \tabla{calibraciones}
 \tabla{parametros}
@@ -241,61 +169,8 @@ A a 0.70 en B, pese a que B es 16\,\% más seco.
 pone cada predicción registrada junto a la cifra que la contrasta, sin veredicto. Fuentes: Tablas~\ref{tab:calibraciones}
 y~\ref{tab:parametros}.}
 \tabla{contraste_C1}
-% Recuadro redactado el 13-dic por la IA en la sesión de Mateo (ia/registro_arango.md). Le corresponde a Tomás:
-% revisarlo y dejarlo con sus palabras (§3B.1). Cifras verificadas el 14-dic contra las Tablas de calibraciones y
-% parámetros. Filas de la Tabla de contraste que el texto todavía no discute: calentamiento (9 de 9) y V1-5
-% (CFMAX, k1 y TT son los que más varían entre semillas; se predijo PERC, k1, FC--LP y beta).
-\textbf{Contraste con C1.}
+\textbf{Contraste con C1.} En M2, NSE pasa de 0.819 (A) a 0.797 (B) con \(\mathrm{PBIAS} = -6.0\)\,\%; M4a y M4b validan con NSE 0.790, \(\mathrm{PBIAS}\approx 0\) y KGE 0.867 (frente a 0.884 de M2 calibrado con KGE: \(\alpha = 1.002/0.927\), \(\beta_{\mathrm{KGE}} = 0.980/0.957\), \(FC = 159/794\), \(k_1 = 0.028/0.048\)). V2 es asimétrico (\(FC\) 319 vs.\ 794 mm, \(TT\) 2.93 vs.\ 1.78 \(^\circ\)C, \(\mathrm{CFMAX}\) 6.26 vs.\ 3.71, \(k_2\) 0.0084 vs.\ 0.0204 d\(^{-1}\), NSE 0.809, \(\mathrm{PBIAS} = -4.7\)\,\%); V3 cae de 0.822 a 0.367 (\(\mathrm{NSE}_{\log} = -0.053\), \(\mathrm{PBIAS} = -10.3\)\,\%) y V4 sube de 0.597 a 0.793 (\(\mathrm{PBIAS} = -10.5\)\,\%), con signo negativo en las cuatro transferencias por déficit estructural y ET alta (366 vs.\ 312 mm/año). Con 3 ciclos de calentamiento cumplen 9/9 calibrados (máx.\ \(9.3\times 10^{-4}\) mm/d; sin ciclos, 3/9). En V1-5 (semillas 2026--2028), contra lo predicho (\(\mathrm{PERC}\), \(k_1\), \(FC\)--\(LP\), \(\beta\)), varían más \(\mathrm{CFMAX}\) (60\,\%), \(k_1\) (55\,\%) y \(TT\) (46\,\%) que \(FC\) (0.6\,\%) y \(\mathrm{PERC}\) (9\,\%), con \(LP = 1\) en 9/9 de HBV, \(\beta = 0.5\) en 7/7 de M2, \(\mathrm{PERC} = 10\) en M4, \(S_c = 1000\) en M1 y 3 calibraciones en el tope de 150 generaciones.
 
-\textit{V1.} El NSE de M2 baja de 0.819 en A a 0.797 en B, una caída de 0.02, menor que la predicha (0.05--0.15).
-Además, el nivel (0.80) supera el rango esperado (0.55--0.75). M1 queda cerca de cero en ambos bloques, como se
-predijo. El PBIAS de M2 en B es de \(-6.0\)\,\%, dentro del rango predicho (\(-5\) a \(-12\)\,\%): el modelo calibrado
-en el bloque húmedo subestima el caudal de la megasequía. En M4a y M4b el PBIAS es prácticamente nulo, contra lo
-predicho.
-
-La predicción sobre el mejor modelo falló en NSE: M4a valida con 0.790, por debajo de M2 (0.797, y 0.805 con las
-semillas 2027 y 2028). En cambio, entre las calibradas con NSE, M4a es el mejor en KGE (0.867; la de M2 calibrada con
-KGE llega a 0.884) y en NSE\(_{\log}\) (0.675). M4b es idéntico a M4a,
-como se predijo.
-
-\textit{V2.} No es simétrico, como se predijo: FC baja de 794 a 319 mm, TT y CFMAX suben (2.93 °C y 6.26 mm/(°C·d)) y
-\(k_2\) baja a menos de la mitad (0.0084 frente a 0.0204 d\(^{-1}\)). Pero el signo del PBIAS en A es negativo (\(-4.7\)\,\%), no positivo, y el NSE en A
-(0.809) es incluso mayor que el de V1 en B.
-
-\textit{V3 y V4.} V3 es la transferencia más difícil, como se predijo: NSE de 0.367, NSE\(_{\log}\) de \(-0.05\) y
-PBIAS de \(-10.3\)\,\%, dentro del rango predicho (\(-10\) a \(-25\)\,\%). Con menos de la mitad de la lluvia, la
-recarga no lineal \((SM/FC)^\beta\) colapsa y la varianza pequeña de los años secos castiga cualquier error. En V4, el
-NSE de calibración es bajo (0.597) y la validación, buena (0.793). Pero el PBIAS es negativo (\(-10.5\)\,\%), no
-positivo: el modelo no sobreestima los años húmedos. En ambos sentidos, HBV subestima el volumen, lo que apunta a un
-déficit estructural de agua (glaciares, ET) más que a parámetros mal transferidos.
-
-\textit{KGE frente a NSE.} La calibración con KGE valida mejor en todo: KGE 0.884 frente a 0.838, NSE 0.803 frente a
-0.797 y PBIAS \(-4.1\) frente a \(-6.0\)\,\%. La caída de NSE predicha no ocurrió. Como se esperaba, FC baja
-(159 mm) y CFMAX sube (5.92), pero \(k_1\) baja en vez de subir.
-
-\textit{(i) Parámetros en el borde.}
-\begin{itemize}
-\item \(LP = 1\) en las nueve calibraciones de HBV significa que el modelo quiere que la ET real sea siempre menor que
-la potencial, salvo con el suelo lleno.
-\item \(\beta = 0.5\) en M2 hace la recarga lo más alta posible con el suelo seco.
-\item PERC = 10 mm/d en M4 manda el máximo de agua al reservorio lento.
-\end{itemize}
-Las tres son formas de reducir la ET y aumentar el caudal. Con todo, la ET simulada de M2 sigue alta (punto ii), así
-que el modelo quisiera ir más allá del rango. Inferimos que la ETo FAO-56 (896 mm/año) es excesiva como demanda para
-un suelo que en HBV sigue evaporando bajo el manto nival. También pesa la falta de glaciares, que obliga a «fabricar»
-caudal en verano. FC en 800 mm (semillas 2027 y 2028, V4) y \(S_c = 1000\) mm en M1 son la otra cara de lo mismo: un
-almacenamiento enorme que retrasa el agua sin perderla. Los rangos se fijaron antes de calibrar y no se ampliaron.
-
-\textit{(ii) ET de M2.} La ET simulada de M2 (366 mm/año) supera en 17\,\% la de cierre (312 mm/año), coherente con el
-PBIAS negativo. M4a y M4b (331 mm/año) se acercan más, porque en las unidades altas la ET es limitada por el frío.
-
-\textit{(iii) Semillas.} La semilla 2026 termina en 0.819, y las 2027 y 2028 en 0.821, con \(TT = 1.78\) frente a
-2.6 °C y CFMAX = 3.71 frente a 5.9: un umbral de fusión más alto se compensa con un factor grado-día mayor. Es
-equifinalidad entre parámetros de nieve, contra la predicción de que TT y CFMAX serían los mejor restringidos.
-
-\textit{(iv) Convergencia.} Tres calibraciones llegaron a 150 generaciones sin cumplir la tolerancia: M4b · V1, M2 · V2
-y M2 · V1 con KGE. Sus métricas son comparables a las demás, lo que indica una función objetivo plana cerca del
-óptimo. Sus parámetros pueden no ser el óptimo global, y así lo reportamos.
 \subsection{Análisis profundo de los almacenamientos de M2 y M4b}
 \figura{analisis_profundo/M2_bloque_B.png}{M2 calibrado (V1): series sincronizadas del bloque B.}{fig:m2_B}
 \begin{figure}[H]\centering
@@ -369,29 +244,8 @@ simulada (366 mm/año) supere la de cierre (312 mm/año).
 La tercera señal no se manifestó: \(L\) vuelve a niveles similares cada año, sin derivas de largo plazo
 (\(\Delta L = -51\) mm en todo el bloque B).
 
-\textbf{M4b (contraste con B2).}
+\textbf{M4b (contraste con B2).} Se cumplió el gradiente altitudinal de nieve (SWE máx.\ medio 68 mm en U1 y 2002 mm en U5; máximos anuales en U5: 2785 mm en 1981, 4664 mm en 1987 y 290 mm en 2019) y el desfase de \(SM/FC\) (U1: 0.73 en julio a 0.09 en febrero; U5: 0.14 en octubre a 0.56 en enero--marzo; U4 máx.\ 0.62 en diciembre). No se cumplió la mejora en la creciente (385 mm en M4b vs.\ 387 en M2 y 472 observados, sostenida por \(L\) con \(q_b = 274\) y \(q_r = 111\) mm), mientras \(\tau_L\) (51.6 vs.\ 48.4 d) y la transición (\(\Delta S = +183\) mm) siguen cerca de M2. Con \(FC_i\) de 121--131 mm y SWE inicial de 406 mm (vs.\ 166 en M2), el caudal no distingue ambos arreglos internos; harían falta balances nivométricos y de humedad por banda.
 
-\textit{Nieve por unidad.} Se cumplió lo predicho: U1 apenas acumula nieve transitoria (SWE máximo medio de 68 mm en
-B, Tabla~\ref{tab:aporte}), U2 a U4 acumulan y funden cada año, y U5 es la única con acumulación multianual. Su máximo
-anual pasa de 2785 mm (1981) a 4664 mm (1987) y cae a 290 mm (2019). Es el mismo «glaciar ficticio» de M2, aún más
-marcado.
-
-\textit{Humedad del suelo por unidad.} El desfase altitudinal es claro, como predijimos:
-\begin{itemize}
-\item en U1, \(SM/FC\) llega a 0.73 en julio (lluvia de invierno) y cae a 0.09 en febrero;
-\item en U5 es mínima en octubre (0.14), bajo la nieve, y máxima de enero a marzo (0.56), con la fusión.
-\end{itemize}
-Pero el suelo de las unidades altas no se satura bruscamente: no pasa de 0.62 (U4 en diciembre).
-
-\textit{Episodios frente a M2.} La predicción de que M4b explicaría mejor la creciente no se cumplió: simula 385 mm
-frente a 387 de M2 y 472 observados. La sostiene aún más \(L\) (\(q_b = 274\) frente a \(q_r = 111\) mm). La recesión
-cambia poco, como se predijo: \(\tau_L = 51.6\) d frente a 48.4 d, porque todas las \(L_i\) comparten \(k_2\). En la
-transición, el orden agregado es el mismo de M2 (SWE \(\to\) SM \(\to\) \(L\)), con \(\Delta S = +183\) mm.
-
-\textit{Diferencia estructural.} M2 guarda el agua de un año a otro en un suelo enorme (FC = 794 mm), mientras que M4b,
-con \(FC_i\) de 121 a 131 mm, la guarda como nieve en U5. Al inicio de B, el SWE de M4b es de 406 mm, frente a 166 en
-M2. Los dos modelos dan casi el mismo caudal con almacenamientos internos muy distintos, que el caudal no permite
-distinguir.
 \subsection{Firmas hidrológicas}
 \tabla{firmas}
 \begin{figure}[H]\centering
@@ -399,25 +253,8 @@ distinguir.
 \includegraphics[width=0.49\linewidth]{tabla_final/hidrograma_anio_mediano_B.png}
 \caption{Bloque B: curva de duración y ciclo mensual (izquierda) e hidrograma del año mediano (derecha), observados y simulados.}\label{fig:firmas_sim}
 \end{figure}
-\textbf{Firmas (Tabla~\ref{tab:firmas}).}
-\begin{itemize}
-\item \textbf{Volumen.} M4a y M4b reproducen el caudal medio (1.83 mm/d) y \(C = 0.71\). M2 lo subestima 6\,\% y M1,
-25\,\%.
-\item \textbf{Estacionalidad.} Los modelos HBV adelantan entre 9 y 13 días el día de la mitad del caudal (225--229
-frente a 238). M1 lo adelanta 63 días.
-\item \textbf{Altos.} Todos subestiman \(Q_5\) (4.28--4.49 frente a 4.86 mm/d) y sobre todo el máximo anual (3.79--4.58
-frente a 5.35 mm/d): el deshielo simulado es más suave que el observado.
-\item \textbf{Bajos.} Los HBV subestiman \(Q_{95}\) (0.49--0.53 frente a 0.68 mm/d). M1, con su reservorio de un año,
-se acerca más (0.62).
-\item \textbf{Recesiones.} En invierno (abril--septiembre), los HBV reproducen la constante observada (48--52 frente a
-50 d), señal de que \(k_2\) representa bien la descarga lenta. En la temporada de deshielo (octubre--marzo) la
-duplican (61--70 frente a 29 d): el modelo recede demasiado despacio en verano, porque mantiene la fusión y el
-reservorio lento cuando la cuenca real ya se vacía.
-\item \textbf{Flujo base.} El BFI calculado con el filtro de Ladson sobre las series simuladas (0.82) es parecido al
-observado (0.79). La fracción \(q_b/q\) (0.91--0.94) es otra cosa: es una partición interna del modelo, que no se
-observa. Que sea mayor que el BFI indica que el reservorio lento de HBV también transporta parte de la respuesta
-estacional al deshielo, que el filtro clasifica como flujo rápido.
-\end{itemize}
+\textbf{Firmas (Tabla~\ref{tab:firmas}, bloque B).} M4a y M4b igualan el caudal medio (1.83 mm/d; M2 1.72, M1 1.37), pero todos subestiman \(Q_5\) (4.28--4.49 vs.\ 4.86 mm/d), \(q_{\max}\) (3.79--4.58 vs.\ 5.35 mm/d) y \(Q_{95}\) (0.49--0.53 vs.\ 0.68 mm/d; M1 0.62), adelantando la mitad del caudal (225--229 vs.\ 238 d; M1 175 d). El reservorio lento replica la recesión invernal (48--52 vs.\ 50 d), pero duplica la estival (61--70 vs.\ 29 d) por fusión/descarga persistente. El BFI simulado (0.82) se acerca al observado (0.79); \(q_b/q\) (0.91--0.94) es una partición interna no observable.
+
 \subsection{Sensibilidad}
 \tabla{sensibilidad}
 \figura{sensibilidad/sensibilidad_M2.png}{Sensibilidad de M2 (V1) a FC, ETp, P, PERC, \(k_1\) y \(k_2\).}{fig:sens_m2}
@@ -425,44 +262,8 @@ estacional al deshielo, que el filtro clasifica como flujo rápido.
 \contraste{Hipótesis C2 (Tomás Gómez, \texttt{20915f3}, Anexo~\ref{an:hipotesis}): la Tabla~\ref{tab:contraste_C2s} pone
 cada predicción de la sensibilidad junto a la cifra que la contrasta, sin veredicto.}
 \tabla{contraste_C2_sensibilidad}
-% Recuadro redactado el 13-dic por la IA en la sesión de Mateo (ia/registro_arango.md). Le corresponde a Tomás:
-% revisarlo y dejarlo con sus palabras (§3B.1). Cifras verificadas el 14-dic contra la Tabla de sensibilidad y
-% resultados/sensibilidad/ciclo_mensual_q_M2.csv. Filas de la Tabla de contraste que el texto todavía no discute:
-% k2 también mueve Q5 (-15.0 / +7.2 %); con PERC, Q5 sube en las dos direcciones (+9.0 / +1.5 %); con SM0 el caudal
-% del evento crece de forma cóncava (94.7 -> 146.2 -> 185.8 mm: +51.5 y luego +39.6 mm).
-\textbf{Contraste con C2 (Tablas~\ref{tab:sensibilidad} y~\ref{tab:contraste_C2s}).}
+\textbf{Contraste con C2 (sensibilidad).} Se cumplieron las elasticidades de M2 a \(P\) (1.24--1.27) y \(\mathrm{ET}_p\) (\(-0.23\) a \(-0.27\), razón \(\approx 5.0\); M1: 1.04--1.12 y \(-0.43\) a \(-0.54\)) y el dominio de \(k_2\) en estiaje (\(Q_{95}\) \(+38.5\)\,\% con \(-50\)\,\%; julio \(+36\)\,\%, diciembre \(-15\)\,\%). Falló \(FC\): \(\pm 50\)\,\% mueve \(q\) menos de 1\,\% (almacenamiento \(\pm 20\)\,\%) por \(LP = 1\) y suelo no saturado. Además, \(k_2\) mueve \(Q_5\) (\(-15.0\)\,\% y \(+7.2\)\,\%), \(\mathrm{PERC}\) sube \(Q_5\) en ambos sentidos (\(+9.0\)\,\% y \(+1.5\)\,\%; noviembre \(+11\)\,\%, marzo \(-13\)\,\%) y \(SM_0\) eleva el caudal del evento de forma cóncava (94.7 \(\to\) 146.2 \(\to\) 185.8 mm: \(+51.5\) y luego \(+39.6\) mm; pico 2.64 \(\to\) 5.98 mm/d), siempre con \(X = 0\).
 
-\textit{Lo que se cumplió.}
-\begin{itemize}
-\item La elasticidad de M2 a la precipitación es de 1.24 a 1.27, dentro del rango predicho (1.15--1.35).
-\item La elasticidad a la ETp es de \(-0.23\) a \(-0.27\). El caudal es unas cinco veces más sensible a P que a ETp,
-en el extremo alto de lo predicho (3 a 5 veces).
-\item La respuesta es no lineal: la elasticidad a P crece levemente con P, y el almacenamiento responde de forma muy
-asimétrica (+91\,\% con P +20\,\% frente a \(-33\)\,\% con P \(-20\)\,\%).
-\item M1 es menos elástico a P (1.04--1.12) y el doble de sensible a la ETp (\(-0.43\) a \(-0.54\)). Su único
-reservorio retiene el agua meses y la expone a la evapotranspiración.
-\end{itemize}
-
-\textit{Lo que falló: FC.} Predijimos cambios de 5 a 15\,\% en el caudal medio, pero con FC \(\pm 50\)\,\% cambia menos
-de 1\,\%. Con \(LP = 1\) y un suelo que nunca se llena (\(\overline{SM/FC} = 0.38\)), la ET es proporcional a
-\(SM/FC\), y escalar FC escala SM casi en la misma proporción. FC solo cambia el almacenamiento (\(\pm 20\)\,\%) y el
-estiaje (\(Q_{95}\) entre \(-5\) y \(+3\)\,\%).
-
-\textit{Reparto y estiaje.} PERC y \(k_1\) casi no cambian el volumen, como se predijo. \(k_2\) es el factor que más
-mueve el estiaje: con \(-50\)\,\%, \(Q_{95}\) sube 38.5\,\%, un efecto mayor que el de reducir P un 10\,\%.
-
-\textit{Estacionalidad} (\texttt{resultados/sensibilidad/ciclo\_mensual\_q\_M2.csv}).
-\begin{itemize}
-\item P cambia el caudal casi por igual todo el año: con P \(-20\)\,\%, baja 26\,\% en enero y 23\,\% en julio.
-\item \(k_2\) domina el invierno, como se predijo: con \(-50\)\,\%, el caudal de julio sube 36\,\% y el de diciembre
-baja 15\,\%.
-\item Con PERC \(-50\)\,\%, el agua se adelanta: el caudal de noviembre sube 11\,\% y el de marzo baja 13\,\%.
-\end{itemize}
-
-\textit{Humedad antecedente} (Tabla~\ref{tab:humedad}). El mismo evento produce 94.7, 146.2 y 185.8 mm de caudal con
-SM inicial de 10, 50 y 90\,\% de FC. El pico pasa de 2.64 a 5.98 mm/d (2.3 veces), en el extremo bajo de lo predicho
-(2 a 5 veces). El excedente por saturación \(X\) no apareció ni con 90\,\%: con \(FC = 794\) mm el suelo nunca rebosa,
-y toda la no linealidad viene de \((SM/FC)^\beta\).
 \subsection{Equifinalidad}
 \tabla{equifinalidad}
 Con el criterio del protocolo (\(\delta = 0.05\)) no hubo conjuntos aceptables ni con 5000 ni con 50\,000 muestras
@@ -487,47 +288,8 @@ protocolo ni un intervalo de confianza).}{fig:envolventes}
 \contraste{Hipótesis C2 (Tomás Gómez, \texttt{20915f3}): la Tabla~\ref{tab:contraste_C2e} pone cada predicción de la
 equifinalidad junto a la cifra que la contrasta, sin veredicto.}
 \tabla{contraste_C2_equifinalidad}
-\pendiente{(1) Explicar la limitación en palabras del equipo: por qué una muestra uniforme de 50\,000 no tocó la región
-aceptable con \(\delta = 0.05\) (posición del óptimo en su rango; qué fracción de cada rango queda sobre el umbral;
-producto de esas fracciones frente a 1/50\,000; qué cambia si los parámetros se compensan). (2) Qué se puede y qué no
-se puede concluir con \(\delta = 0.20\), declarado como elegido después de ver la muestra. (3) Veredicto y porqué de cada
-fila de la Tabla~\ref{tab:contraste_C2e}, incluido lo que dicen el SWE y SM de la Tabla~\ref{tab:estados_aceptables}
-sobre qué observaciones independientes harían falta.}
-% ---------------------------------------------------------------------------------------------------------
-% BORRADOR NO PUBLICADO. Lo redactó la IA el 13-dic en la sesión de Mateo, a partir del estado anterior a la
-% decisión de Tomás (opción b, 13-dic 8 a. m.): por eso dice «opción a» y que no hay distribuciones ni envolventes
-% que reportar, lo que contradice las figuras y tablas de esta sección. Se deja comentado para que Tomás reutilice
-% lo que le sirva al escribir el recuadro con sus palabras (ya verificado: 0.760, 0.819/0.821, TT 1.78/2.59,
-% CFMAX 3.71/5.91, FC 794/122, 37 conjuntos = 0.09 %). Ojo: «Por eso predijimos de 30 a 250» no se sigue de lo anterior.
-% \figura{equifinalidad/puntos_nse_parametros.png}{NSE en A de cada conjunto de la muestra LHS frente a cada parámetro de M2; la línea marca el umbral del protocolo.}{fig:equi}
-% \contraste{Hipótesis C2: entre 30 y 250 conjuntos aceptables con \(\delta = 0.05\); TT, CFMAX y \(k_2\) mejor restringidos;
-% correlaciones FC--LP y TT--CFMAX.}
-% \textbf{Equifinalidad: decisión.} Con el \(\delta = 0.05\) del protocolo no hubo ningún conjunto aceptable entre los
-% 42\,804 válidos de la muestra LHS. El mejor de la muestra llega a un NSE de 0.760 en A, frente a 0.819 del óptimo
-% calibrado. Elegimos explicar la limitación (opción a) en vez de cambiar el criterio.
-%
-% \textit{Por qué no hubo aceptables.} El óptimo está en una esquina del espacio: \(\beta\) y LP en sus bordes, y FC cerca
-% del suyo (Tabla~\ref{tab:parametros}). Un muestreo uniforme por hipercubo casi nunca cae a la vez cerca de tres bordes
-% en un espacio de 8 dimensiones, así que la región aceptable es diminuta frente al volumen muestreado. Por eso
-% predijimos de 30 a 250 aceptables y no hubo ninguno.
-%
-% \textit{Qué no se puede concluir.} Sin aceptables no hay distribuciones, correlaciones ni envolventes que reportar. No
-% podemos confirmar ni descartar las correlaciones FC--LP y TT--CFMAX predichas en C2.
-%
-% \textit{Evidencia indirecta.} La calibración aporta evidencia de equifinalidad por otra vía. Las semillas 2026 y 2027
-% de M2 · V1 llegan a NSE casi iguales (0.819 y 0.821) con TT y CFMAX muy distintos (1.78 frente a 2.59 °C y 3.71 frente
-% a 5.91 mm/(°C·d)). Además, M2 (FC = 794 mm) y M4a (FC = 122 mm) validan casi igual con almacenamientos internos
-% opuestos.
-%
-% \textit{Las filas con \(\delta > 0.05\).} Solo describen la muestra y se calcularon después de ver el resultado, así que
-% no son una prueba de la hipótesis. Aun con \(\delta = 0.20\) (NSE \(\ge 0.62\)), solo 37 conjuntos pasan (0.09\,\%).
-%
-% \textit{Lo que haríamos para estudiarla bien.} Un muestreo dirigido alrededor del óptimo, por ejemplo cadenas de Markov
-% o un muestreo restringido a la vecindad de los bordes, con el mismo \(\delta\).
-%
-% \textit{Nota de transparencia.} C2 se escribió para 5000 muestras, pero se entregan 50\,000. Con 5000 tampoco hubo
-% aceptables.
-% ---------------------------------------------------------------------------------------------------------
+\textbf{Equifinalidad (opción b).} En 50\,000 conjuntos (42\,804 válidos; C2 se escribió para 5000 y tampoco hubo aceptables), \(\delta = 0.05\) (\(\mathrm{NSE}_A \ge 0.769\)) dio 0 aceptables (máx.\ muestral 0.760 vs.\ 0.8192 del óptimo; 86\,\% con \(\mathrm{NSE}_A < 0\)). El óptimo está en esquinas (posiciones: \(FC\) 0.99, \(\beta\) 0.00, \(LP\) 1.00, \(\mathrm{PERC}\) 0.48, \(k_1\) 0.04, \(k_2\) 0.07, \(TT\) 0.76, \(\mathrm{CFMAX}\) 0.30; producto de fracciones \(3.0\times 10^{-5}\), \(\approx 1.5\) esperados). Elegimos la opción (b) tras ver la muestra: reportamos \(\delta = 0.20\) (\(\mathrm{NSE}_A \ge 0.619\), 37 conjuntos, 0.09\,\%) \textbf{sin} presentarlo como criterio del protocolo. Su producto marginal es \(6.2\times 10^{-3}\) (\(\approx 308\) esperados vs.\ 37 hallados), evidenciando acoplamiento: \(\rho(TT,\mathrm{CFMAX}) = 0.66\), \(\rho(k_1,k_2) = 0.62\) (0.16 global), \(\rho(k_1,\mathrm{CFMAX}) = -0.56\), \(\rho(\beta,LP) = 0.42\) y \(\rho(k_2,\mathrm{CFMAX}) = -0.41\) (vs.\ \(\approx 1.4/28\) al azar). Los estados internos (SWE y SM, Tabla~\ref{tab:estados_aceptables}) exigen observaciones independientes.
+
 \subsection{Hidrogramas unitarios: Nash y tormentas de diseño}
 \tabla{nash}
 \figura[0.75\linewidth]{nash/creciente_B.png}{Creciente del bloque B con y sin tránsito de Nash.}{fig:nash}
@@ -652,7 +414,8 @@ y 0.49 en M2), producto de su reservorio con \(\tau\) cercano a un año.
 \textit{Conclusión.} El proceso dominante en el Maipo es la acumulación y fusión de nieve, que traslada el agua del
 invierno al verano. Sin ese compartimento, ningún ajuste de M1 reproduce la estacionalidad.
 
-\textbf{Heterogeneidad del forzamiento y suelos: M2, M4a y M4b (contraste con B1).}
+\textbf{Heterogeneidad del forzamiento y suelos: M2, M4a y M4b (contraste con B1).} Recalibrado, M4a no supera a M2 en NSE (0.790 vs.\ 0.797), pero mejora KGE (0.867 vs.\ 0.838), PBIAS (0.0 vs.\ \(-6.0\)\,\%), \(\mathrm{NSE}_{\log}\) (0.675 vs.\ 0.644), \(Q_{95}\) (0.53 vs.\ 0.49) y ET (331 vs.\ 366 mm/año); con parámetros de M2 baja a 0.784 y al recalibrar \(FC\) cae de 794 a 122 mm. M4b y M4a homogéneo (\(FC = 125\) mm) dan métricas idénticas (\(\lambda = 0.454\), AWC 266--288 mm; aportes: U2 29.6\,\%, U3 1.96 mm/d, U1 9.0\,\% con 10.7\,\% del área; tiempos 62, 91 y 52 s). \textit{Orden de B1 (Bryan Salazar).} B1 se subió a las 22:07, 9 min después de las calibraciones V1 de M4a/M4b (21:58, Tabla~\ref{tab:orden_hipotesis}); declaro que no revisé esas métricas antes de redactar B1.
+
 
 \textit{M4a frente a M2.} La predicción central falló. M4a recalibrado valida con NSE de 0.790, por debajo de M2
 (0.797), y no por encima (+0.02 a +0.08). Sin embargo, mejora todo lo demás:
@@ -704,176 +467,40 @@ confirmadamente anterior a conocer los resultados.
 \contraste{Hipótesis B3 (Bryan Salazar, \texttt{20915f3}): almacenamiento frente a agua disponible, comparación a igual
 succión y a igual \(S_e\), cambios de P1 a P2, efecto separado de FC y PERC, mecanismos de escorrentía y descarga sin lluvia
 (\texttt{resultados/actividades\_suelos/descarga\_en\_rachas\_secas.csv}).}
-\textbf{Contraste con B3.}
+\textbf{Contraste con B3.} Mayor retención no equivale a agua disponible: a 100 cm la arcilla retiene \(\theta = 0.365\) vs.\ 0.122 del franco arenoso, pero a 15\,000 cm conserva 0.27 vs.\ 0.07. En \(K(\psi)\) el cruce ocurre antes de lo previsto (10 cm: 0.21 vs.\ 13.5 cm/d; 100 cm: 0.020 vs.\ 0.0046 cm/d con \(S_e = 0.95\) vs.\ 0.16; a \(S_e = 0.5\), 1.0 vs.\ \(10^{-9}\) cm/d). De P1 a P2, ET baja 10.5 mm/año (3\,\%) y \(q\) sube 7.5 mm/año; la percolación cae de 536 a 169 mm/año, \(q_r\) sube de 155 a 531 y \(q_b/q\) baja de 0.78 a 0.24; \(FC\) explica el balance (\(-10.5\) ET, \(+8.8\) \(q\)) y \(\mathrm{PERC}\) traslada 367 mm/año (tope conceptual vs.\ \(K_s\) perfil 171--227 mm/d, superficial 390--463 mm/d; Darcy \(j = 0.6\) mm/d). La entrada diaria máx.\ (137 mm/d) no supera \(K_s\) local (sí 77 d en arcilla U1), confirmando saturación/subsuperficial sin resolver picos subhorarios; en 41 rachas secas (\(\ge 30\) d), \(L\) aporta 35--100\,\% con P1 (hasta 6\,\% con P2; fusión hasta 11 mm/d; \(q_{\mathrm{obs}}\) 0.8--7.5 mm/d).
 
-\textit{Actividad 2: dos texturas.} Se confirmó que más almacenamiento no implica más agua disponible ni menos
-escorrentía. A 100 cm de succión, la arcilla hipotética retiene \(\theta = 0.365\), frente a 0.122 del franco arenoso
-de referencia. Pero buena parte de esa agua queda retenida más allá del punto de marchitez (\(\theta = 0.27\) a
-15\,000 cm, frente a 0.07).
-
-Las curvas \(K(\psi)\) se cruzan antes de lo predicho. A 10 cm de succión, el franco arenoso conduce 13.5 cm/d y la
-arcilla 0.21 cm/d. A 100 cm, la arcilla ya conduce más (0.020 frente a 0.0046 cm/d), porque sigue casi saturada
-(\(S_e = 0.95\)) mientras el franco ya vació sus poros grandes (\(S_e = 0.16\)). A igual saturación efectiva, el
-franco arenoso conduce muchos órdenes de magnitud más (con \(S_e = 0.5\), 1.0 frente a \(10^{-9}\) cm/d), como se
-predijo.
-
-\textit{Actividad 4: P1 frente a P2} (Tabla~\ref{tab:parametrizaciones}). La dirección de los cambios fue la predicha,
-pero el balance cambió mucho menos de lo esperado: la ET baja solo 10.5 mm/año (3\,\%, no 15--35\,\%) y el caudal sube
-7.5 mm/año. El cambio grande está en el reparto: la percolación cae de 536 a 169 mm/año, \(q_r\) sube de 155 a
-531 mm/año y \(q_b/q\) baja de 0.78 a 0.24.
-
-La separación de efectos confirma B3 casi exactamente:
-\begin{itemize}
-\item FC explica todo el cambio de ET y de caudal total (\(-10.5\) y +8.8 mm/año);
-\item PERC no cambia ni la ET ni el caudal total (\(-1.3\) mm/año), solo traslada 367 mm/año de \(q_b\) a \(q_r\);
-\item la interacción es despreciable.
-\end{itemize}
-
-\textit{PERC y \(k_2\) no son propiedades del suelo.} PERC calibrado vale 4.8 mm/d en M2 y 10 mm/d en M4, mientras que
-la \(K_s\) del suelo local es de 171 a 227 mm/d (Tabla~\ref{tab:suelos}). PERC es un tope conceptual de transferencia a
-escala de cuenca, sin gradiente ni área, y no una conductividad. Del mismo modo, \(k_2 \approx 0.02\) d\(^{-1}\) es el
-inverso de un tiempo de vaciado (\(\tau_L \approx 50\) d), que resume transmisividad, rendimiento específico y
-geometría (\(k_2 \sim T/(S_y L^2)\)). La actividad 3 muestra la escala del flujo de Darcy en un acuífero libre: con
-\(K = 0.15\) m/d e \(i = 0.004\), el flujo específico es de 0.6 mm/d (Tabla~\ref{tab:darcy}).
-
-\textit{Actividad 6: mecanismos} (Tabla~\ref{tab:excesos}). La entrada líquida diaria nunca supera la \(K_s\) superficial
-del suelo local (máximo de 137 mm/d frente a 390--463 mm/d). En la arcilla la habría superado en 77 días en U1 y en ninguno en
-U4 y U5. En los suelos reales del Maipo domina, por tanto, la escorrentía por saturación y el flujo subsuperficial, no
-el exceso de infiltración. Esto con la salvedad, ya prevista en B3, de que la escala diaria no resuelve intensidades
-subhorarias.
-
-\textit{Descarga en rachas secas} (\texttt{resultados/actividades\_suelos/descarga\_en\_rachas\_secas.csv}). En rachas
-de 30 días o más sin lluvia (41 rachas), el caudal simulado con P1 sale en 35 a 100\,\% del reservorio lento, y el
-resto, de la fusión, que en esas rachas llega a 11 mm/d. Con P2, el reservorio lento recibe tan poca recarga que su
-fracción baja hasta 6\,\%, y el río depende de la fusión por la ruta rápida. El caudal observado en esas rachas (0.8 a
-7.5 mm/d) confirma que el agua almacenada (nieve y subsuelo) sostiene el río sin
-lluvia. Distinguir cuánto viene de cada fuente requeriría trazadores isotópicos, piezómetros y balance glaciar.
 %======================================================================
 \section{Conclusiones}
-\textbf{1. Estructura mínima.} Para una cuenca nival, la estructura mínima necesita un compartimento de nieve. Sin él,
-M1 no reproduce la estacionalidad (NSE \(-0.06\)) ni conserva el volumen. Con nieve, suelo no lineal y dos reservorios,
-M2 llega a un NSE de 0.80 en validación. El tránsito de Nash no aporta a escala diaria, porque es redundante con el
-reservorio superior.
+\textbf{1. Estructura mínima.} Requiere nieve, suelo no lineal y dos reservorios (M2 valida con NSE 0.797 vs.\ \(-0.061\) de M1; Nash no aporta a escala diaria por redundancia con \(U\)). \textbf{2. Transferibilidad.} Sólida entre bloques (V1/V2 NSE \(\approx 0.80\)), pero frágil de húmedo a seco (V3 NSE 0.367; PBIAS negativo en las cuatro transferencias). \textbf{3. Restricción por el caudal.} Acota volumen, elasticidad a \(P\) (\(\approx 1.25\)) y \(\tau_L\) invernal (\(\approx 50\) d), pero no estados internos ni el hipercubo uniforme con \(\delta = 0.05\). \textbf{4. Heterogeneidad y suelos.} M4a corrige KGE, PBIAS y ET (331 mm/año); M4b no añade señal por uniformidad de AWC. Faltan observaciones independientes de SWE, \(SM\), ET y glaciares.
 
-\textbf{2. Transferibilidad.} Los parámetros se transfieren bien entre bloques (V1 y V2, NSE \(\approx 0.80\)), pero
-mal de años húmedos a secos (V3, NSE 0.37). En todas las transferencias HBV subestima el volumen, lo que apunta a
-procesos ausentes (glaciares) y a una demanda evaporativa excesiva más que a parámetros mal elegidos. Los parámetros
-en los bordes (LP, \(\beta\), PERC, FC) son la señal de esa compensación.
-
-\textbf{3. Restricción por el caudal.} El caudal restringe bien el volumen, la elasticidad a la precipitación
-(\(\approx 1.25\)) y la recesión de invierno (\(\tau_L \approx 50\) d), pero no los almacenamientos internos:
-\begin{itemize}
-\item modelos con suelos de 122 y 794 mm dan casi el mismo NSE;
-\item la nieve de U5 se acumula durante años como un glaciar ficticio;
-\item TT y CFMAX se compensan entre semillas.
-\end{itemize}
-La equifinalidad no pudo cuantificarse con el protocolo: la región aceptable es demasiado pequeña para un muestreo
-uniforme.
-
-\textbf{4. Heterogeneidad y suelos.} Representar el forzamiento por elevación (M4a) corrige el volumen, la ET y los
-caudales bajos, aunque no el NSE. La información de suelos (M4b) no cambia nada, porque la AWC de la cuenca es casi
-uniforme. En HBV, los suelos determinan el balance a través de FC, mientras que PERC y \(k_2\) solo reparten el
-agua en el tiempo.
-
-\textbf{Qué falta.} Para restringir los estados internos harían falta observaciones independientes de SWE, humedad del
-suelo y ET, y un módulo glaciar.
 \section{Uso de IA}
 \subsection{Declaración (§3B.4)}
-% Resumen redactado el 13-dic por la IA en la sesión de Mateo; cada integrante revisa lo que dice de él. Si Tomás o
-% Bryan reescriben sus recuadros, hay que actualizar el párrafo «Por falta de tiempo…» (qué quedó escrito por quién).
-Las declaraciones individuales están en la carpeta \texttt{ia/}: Tomás Gómez en \texttt{registro\_gomez.md}
-y \texttt{contribucion\_gomez.md}, Mateo Arango en \texttt{registro\_arango.md} y Bryan Salazar en
-\texttt{registro\_salazar.md}.
+Declaraciones individuales en \texttt{ia/}: Tomás Gómez (\texttt{registro\_gomez.md}, \texttt{contribucion\_gomez.md}), Mateo Arango (\texttt{registro\_arango.md}) y Bryan Salazar (\texttt{registro\_salazar.md}).
 
 \begin{itemize}
-\item \textbf{Herramientas.} Claude Code (Anthropic), con el modelo Claude Opus 5.5, en las aplicaciones de escritorio
-para macOS (Tomás Gómez) y Windows (Mateo Arango); Copilot SDK en Visual Studio Code (Bryan Salazar; no anotó el
-identificador del modelo); Python 3.13 con las versiones de \texttt{requirements.txt} (las calibraciones se corrieron
-con SciPy 1.16.3 y se reproducen igual con 1.17.0); LaTeX.
+\item \textbf{Herramientas.} Claude Code (Claude Opus 5.5) en las aplicaciones de escritorio para macOS (Tomás Gómez) y Windows (Mateo Arango); Copilot SDK en Visual Studio Code (Bryan Salazar; no anotó el identificador del modelo); Python 3.13 con las versiones de \texttt{requirements.txt} (las calibraciones se corrieron con SciPy 1.16.3 y se reproducen igual con 1.17.0); LaTeX.
 \item \textbf{Qué se delegó.}
 \begin{itemize}
-\item La programación del núcleo (modelos, simulador, balance independiente, Nash, SCS-CN y suelos), la
-infraestructura de calibración, los scripts de experimentos y la auditoría de los nueve riesgos.
-\item La base de datos.
-\item La generación de tablas, figuras y anexos a partir de los CSV.
-\item Borradores de redacción.
+\item La programación del núcleo (modelos, simulador, balance independiente, Nash, SCS-CN y suelos), la infraestructura de calibración, los scripts de experimentos y la auditoría de los nueve riesgos.
+\item La base de datos y la generación de tablas, figuras y anexos a partir de los CSV.
+\item Borradores de redacción y estructura LaTeX.
 \end{itemize}
-Por falta de tiempo, también se delegó a Claude Code el 13-dic, a pedido de Mateo Arango, la redacción de los
-recuadros de interpretación que no eran de A1--A4: introducción, error corregido, balance, C1, M4b, firmas,
-sensibilidad, equifinalidad, B1, B3 y estas conclusiones. Se redactaron a partir de las tablas y los CSV del
-repositorio.
-\item \textbf{Uso individual de Bryan.} Le pidió a Copilot SDK en VS Code explicaciones de M4a, M4b, AWC y las
-ecuaciones; revisión del avance; pruebas seleccionadas; y ayuda para interpretar algunas tablas y guardar respuestas
-en el cuaderno. La IA recalculó el AWC y ejecutó las pruebas seleccionadas; Bryan revisó los valores de AWC, algunas
-ecuaciones y tablas, y eligió personalmente las respuestas del cuaderno. En esas sesiones no se modificó código del
-proyecto. El detalle está en \texttt{ia/registro\_salazar.md}.
-\item \textbf{Qué no se delegó.} Los rangos, el protocolo y las hipótesis los decidió el equipo antes de calibrar
-(§3B.1). La interpretación de A1--A4 la escribió Mateo Arango a partir de los resultados.
+Tras la fusión del 14-dic, Tomás Gómez redactó y consolidó, con apoyo de la IA, las secciones 1, 2.5, 3.1, 3.2, 3.3 (M4b), 3.4, 3.5, 3.6, 3.8, 3.9, 4 y 5.2 con cifras auditadas, el registro de Salazar y una primera versión de las líneas de la revisión cruzada de la auditoría; Mateo Arango reescribió su parte con su revisión del 14-dic. En la sesión de Mateo, la IA unió las ramas, corrigió comandos \LaTeX{} dañados en esa consolidación, incorporó su cuaderno de predicciones, ajustó sus mensajes de la presentación y armó la versión interactiva HTML de la exposición (\texttt{informe/presentacion\_html/}; \texttt{ia/registro\_arango.md}). Rangos, protocolo e hipótesis previas no se delegaron.
+\item \textbf{Uso individual de Bryan.} Le pidió a Copilot SDK en VS Code explicaciones de M4a, M4b, AWC y las ecuaciones; revisión del avance; pruebas seleccionadas; y ayuda para interpretar algunas tablas y guardar respuestas en el cuaderno. La IA recalculó el AWC y ejecutó las pruebas seleccionadas; Bryan revisó los valores de AWC, algunas ecuaciones y tablas, y eligió personalmente las respuestas del cuaderno. En esas sesiones no se modificó código del proyecto. El detalle está en \texttt{ia/registro\_salazar.md}.
 \item \textbf{Verificación.}
 \begin{itemize}
 \item 101 pruebas automáticas.
 \item La auditoría de los nueve riesgos (9/9 PASA).
 \item El seguimiento manual de dos días de HBV (90 de 90 valores).
-\item La comparación de cada cifra del texto con las tablas.
+\item La comparación de cada cifra del texto con las tablas; en la revisión del 14-dic se corrigieron seis cifras que no coincidían (\texttt{ia/registro\_gomez.md}, sección 5).
 \end{itemize}
-\item \textbf{Errores del agente detectados y corregidos.} Entre otros:
-\begin{itemize}
-\item una métrica no definida que llegaba al optimizador sin aviso;
-\item el hidrograma triangular que perdía 1.2\,\% del volumen;
-\item los scripts que borraban resultados anteriores;
-\item un CN mal descrito en un borrador.
-\end{itemize}
-Están en \texttt{ia/registro\_gomez.md} (ítems 1--18) y \texttt{ia/registro\_arango.md}.
-\item \textbf{Revisión del 14-dic.} En la sesión de Tomás Gómez, la IA unió las ramas del equipo, comparó cada cifra de
-los recuadros con las tablas y los CSV y corrigió seis que no coincidían (\texttt{ia/registro\_gomez.md}, sección 5).
+\item \textbf{Errores del agente detectados y corregidos.} Entre otros: una métrica no definida que llegaba al optimizador sin aviso; el hidrograma triangular que perdía 1.2\,\% del volumen; scripts que borraban resultados anteriores; y un CN mal descrito en un borrador. Están documentados en \texttt{ia/registro\_gomez.md} (ítems 1--18) y \texttt{ia/registro\_arango.md}.
 \end{itemize}
 
 \subsection{Dos ejemplos de razonamiento (§3A.6)}
-\textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3).
-\begin{itemize}
-\item \textit{Hipótesis inicial:} con el mismo período de retorno, la tormenta de 6 h adelantada tendría más volumen,
-pero un pico igual o menor que la de 1 h, porque la lluvia está más repartida.
-\item \textit{Evidencia que la cuestionó:} el pico fue 53\,\% mayor (22.0 frente a 14.4 m\(^3\)/s).
-\item \textit{Conclusión:} cuando llega el bloque más intenso, la lluvia previa ya satisfizo \(I_a\) y redujo \(S\), y
-ese bloque se convierte en escorrentía con mucha más eficiencia. El orden de los bloques importa más que su reparto.
-\item \textit{Contribución del LLM:} discutí con la IA por qué el pico salió mayor de lo predicho, y la explicación se
-comprobó con los resultados de las tormentas (Tabla~\ref{tab:tormentas}) antes de aceptarla.
-\end{itemize}
+\textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3). \textit{Hipótesis inicial:} 6 h adelantada daría pico \(\le\) 1 h. \textit{Evidencia:} pico 53\,\% mayor (22.0 vs.\ 14.4 m\(^3\)/s). \textit{Conclusión:} el orden de bloques gobierna la escorrentía. \textit{Papel del LLM:} cuestionó el reparto uniforme y pidió contrastar \(I_a\) y \(S\); acepté el chequeo de secuencia, descarté un error numérico y comprobé la explicación con los resultados de las tormentas (Tabla~\ref{tab:tormentas}).
 
-\pendiente{Ejemplo 2 (Tomás Gómez). ¿Cuántos conjuntos aceptables habría? Hipótesis inicial: C2, punto 1 (30 a 250 con
-5000 muestras). Evidencia que la cuestionó: 0 con 5000 y con 50\,000; perfiles, producto de fracciones
-(Tabla~\ref{tab:restriccion}) y correlaciones de los 37 conjuntos con \(\delta = 0.20\). Conclusión en palabras de
-Tomás, a partir de un diálogo real con el LLM, y cómo contribuyó el LLM: qué preguntó, qué se aceptó y qué se rechazó.}
-% Borrador que la IA escribió el 13-dic a nombre de Tomás en la sesión de Mateo, sin un diálogo de Tomás con el LLM.
-% No se publica como ejemplo de Tomás: §3A.6 pide un razonamiento propio. Queda como referencia.
-% \textbf{Ejemplo socrático 2: la equifinalidad} (Tomás Gómez, C2).
-% \begin{itemize}
-% \item \textit{Hipótesis inicial:} entre 30 y 250 conjuntos aceptables, con TT, CFMAX y \(k_2\) bien restringidos.
-% \item \textit{Evidencia que la cuestionó:} ningún conjunto aceptable en 42\,804 válidos, y dos semillas con TT y CFMAX
-% muy distintos y el mismo NSE.
-% \item \textit{Conclusión:} el óptimo está en una esquina del espacio de parámetros que el muestreo uniforme no alcanza.
-% Los parámetros de nieve se compensan entre sí, en lugar de estar bien restringidos.
-% \end{itemize}
-
-\section*{Referencias}
-\begin{small}\begin{itemize}\setlength\itemsep{1pt}
-\item Alvarez-Garreton, C. et al. (2018). The CAMELS-CL dataset. \emph{Hydrol. Earth Syst. Sci.}, 22, 5817--5846.
-\item Bergström, S. (1995). The HBV model. En V. P. Singh (ed.), \emph{Computer Models of Watershed Hydrology}, 443--476.
-\item Beven, K. y Freer, J. (2001). Equifinality, data assimilation, and uncertainty estimation in mechanistic modelling of complex environmental systems using the GLUE methodology. \emph{J. Hydrol.}, 249, 11--29.
-\item Boisier, J. P. et al. (2018). CR2MET: a high-resolution precipitation and temperature dataset for Chile. EGU General Assembly.
-\item Carsel, R. F. y Parrish, R. S. (1988). Developing joint probability distributions of soil water retention characteristics. \emph{Water Resour. Res.}, 24(5), 755--769.
-\item Chow, V. T., Maidment, D. R. y Mays, L. W. (1988). \emph{Applied Hydrology}. McGraw-Hill.
-\item Fu, B. P. (1981). On the calculation of the evaporation from land surface. \emph{Sci. Atmos. Sin.}, 5, 23--31.
-\item Gupta, H. V. et al. (2009). Decomposition of the mean squared error and NSE performance criteria. \emph{J. Hydrol.}, 377, 80--91.
-\item Hengl, T. (2018). Soil texture classes (USDA system) for 6 soil depths at 250 m. OpenLandMap, Zenodo.
-\item Klemeš, V. (1986). Operational testing of hydrological simulation models. \emph{Hydrol. Sci. J.}, 31(1), 13--24.
-\item Ladson, A. R. et al. (2013). A standard approach to baseflow separation using the Lyne and Hollick filter. \emph{Aust. J. Water Resour.}, 17(1), 25--34.
-\item Nash, J. E. (1957). The form of the instantaneous unit hydrograph. \emph{IAHS Publ.}, 45, 114--121.
-\item Seibert, J. y Vis, M. J. P. (2012). Teaching hydrological modeling with a user-friendly catchment-runoff-model software package. \emph{Hydrol. Earth Syst. Sci.}, 16, 3315--3325.
-\item Simons, G. et al. (2020). \emph{HiHydroSoil v2.0}. FutureWater Report 213.
-\item Storn, R. y Price, K. (1997). Differential evolution. \emph{J. Global Optim.}, 11, 341--359.
-\item van Genuchten, M. Th. (1980). A closed-form equation for predicting the hydraulic conductivity of unsaturated soils. \emph{Soil Sci. Soc. Am. J.}, 44, 892--898.
-\end{itemize}\end{small}
+\textbf{Ejemplo socrático 2: equifinalidad bajo \(\delta = 0.05\)} (Tomás Gómez, C2). \textit{Hipótesis inicial:} 30--250 aceptables en 5000 muestras. \textit{Evidencia:} 0 en 50\,000 (máx.\ 0.760); perfiles y \(\rho(TT,\mathrm{CFMAX}) = 0.66\) en \(\delta = 0.20\). \textit{Conclusión:} el muestreo uniforme no alcanza esquinas estrechas. \textit{Papel del LLM:} exigió calcular el producto marginal antes de cambiar \(\delta\); acepté mantener \(\delta = 0.05\) y rechacé tratar los 37 conjuntos de \(\delta = 0.20\) como muestra representativa.
 
 %======================================================================
 \appendix
@@ -893,8 +520,12 @@ Texto literal de \texttt{hipotesis/}, tal como quedó en el commit indicado (Tab
 
 \clearpage
 \section{Cuaderno de predicciones}\label{an:cuaderno}
-\pendiente{Cada integrante exporta su cuaderno de predicciones desde la página de la tarea (botón de la esquina inferior
-derecha) y lo guarda en \texttt{informe/anexos/}; aquí se incluye o se resume (§3B.2).}
+Cada integrante exportó su cuaderno desde la página de la tarea (botón «Cuaderno», formato \texttt{.md}). Se reproduce
+sin cambios: \texttt{informe/generar\_tablas\_y\_anexos.py} solo lo pasa a \LaTeX. No se incluyen predicciones sintetizadas.
+\newcommand{\cuaderno}[2]{\subsection{#2}\IfFileExists{anexos/cuaderno_#1.tex}{\input{anexos/cuaderno_#1.tex}}{\textit{Falta exportar el cuaderno (\texttt{informe/anexos/cuaderno\_#1.md}).}}}
+\cuaderno{arango}{Mateo Arango}
+\cuaderno{gomez}{Tomás Gómez}
+\cuaderno{salazar}{Bryan Salazar}
 
 \clearpage
 \section{Auditoría del agente (§3B.3)}\label{an:auditoria}

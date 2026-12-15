@@ -753,6 +753,63 @@ def anexos():
     (ANX / "seguimiento_comparacion.tex").write_text("\n".join(cuerpo) + "\n", encoding="utf-8")
 
 
+CUADERNOS = ("arango", "gomez", "salazar")
+_ESCAPES = [("\\", r"\textbackslash{}"), ("{", r"\{"), ("}", r"\}"), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"),
+            ("#", r"\#"), ("$", r"\$"), ("^", r"\^{}"), ("~", r"\~{}")]
+_SIMBOLOS = {"₀": r"\textsubscript{0}", "₁": r"\textsubscript{1}", "₂": r"\textsubscript{2}", "²": r"\textsuperscript{2}",
+             "³": r"\textsuperscript{3}", "θ": r"\(\theta\)", "η": r"\(\eta\)", "δ": r"\(\delta\)", "β": r"\(\beta\)",
+             "λ": r"\(\lambda\)", "τ": r"\(\tau\)", "→": r"\(\to\)", "≥": r"\(\ge\)", "≤": r"\(\le\)",
+             "≈": r"\(\approx\)", "±": r"\(\pm\)", "×": r"\(\times\)", "−": "-", "·": r"\(\cdot\)"}
+
+
+def _tex_plano(s: str) -> str:
+    s = "".join(dict(_ESCAPES).get(c, c) for c in s)
+    return "".join(_SIMBOLOS.get(c, c) for c in s)
+
+
+def _tex_cuaderno(s: str) -> str:
+    """Escapa texto plano del cuaderno exportado para LaTeX, sin cambiar su contenido.
+
+    Las fórmulas que la página exporta entre $...$ pasan tal cual como \\( ... \\).
+    """
+    partes = re.split(r"(\$[^$]+\$)", s)
+    return "".join(r"\(" + x[1:-1] + r"\)" if x.startswith("$") and x.endswith("$") and len(x) > 2 else _tex_plano(x)
+                   for x in partes)
+
+
+def cuadernos():
+    """Pasa a LaTeX los cuadernos de predicciones exportados (.md) que estén en informe/anexos/.
+
+    No usa pandoc: el formato que exporta la página es fijo (## título, _fecha_, viñetas «- Campo: valor»
+    y párrafos). El texto no se modifica, solo se escapa.
+    """
+    for ap in CUADERNOS:
+        md = ANX / f"cuaderno_{ap}.md"
+        if not md.exists():
+            continue
+        salida, en_lista = [f"% Generado desde informe/anexos/cuaderno_{ap}.md. No editar a mano."], False
+        for linea in md.read_text(encoding="utf-8").splitlines():
+            if linea.startswith("# "):
+                continue
+            if en_lista and not linea.startswith("- "):
+                salida.append(r"\end{itemize}")
+                en_lista = False
+            if linea.startswith("## "):
+                salida.append(r"\paragraph{" + _tex_cuaderno(linea[3:]) + "}")
+            elif linea.startswith("_") and linea.endswith("_") and len(linea) > 2:
+                salida.append(r"{\small\textit{" + _tex_cuaderno(linea[1:-1]) + r"}}\par")
+            elif linea.startswith("- "):
+                if not en_lista:
+                    salida.append(r"\begin{itemize}\setlength{\itemsep}{0pt}")
+                    en_lista = True
+                salida.append(r"\item " + _tex_cuaderno(linea[2:]))
+            else:
+                salida.append(_tex_cuaderno(linea))
+        if en_lista:
+            salida.append(r"\end{itemize}")
+        (ANX / f"cuaderno_{ap}.tex").write_text("\n".join(salida) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     TAB.mkdir(parents=True, exist_ok=True)
     for f in (t_calibraciones, t_parametros, t_et, t_firmas, t_calentamiento, t_episodios, t_comparaciones, t_nash,
@@ -761,6 +818,7 @@ def main() -> int:
               t_nieve):
         f()
     anexos()
+    cuadernos()
     print(f"Tablas en {TAB.relative_to(RAIZ)}/ y anexos en {ANX.relative_to(RAIZ)}/")
     return 0
 

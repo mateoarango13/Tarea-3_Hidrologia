@@ -23,7 +23,7 @@ La versión anterior de este archivo (13-dic) está en el historial de Git.
     redactó la IA en su sesión, por falta de tiempo, y está declarado en la sección 5.1 del informe y en
     `ia/registro_arango.md`;
   - los nombres en la revisión cruzada de la auditoría.
-- **El 14-dic se unió ese trabajo con la rama `completar-nucleo-t3`** (sin commit: lo hace Tomás en el Paso 0):
+- **El 14-dic se unió ese trabajo con la rama `completar-nucleo-t3`** (commit `2bc602d`, PR #6):
   - Quedó la opción (b) de equifinalidad. El texto de Mateo se escribió sin ver esa decisión y decía
     «opción a»; quedó comentado en el `.tex` para reutilizarlo.
   - Seis cifras no coincidían con los datos y se corrigieron (lista en `ia/registro_gomez.md`, sección 5).
@@ -50,30 +50,10 @@ cifras mirar: las cifras ya están verificadas. También deben poder defenderlo 
 
 ---
 
-## Paso 0 · Tomás: confirmar la unión de ramas (15 min)
+## Paso 0 · Unión de ramas: hecha
 
-1. Revise lo que cambió:
-   ```bash
-   git status
-   git diff --cached --stat
-   ```
-2. Compruebe que todo pasa:
-   ```bash
-   python -m pytest -q codigo/pruebas
-   ```
-3. Haga el commit de la unión (es un merge: no cambie de rama antes) y súbalo:
-   ```bash
-   git add -A
-   git commit -m "Unir el trabajo de Mateo del 13-dic: opción (b) de equifinalidad, seis cifras corregidas e informe a 10 pt"
-   git push
-   ```
-4. Abra el PR de `completar-nucleo-t3` a `main` y fusiónelo.
-5. Mateo y Bryan:
-   ```bash
-   git checkout main
-   git pull
-   python -m pytest -q codigo/pruebas
-   ```
+El merge `2bc602d` está en `main` (PR #6, 14-dic). Mateo y Bryan: `git checkout main` y `git pull`
+antes de editar. Las instrucciones detalladas por persona están en `INSTRUCCIONES_POR_PERSONA.md`.
 
 ## Paso 1 · Quién escribió cada parte y qué le toca a cada uno
 
@@ -106,7 +86,7 @@ muchas viñetas.
 
 ### Tomás Gómez (≈ 5 a 6 h)
 
-1. Paso 0: commit de la unión, PR y fusión a `main` (15 min).
+1. Paso 0: ya hecho (`2bc602d`, PR #6).
 2. **Revisión cruzada de la auditoría** (`auditoria/resultados_auditoria.md`, línea de «Riesgos 7, 9 y M4»), 15 min:
    - Mateo puso su nombre en esa línea; el texto lo había escrito la IA.
    - Revise de verdad lo que dice (hashes, conversión q = 86.4·Q/A, ETp, balance de M4 y seguimiento manual)
@@ -130,7 +110,7 @@ muchas viñetas.
 
 ### Mateo Arango (≈ 1.5 a 2 h)
 
-1. `git pull` después del Paso 0. Revisar las dos cifras corregidas en su texto de A4:
+1. `git pull` en `main`. Revisar las dos cifras corregidas en su texto de A4:
    - recesión de 2011: L aporta todo el caudal y q_r = 0 (los 22.2 mm eran la percolación D);
    - máximo de SWE en U5: 2592 mm en 1981, porque el valor «de 1979» era enero–marzo de 1980, dentro
      del calentamiento.
@@ -251,7 +231,7 @@ No reescriban el historial. Quién escribió cada hipótesis está en el encabez
 | `82ac223` | 13-dic 23:42 | Registro de uso de IA de Mateo Arango (persona A) | `ia/registro_arango.md` | Mateo | Mateo con la IA |
 | `9c559f9` | 13-dic 23:55 | Informe y presentación: recuadros de interpretación y firmas… | Resto de los recuadros, 14 mensajes de la presentación, nombres en la auditoría | Mateo | La IA, a pedido de Mateo |
 | `2743640` | 13-dic 23:55 | Registro de Mateo: declarar la redacción… | `ia/registro_arango.md` | Mateo | Mateo con la IA |
-| (Paso 0) | 14-dic | (merge) | Unión de `main` con `completar-nucleo-t3`; seis cifras corregidas; formato | Tomás | La IA, a pedido de Tomás |
+| `2bc602d` | 14-dic | merge | Unión de `main` con `completar-nucleo-t3`; seis cifras corregidas; formato | Tomás | La IA, a pedido de Tomás |
 
 Si algo de la última columna no es exacto, corríjanlo antes de copiarlo a la sección 5 del informe.
 
