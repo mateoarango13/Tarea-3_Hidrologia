@@ -416,6 +416,46 @@ invierno al verano. Sin ese compartimento, ningún ajuste de M1 reproduce la est
 
 \textbf{Heterogeneidad del forzamiento y suelos: M2, M4a y M4b (contraste con B1).} Recalibrado, M4a no supera a M2 en NSE (0.790 vs.\ 0.797), pero mejora KGE (0.867 vs.\ 0.838), PBIAS (0.0 vs.\ \(-6.0\)\,\%), \(\mathrm{NSE}_{\log}\) (0.675 vs.\ 0.644), \(Q_{95}\) (0.53 vs.\ 0.49) y ET (331 vs.\ 366 mm/año); con parámetros de M2 baja a 0.784 y al recalibrar \(FC\) cae de 794 a 122 mm. M4b y M4a homogéneo (\(FC = 125\) mm) dan métricas idénticas (\(\lambda = 0.454\), AWC 266--288 mm; aportes: U2 29.6\,\%, U3 1.96 mm/d, U1 9.0\,\% con 10.7\,\% del área; tiempos 62, 91 y 52 s). \textit{Orden de B1 (Bryan Salazar).} B1 se subió a las 22:07, 9 min después de las calibraciones V1 de M4a/M4b (21:58, Tabla~\ref{tab:orden_hipotesis}); declaro que no revisé esas métricas antes de redactar B1.
 
+
+\textit{M4a frente a M2.} La predicción central falló. M4a recalibrado valida con NSE de 0.790, por debajo de M2
+(0.797), y no por encima (+0.02 a +0.08). Sin embargo, mejora todo lo demás:
+\begin{itemize}
+\item KGE: 0.867 frente a 0.838;
+\item PBIAS: 0.0 frente a \(-6.0\)\,\%;
+\item NSE\(_{\log}\): 0.675 frente a 0.644;
+\item \(Q_{95}\): 0.53 frente a 0.49 mm/d;
+\item ET de largo plazo: 331 frente a 366 mm/año, más cerca de los 312 de cierre.
+\end{itemize}
+Repartir P, T y ETp por elevación sí corrige el volumen y los caudales bajos: la ET de las unidades altas queda
+limitada por el frío. El NSE, dominado por los picos de deshielo, no lo registra.
+
+\textit{M4a con los parámetros de M2.} Sin reajuste da un NSE de 0.784, ligeramente inferior, como predijimos por la
+desigualdad de Jensen. Al recalibrar, FC cae de 794 a 122 mm. En M4a el desfase de la nieve por banda hace el trabajo
+que en M2 hacía un suelo enorme.
+
+\textit{Información de suelos.} No cambia el desempeño: M4b y M4a homogéneo con \(FC = \sum w_i \lambda AWC_i\) dan
+métricas idénticas (NSE 0.790, KGE 0.867), como se predijo. Con \(\lambda = 0.454\), las \(FC_i\) solo van de 121 a
+131 mm, porque la AWC casi no varía entre unidades (266 a 288 mm).
+
+\textit{Aporte por unidad} (Tabla~\ref{tab:aporte}). U2 aporta la mayor fracción del caudal (29.6\,\%, por su área) y
+U3 la mayor lámina (1.96 mm/d). U1 es la que menos aporta (9.0\,\% con 10.7\,\% del área), como se predijo. U4 y U5
+aportan casi en proporción a su área.
+
+\textit{Costo.} M4a calibra en 62 s y M4b en 91 s, frente a 52 s de M2. Todos cierran el balance con residuo
+\(<10^{-9}\) mm.
+
+\textit{Respuesta a §6.4.}
+\begin{itemize}
+\item La complejidad de procesos, sobre todo la nieve, es lo que más aporta (M1 frente a M2).
+\item La heterogeneidad del forzamiento mejora el volumen y los bajos, pero no el NSE.
+\item La información de suelos de esta cuenca no aporta, porque es casi uniforme.
+\item El tránsito tampoco aporta (subsección de Nash).
+\end{itemize}
+
+\textbf{Transparencia sobre B1.} B1 se registró a las 22:07, nueve minutos después de las calibraciones V1 de M4a y
+M4b, subidas a las 21:58 (Tabla~\ref{tab:orden_hipotesis}). Bryan no recuerda si había visto esas métricas al escribir
+la hipótesis y no puede confirmar que fuera una predicción ciega; por tanto, no se presenta como una predicción
+confirmadamente anterior a conocer los resultados.
 \subsection{Módulo B: suelos y flujo subsuperficial}
 \tabla{suelos_unidades}
 \figura[0.9\linewidth]{suelos/perfiles_suelo.png}{Perfiles de textura y propiedades hidráulicas por unidad.}{fig:perfiles}
@@ -435,8 +475,27 @@ succión y a igual \(S_e\), cambios de P1 a P2, efecto separado de FC y PERC, me
 
 \section{Uso de IA}
 \subsection{Declaración (§3B.4)}
-Declaraciones en \texttt{ia/}: Tomás Gómez (\texttt{registro\_gomez.md}, \texttt{contribucion\_gomez.md}), Mateo Arango (\texttt{registro\_arango.md}) y Bryan Salazar (\texttt{registro\_salazar.md}).
-\begin{itemize}\item \textbf{Herramientas.} Claude Code (Claude Opus 5.5) en macOS y Windows, Python 3.13 (\texttt{.venv}, SciPy 1.16.3/1.17.0) y LaTeX. \item \textbf{Delegación y reescritura.} Tras la fusión del 14-dic, Tomás Gómez redactó y consolidó, con apoyo de la IA, las secciones 1, 2.5, 3.1, 3.2, 3.3 (M4b), 3.4, 3.5, 3.6, 3.8, 3.9, 4 y 5.2 con cifras auditadas, el registro de Salazar y una primera versión de las líneas de la revisión cruzada de la auditoría (Mateo Arango reescribió la suya con su revisión del 14-dic). En la sesión de Mateo Arango, la IA unió las ramas, corrigió los comandos \LaTeX{} dañados en esa consolidación, incorporó su cuaderno de predicciones, ajustó sus mensajes de la presentación y armó la versión interactiva en HTML de la exposición (\texttt{informe/presentacion\_html/}; \texttt{ia/registro\_arango.md}). Rangos, protocolo e hipótesis previas no se delegaron. \item \textbf{Verificación.} 101 pruebas, auditoría 9/9 PASA, seguimiento HBV (90/90) y conciliación de 6 cifras.\end{itemize}
+Declaraciones individuales en \texttt{ia/}: Tomás Gómez (\texttt{registro\_gomez.md}, \texttt{contribucion\_gomez.md}), Mateo Arango (\texttt{registro\_arango.md}) y Bryan Salazar (\texttt{registro\_salazar.md}).
+
+\begin{itemize}
+\item \textbf{Herramientas.} Claude Code (Claude Opus 5.5) en las aplicaciones de escritorio para macOS (Tomás Gómez) y Windows (Mateo Arango); Copilot SDK en Visual Studio Code (Bryan Salazar; no anotó el identificador del modelo); Python 3.13 con las versiones de \texttt{requirements.txt} (las calibraciones se corrieron con SciPy 1.16.3 y se reproducen igual con 1.17.0); LaTeX.
+\item \textbf{Qué se delegó.}
+\begin{itemize}
+\item La programación del núcleo (modelos, simulador, balance independiente, Nash, SCS-CN y suelos), la infraestructura de calibración, los scripts de experimentos y la auditoría de los nueve riesgos.
+\item La base de datos y la generación de tablas, figuras y anexos a partir de los CSV.
+\item Borradores de redacción y estructura LaTeX.
+\end{itemize}
+Tras la fusión del 14-dic, Tomás Gómez redactó y consolidó, con apoyo de la IA, las secciones 1, 2.5, 3.1, 3.2, 3.3 (M4b), 3.4, 3.5, 3.6, 3.8, 3.9, 4 y 5.2 con cifras auditadas, el registro de Salazar y una primera versión de las líneas de la revisión cruzada de la auditoría; Mateo Arango reescribió su parte con su revisión del 14-dic. En la sesión de Mateo, la IA unió las ramas, corrigió comandos \LaTeX{} dañados en esa consolidación, incorporó su cuaderno de predicciones, ajustó sus mensajes de la presentación y armó la versión interactiva HTML de la exposición (\texttt{informe/presentacion\_html/}; \texttt{ia/registro\_arango.md}). Rangos, protocolo e hipótesis previas no se delegaron.
+\item \textbf{Uso individual de Bryan.} Le pidió a Copilot SDK en VS Code explicaciones de M4a, M4b, AWC y las ecuaciones; revisión del avance; pruebas seleccionadas; y ayuda para interpretar algunas tablas y guardar respuestas en el cuaderno. La IA recalculó el AWC y ejecutó las pruebas seleccionadas; Bryan revisó los valores de AWC, algunas ecuaciones y tablas, y eligió personalmente las respuestas del cuaderno. En esas sesiones no se modificó código del proyecto. El detalle está en \texttt{ia/registro\_salazar.md}.
+\item \textbf{Verificación.}
+\begin{itemize}
+\item 101 pruebas automáticas.
+\item La auditoría de los nueve riesgos (9/9 PASA).
+\item El seguimiento manual de dos días de HBV (90 de 90 valores).
+\item La comparación de cada cifra del texto con las tablas; en la revisión del 14-dic se corrigieron seis cifras que no coincidían (\texttt{ia/registro\_gomez.md}, sección 5).
+\end{itemize}
+\item \textbf{Errores del agente detectados y corregidos.} Entre otros: una métrica no definida que llegaba al optimizador sin aviso; el hidrograma triangular que perdía 1.2\,\% del volumen; scripts que borraban resultados anteriores; y un CN mal descrito en un borrador. Están documentados en \texttt{ia/registro\_gomez.md} (ítems 1--18) y \texttt{ia/registro\_arango.md}.
+\end{itemize}
 
 \subsection{Dos ejemplos de razonamiento (§3A.6)}
 \textbf{Ejemplo socrático 1: la tormenta de 6 h} (Mateo Arango, A3). \textit{Hipótesis inicial:} 6 h adelantada daría pico \(\le\) 1 h. \textit{Evidencia:} pico 53\,\% mayor (22.0 vs.\ 14.4 m\(^3\)/s). \textit{Conclusión:} el orden de bloques gobierna la escorrentía. \textit{Papel del LLM:} cuestionó el reparto uniforme y pidió contrastar \(I_a\) y \(S\); acepté el chequeo de secuencia, descarté un error numérico y comprobé la explicación con los resultados de las tormentas (Tabla~\ref{tab:tormentas}).
